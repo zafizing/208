@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EspañolMaster | A1 & A2 İnteraktif İspanyolca Test Platformu</title>
+    <title>La Armada Invencible del Verbo | A1–A2 İspanyolca Test Platformu</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Plus Jakarta Sans & Inter -->
@@ -100,8 +100,8 @@
                         ES
                     </div>
                     <div>
-                        <h1 class="font-display font-bold text-slate-900 text-lg leading-tight">EspañolMaster</h1>
-                        <p class="text-xs text-slate-500 font-medium">A1 & A2 Pratik Platformu</p>
+                        <h1 class="font-display font-bold text-slate-900 text-sm sm:text-base leading-tight">La Armada Invencible del Verbo</h1>
+                        <p class="text-[11px] text-slate-500 font-medium leading-snug mt-0.5">A1–A2 İspanyolca • 50 Soruluk Dinamik Testler &amp; Zaman Çekimi Arenası</p>
                     </div>
                 </div>
                 <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100">
@@ -124,8 +124,8 @@
 
             <!-- Alt Bilgi -->
             <div class="p-4 border-t border-slate-100 bg-slate-50/70 text-xs text-slate-500 flex items-center justify-between">
-                <span>18 Konu • 900+ Dinamik Soru</span>
-                <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-semibold">v2.0</span>
+                <span>19 Konu • 950 Dinamik Soru</span>
+                <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-semibold">v3.0</span>
             </div>
         </aside>
 
@@ -243,7 +243,7 @@
 
     <script>
         // ============================================================================
-        // 1. KONU TANIMLARI (A1: 13 Konu, A2: 5 Konu = Toplam 18 Konu)
+        // 1. KONU TANIMLARI (A1: 13 Konu, A2: 6 Konu = Toplam 19 Konu)
         // ============================================================================
         const TOPICS = [
             // A1 KONULARI
@@ -359,7 +359,7 @@
                 number: 14,
                 title: 'Yakın Gelecek Zaman: Ir + a + Mastar',
                 subtitle: 'Futuro Próximo: Ir + a + Infinitivo',
-                desc: 'Planlanmış yakın gelecek eylemleri için "IR" fiilinin geniş zaman çekimi (voy, vas, va, vamos, vais, van) + "a" + fiilin mastar hali (-ar/-er/-ir) kullanılır.'
+                desc: 'Planlanmış gelecek eylemleri için "IR" çekimi + "a" + mastar kullanılır. Şıklarda aynı şahsın Presente, Indefinido ve Perfecto çekimleri yer alır; zaman zarfına (mañana, el próximo fin de semana vb.) göre seçim yapın.'
             },
             {
                 id: 'a2-2',
@@ -367,7 +367,7 @@
                 number: 15,
                 title: 'Yakın Geçmiş Zaman (Pretérito Perfecto)',
                 subtitle: 'Haber + Participio Pasado',
-                desc: 'Bugün, bu hafta, hayatında hiç gibi zaman dilimleriyle kullanılır: he, has, ha, hemos, habéis, han + ortaç (-ado / -ido). Düzensiz ortaçlar: hecho, dicho, visto, escrito, puesto, abierto.'
+                desc: 'Henüz bitmemiş zaman dilimleriyle (esta semana, hoy, este mes, todavía no) kullanılır: he/has/ha/hemos/habéis/han + ortaç. Şıklarda aynı şahsın Indefinido, Presente ve Ir+a çekimleriyle farkını ayırt edin.'
             },
             {
                 id: 'a2-3',
@@ -375,7 +375,7 @@
                 number: 16,
                 title: 'Belirli Geçmiş Zaman (Pretérito Indefinido)',
                 subtitle: 'Düzenli ve Temel Düzensizler',
-                desc: 'Dün (ayer), geçen hafta (la semana pasada) gibi tamamlanmış geçmiş zamanlar için kullanılır. Düzensizler: fui/fuiste (ir/ser), tuve (tener), hice (hacer), estuve (estar), dije (decir).'
+                desc: 'Geçmişte kapanmış zaman dilimleriyle (ayer, anoche, el año pasado, en 2020) kullanılır. Şıklarda aynı şahsın Perfecto, Presente ve Ir+a çekimleriyle zaman zarfı mantığını sınayın.'
             },
             {
                 id: 'a2-4',
@@ -392,14 +392,21 @@
                 title: 'Karşılaştırma Yapıları (Comparativos)',
                 subtitle: 'Más... que, Menos... que, Tan... como',
                 desc: 'Üstünlük: más + sıfat/zarf + que (...-den daha). Azlık: menos + sıfat/zarf + que. Eşitlik: tan + sıfat + como (kadar) veya tanto/a/os/as + isim + como. Düzensizler: mejor, peor, mayor, menor.'
+            },
+            {
+                id: 'a2-6',
+                level: 'A2',
+                number: 19,
+                title: 'Karma Zamanlar (Zaman Zarfları Arenası)',
+                subtitle: 'Presente, Perfecto, Indefinido, Ir + a, Acabar de',
+                desc: 'Cümledeki zaman zarflarına (ayer, esta semana, todos los días, mañana, ahora mismo, hace cinco minutos) bakarak doğru zaman çekimini seçin; tüm şıklar aynı özne (şahıs) için çekilmiştir.'
             }
         ];
 
         // ============================================================================
-        // 2. ZENGİN SORU ÜRETİM MOTORU (HER KONU İÇİN 50+ FARKLI VARYASYON)
+        // 2. ZENGİN SORU ÜRETİM MOTORU (HER KONU İÇİN 50 SORU + ZAMAN ÇELDIRICILERI)
         // ============================================================================
         
-        // Yardımcı Dizi Karıştırıcı (Fisher-Yates)
         function shuffleArray(arr) {
             const copy = [...arr];
             for (let i = copy.length - 1; i > 0; i--) {
@@ -409,12 +416,7 @@
             return copy;
         }
 
-        // Rastgele eleman seçici
-        const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
-
-        // Soru objesi oluşturucu (Şıkları otomatik karıştırır ve doğru şık indeksini bulur)
         function createQ(questionText, correctAnswer, distractors, explanation) {
-            // Benzersiz 3 çeldirici seç
             const uniqueDistractors = [...new Set(distractors.filter(d => d !== correctAnswer))];
             const selectedDistractors = shuffleArray(uniqueDistractors).slice(0, 3);
             const allOptions = shuffleArray([correctAnswer, ...selectedDistractors]);
@@ -427,7 +429,7 @@
             };
         }
 
-        // Ortak Veri Havuzları (Varyasyon üretimi için)
+        // Ortak Özne Havuzu (idx: 0=yo, 1=tú, 2=él/ella/usted, 3=nosotros, 4=vosotros, 5=ellos/ellas/ustedes)
         const SUBJECTS_ALL = [
             { p: 'Yo', idx: 0, tr: 'Ben' },
             { p: 'Tú', idx: 1, tr: 'Sen' },
@@ -824,98 +826,187 @@
                 return shuffleArray(questions);
             },
 
-            // 14. A2: Yakın Gelecek Zaman (Ir + a + Infinitivo)
+            // 14. A2: Yakın Gelecek Zaman (Ir + a + Infinitivo) — AYNI ŞAHIS, FARKLI ZAMAN ÇELDIRICILERI
             'a2-1': () => {
-                const irConj = ['voy a', 'vas a', 'va a', 'vamos a', 'vais a', 'van a'];
-                const actions = [
-                    { v: 'viajar a España este verano.', tr: 'bu yaz İspanya\'ya seyahat etmek' },
-                    { v: 'comprar un coche nuevo.', tr: 'yeni bir araba satın almak' },
-                    { v: 'estudiar para el examen mañana.', tr: 'yarın sınav için çalışmak' },
-                    { v: 'preparar una cena especial.', tr: 'özel bir akşam yemeği hazırlamak' },
-                    { v: 'ver una película en el cine.', tr: 'sinemada film izlemek' },
-                    { v: 'visitar a nuestros abuelos.', tr: 'büyükannemizi ziyaret etmek' },
-                    { v: 'aprender a cocinar paella.', tr: 'paella pişirmeyi öğrenmek' },
-                    { v: 'mudarse a otro apartamento.', tr: 'başka bir daireye taşınmak' }
-                ];
-                const questions = [];
-                for (let i = 0; i < 50; i++) {
-                    const subj = SUBJECTS_ALL[i % SUBJECTS_ALL.length];
-                    const act = actions[i % actions.length];
-                    const correct = irConj[subj.idx];
-                    questions.push(createQ(
-                        `Mañana, ${subj.p.toLowerCase()} _____ ${act.v}`,
-                        correct,
-                        [...irConj, 'voy', 'va'],
-                        `Yakın gelecek zaman "IR + a + Mastar" kuralına göre "${subj.p}" (${subj.tr}) öznesi için "${correct}" + mastar kullanılır.`
-                    ));
-                }
-                return shuffleArray(questions);
-            },
-
-            // 15. A2: Yakın Geçmiş Zaman (Pretérito Perfecto)
-            'a2-2': () => {
-                const haberConj = ['he', 'has', 'ha', 'hemos', 'habéis', 'han'];
-                const participles = [
-                    { p: 'comido', inf: 'comer', end: 'en un restaurante mexicano hoy.', irr: false },
-                    { p: 'viajado', inf: 'viajar', end: 'mucho este año.', irr: false },
-                    { p: 'vivido', inf: 'vivir', end: 'en tres países diferentes.', irr: false },
-                    { p: 'hecho', inf: 'hacer', end: 'todos los ejercicios.', irr: true },
-                    { p: 'visto', inf: 'ver', end: 'esa serie nueva esta semana.', irr: true },
-                    { p: 'escrito', inf: 'escribir', end: 'un mensaje importante.', irr: true },
-                    { p: 'dicho', inf: 'decir', end: 'la verdad siempre.', irr: true },
-                    { p: 'abierto', inf: 'abrir', end: 'todas las ventanas.', irr: true },
-                    { p: 'puesto', inf: 'poner', end: 'la mesa para cenar.', irr: true },
-                    { p: 'vuelto', inf: 'volver', end: 'de vacaciones hace poco.', irr: true }
-                ];
-                const questions = [];
-                for (let i = 0; i < 50; i++) {
-                    const subj = SUBJECTS_ALL[i % SUBJECTS_ALL.length];
-                    const part = participles[i % participles.length];
-                    const correct = `${haberConj[subj.idx]} ${part.p}`;
-                    const distractors = haberConj.map(h => `${h} ${part.p}`);
-                    if (part.irr) {
-                        // Düzenliymiş gibi yanlış ortaç çeldiricisi ekle
-                        const fakeReg = part.inf.endsWith('ar') ? part.inf.slice(0, -2) + 'ado' : part.inf.slice(0, -2) + 'ido';
-                        distractors.push(`${haberConj[subj.idx]} ${fakeReg}`);
+                const cases = [
+                    {
+                        q: 'Mañana por la tarde yo _____ (llamar) a mi abuela.',
+                        a: 'voy a llamar',
+                        d: ['llamé', 'he llamado', 'llamo'],
+                        exp: '"Mañana" gelecek planı gösterir; "yo" için Ir+a ("voy a llamar") doğrudur. "Llamé" dün/geçmiş (Indefinido), "he llamado" bugün/yakın geçmiş (Perfecto), "llamo" geniş zamandır.'
+                    },
+                    {
+                        q: 'El próximo fin de semana tú _____ (visitar) el museo del Prado.',
+                        a: 'vas a visitar',
+                        d: ['visitaste', 'has visitado', 'visitas'],
+                        exp: '"El próximo fin de semana" gelecekteki bir planı bildirir ("vas a visitar"). "Visitaste" geçmiş zaman, "has visitado" yakın geçmiş, "visitas" geniş zamandır.'
+                    },
+                    {
+                        q: 'Esta noche Carlos _____ (preparar) una tortilla de patatas.',
+                        a: 'va a preparar',
+                        d: ['preparó', 'ha preparado', 'prepara'],
+                        exp: 'Henüz gelmemiş "esta noche" planı için "va a preparar" kullanılır. "Preparó" bitmiş geçmiş, "ha preparado" gerçekleşmiş yakın geçmiş, "prepara" genel/şimdiki zamandır.'
+                    },
+                    {
+                        q: 'El mes que viene nosotros _____ (mudarse) a un piso más grande.',
+                        a: 'vamos a mudarnos',
+                        d: ['nos mudamos', 'nos hemos mudado', 'nos mudamos ahora'],
+                        exp: '"El mes que viene" (gelecek ay) planı için "vamos a mudarnos" uygundur. "Nos hemos mudado" zaten taşınıldığını (Perfecto) ifade eder.'
+                    },
+                    {
+                        q: '¿Vosotros _____ (ver) el partido juntos esta noche?',
+                        a: 'vais a ver',
+                        d: ['visteis', 'habéis visto', 'veis'],
+                        exp: '"Esta noche" planı için "vais a ver" kullanılır. "Visteis" geçmiş zaman, "habéis visto" yakın geçmiş, "veis" geniş zamandır.'
+                    },
+                    {
+                        q: 'Ellos _____ (viajar) a Granada en tren el viernes que viene.',
+                        a: 'van a viajar',
+                        d: ['viajaron', 'han viajado', 'viajan'],
+                        exp: '"El viernes que viene" (gelecek cuma) için "van a viajar" doğrudur. "Viajaron" geçmişte seyahat ettiklerini, "han viajado" bugüne kadar ettiklerini anlatır.'
+                    },
+                    {
+                        q: 'Usted _____ (firmar) el contrato mañana a las diez.',
+                        a: 'va a firmar',
+                        d: ['firmó', 'ha firmado', 'firma'],
+                        exp: '"Mañana a las diez" gelecek planıdır ("va a firmar"). "Firmó" geçmişte imzaladı, "ha firmado" bugün imzaladı demektir.'
+                    },
+                    {
+                        q: 'Mis amigos y yo _____ (cenar) en ese restaurante nuevo este sábado.',
+                        a: 'vamos a cenar',
+                        d: ['cenamos', 'hemos cenado', 'cenamos hoy'],
+                        exp: '"Este sábado" planı için "vamos a cenar" kullanılır. "Hemos cenado" yemeğin çoktan yendiğini (Perfecto) gösterir.'
                     }
-                    questions.push(createQ(
-                        `Esta semana ${subj.p.toLowerCase()} _____ (${part.inf}) ${part.end}`,
-                        correct,
-                        distractors,
-                        `Yakın geçmiş zamanda "${subj.p}" için haber fiili "${haberConj[subj.idx]}" olur. "${part.inf}" fiilinin ortacı ${part.irr ? 'düzensiz olarak' : 'düzenli olarak'} "${part.p}" şeklindedir.`
-                    ));
-                }
-                return shuffleArray(questions);
-            },
-
-            // 16. A2: Belirli Geçmiş Zaman (Pretérito Indefinido)
-            'a2-3': () => {
-                const indefVerbs = [
-                    { inf: 'hablar', forms: ['hablé', 'hablaste', 'habló', 'hablamos', 'hablasteis', 'hablaron'], end: 'con el director ayer.', note: 'Düzenli -AR fiili: -é, -aste, -ó, -amos, -asteis, -aron.' },
-                    { inf: 'comer', forms: ['comí', 'comiste', 'comió', 'comimos', 'comisteis', 'comieron'], end: 'tapas en el centro anoche.', note: 'Düzenli -ER/-IR fiili: -í, -iste, -ió, -imos, -isteis, -ieron.' },
-                    { inf: 'vivir', forms: ['viví', 'viviste', 'vivió', 'vivimos', 'vivisteis', 'vivieron'], end: 'en Valencia durante dos años.', note: 'Düzenli -IR fiili geçmiş zaman çekimi.' },
-                    { inf: 'ir', forms: ['fui', 'fuiste', 'fue', 'fuimos', 'fuisteis', 'fueron'], end: 'al concierto el sábado pasado.', note: 'Ir ve Ser fiillerinin Pretérito Indefinido çekimi aynı ve düzensizdir: fui, fuiste, fue...' },
-                    { inf: 'tener', forms: ['tuve', 'tuviste', 'tuvo', 'tuvimos', 'tuvisteis', 'tuvieron'], end: 'mucho trabajo la semana pasada.', note: 'Tener düzensiz kökü "tuv-" alır ve vurgusuz ekler (-e, -iste, -o...) getirilir.' },
-                    { inf: 'hacer', forms: ['hice', 'hiciste', 'hizo', 'hicimos', 'hicisteis', 'hicieron'], end: 'un pastel delicioso ayer.', note: 'Hacer düzensizdir; 3. tekil şahısta ses uyumu için "hizo" yazılır.' },
-                    { inf: 'estar', forms: ['estuve', 'estuviste', 'estuvo', 'estuvimos', 'estuvisteis', 'estuvieron'], end: 'en París el mes pasado.', note: 'Estar fiili geçmiş zamanda "estuv-" kökünü alır.' },
-                    { inf: 'decir', forms: ['dije', 'dijiste', 'dijo', 'dijimos', 'dijisteis', 'dijeron'], end: 'que vendrían más tarde.', note: 'Decir fiili "dij-" kökünü alır; 3. çoğulda "dijeron" olur.' }
                 ];
                 const questions = [];
                 for (let i = 0; i < 50; i++) {
-                    const subj = SUBJECTS_ALL[i % SUBJECTS_ALL.length];
-                    const v = indefVerbs[i % indefVerbs.length];
-                    const correct = v.forms[subj.idx];
-                    questions.push(createQ(
-                        `Ayer ${subj.p.toLowerCase()} _____ (${v.inf}) ${v.end}`,
-                        correct,
-                        v.forms,
-                        `"${subj.p}" (${subj.tr}) öznesi için "${v.inf}" fiilinin belirli geçmiş zaman çekimi "${correct}" olur. ${v.note}`
-                    ));
+                    const it = cases[i % cases.length];
+                    questions.push(createQ(it.q, it.a, it.d, it.exp));
                 }
                 return shuffleArray(questions);
             },
 
-            // 17. A2: Belirsiz Zamir ve Sıfatlar (Alguno, Ninguno, Alguien, Nadie, Algo, Nada)
+            // 15. A2: Yakın Geçmiş Zaman (Pretérito Perfecto) — AYNI ŞAHIS, INDEFINIDO/PRESENTE/IR+A ÇELDIRICILERI
+            'a2-2': () => {
+                const cases = [
+                    {
+                        q: 'Esta semana ustedes _____ (vivir) en tres países diferentes.',
+                        a: 'han vivido',
+                        d: ['vivieron', 'viven', 'van a vivir'],
+                        exp: '"Esta semana" henüz kapanmamış bir zaman dilimidir; "ustedes" için Perfecto ("han vivido") doğrudur. "Vivieron" Indefinido, "viven" Presente, "van a vivir" gelecek plandır.'
+                    },
+                    {
+                        q: 'Hoy yo no _____ (desayunar) todavía.',
+                        a: 'he desayunado',
+                        d: ['desayuné', 'desayuno', 'voy a desayunar'],
+                        exp: '"Hoy" ve "todavía" (henüz) ile yakın geçmiş zaman ("he desayunado") kullanılır. "Desayuné" kapanmış geçmiş zaman, "voy a desayunar" gelecek plandır.'
+                    },
+                    {
+                        q: 'Este mes María _____ (leer) dos novelas en español.',
+                        a: 'ha leído',
+                        d: ['leyó', 'lee', 'va a leer'],
+                        exp: '"Este mes" (bu ay) devam eden süreç olduğu için "ha leído" seçilir. "Leyó" geçmiş zaman (Indefinido), "lee" geniş/şimdiki zamandır.'
+                    },
+                    {
+                        q: '¿Tú alguna vez _____ (probar) el pulpo a la gallega?',
+                        a: 'has probado',
+                        d: ['probaste', 'pruebas', 'vas a probar'],
+                        exp: 'Hayat tecrübesini sorarken ("alguna vez") "has probado" kullanılır. "Probaste" belirli geçmiş noktaya, "vas a probar" geleceğe odaklıdır.'
+                    },
+                    {
+                        q: 'Esta mañana nosotros _____ (hacer) todos los ejercicios.',
+                        a: 'hemos hecho',
+                        d: ['hicimos', 'hacemos', 'vamos a hacer'],
+                        exp: '"Esta mañana" (bu sabah) aynı gün içinde olduğu için "hemos hecho" uygundur. "Hicimos" geçmiş zaman, "vamos a hacer" gelecek plandır.'
+                    },
+                    {
+                        q: 'Vosotros _____ (ver) esa película tres veces esta semana.',
+                        a: 'habéis visto',
+                        d: ['visteis', 'veis', 'vais a ver'],
+                        exp: '"Esta semana" kapsamında tekrarlanan eylem için "habéis visto" (düzensiz ortaç: visto) kullanılır.'
+                    },
+                    {
+                        q: 'Ellos _____ (decir) que llegan en diez minutos.',
+                        a: 'han dicho',
+                        d: ['dijeron', 'dicen', 'van a decir'],
+                        exp: 'Az önce/bugün söylenmiş ve etkisi süren söz için "han dicho" (ortaç: dicho) kullanılır. "Dijeron" Indefinido, "dicen" Presente çekimidir.'
+                    },
+                    {
+                        q: 'Mis amigos y yo _____ (escribir) el informe hoy por la mañana.',
+                        a: 'hemos escrito',
+                        d: ['escribimos', 'escribimos ahora', 'vamos a escribir'],
+                        exp: '"Hoy por la mañana" için "hemos escrito" (düzensiz ortaç: escrito) doğrudur.'
+                    }
+                ];
+                const questions = [];
+                for (let i = 0; i < 50; i++) {
+                    const it = cases[i % cases.length];
+                    questions.push(createQ(it.q, it.a, it.d, it.exp));
+                }
+                return shuffleArray(questions);
+            },
+
+            // 16. A2: Belirli Geçmiş Zaman (Pretérito Indefinido) — AYNI ŞAHIS, FARKLI ZAMAN ÇELDIRICILERI
+            'a2-3': () => {
+                const cases = [
+                    {
+                        q: 'Ayer yo _____ (hablar) con el director durante una hora.',
+                        a: 'hablé',
+                        d: ['he hablado', 'hablo', 'voy a hablar'],
+                        exp: '"Ayer" (dün) tamamlanmış geçmiş zamandır; "yo" için Indefinido ("hablé") kullanılır. "He hablado" yakın geçmiş, "hablo" geniş zaman, "voy a hablar" gelecektir.'
+                    },
+                    {
+                        q: 'Anoche tú _____ (comer) paella en el centro.',
+                        a: 'comiste',
+                        d: ['has comido', 'comes', 'vas a comer'],
+                        exp: '"Anoche" (dün gece) bitmiş geçmiş zaman zarfıdır; "tú" için "comiste" doğrudur. "Has comido" Perfecto, "comes" Presente çekimidir.'
+                    },
+                    {
+                        q: 'El año pasado Carlos _____ (ir) a México de vacaciones.',
+                        a: 'fue',
+                        d: ['ha ido', 'va', 'va a ir'],
+                        exp: '"El año pasado" (geçen yıl) tamamlanmış bir dönemdir; "ir" fiilinin 3. tekil Indefinido çekimi "fue" olur. "Ha ido" yakın geçmiş, "va" geniş zamandır.'
+                    },
+                    {
+                        q: 'La semana pasada nosotros _____ (tener) tres exámenes difíciles.',
+                        a: 'tuvimos',
+                        d: ['hemos tenido', 'tenemos', 'vamos a tener'],
+                        exp: '"La semana pasada" (geçen hafta) bitmiş geçmiş zamandır; "tener" için "tuvimos" kullanılır. "Hemos tenido" bu haftaya/yakın geçmişe yöneliktir.'
+                    },
+                    {
+                        q: 'Ayer por la tarde María _____ (hacer) una tarta de chocolate.',
+                        a: 'hizo',
+                        d: ['ha hecho', 'hace', 'va a hacer'],
+                        exp: '"Ayer por la tarde" geçmiş zaman zarfıdır; "hacer" 3. tekil Indefinido çekimi "hizo" olur. "Ha hecho" Perfecto, "hace" Presente çekimidir.'
+                    },
+                    {
+                        q: 'En 2021 vosotros _____ (vivir) en un pueblo cerca del mar.',
+                        a: 'vivisteis',
+                        d: ['habéis vivido', 'vivís', 'vais a vivir'],
+                        exp: 'Tamamlanmış geçmiş bir yıl ("En 2021") için "vivisteis" kullanılır. "Habéis vivido" Perfecto, "vivís" Presente çekimidir.'
+                    },
+                    {
+                        q: 'El sábado pasado ellos _____ (estar) en la montaña.',
+                        a: 'estuvieron',
+                        d: ['han estado', 'están', 'van a estar'],
+                        exp: '"El sábado pasado" (geçen cumartesi) için "estar" fiilinin Indefinido çekimi "estuvieron" olur.'
+                    },
+                    {
+                        q: 'Hace dos días yo _____ (decir) toda la verdad.',
+                        a: 'dije',
+                        d: ['he dicho', 'digo', 'voy a decir'],
+                        exp: '"Hace dos días" (iki gün önce) net geçmiş zamandır; "decir" için "dije" kullanılır. "He dicho" Perfecto, "digo" Presente çekimidir.'
+                    }
+                ];
+                const questions = [];
+                for (let i = 0; i < 50; i++) {
+                    const it = cases[i % cases.length];
+                    questions.push(createQ(it.q, it.a, it.d, it.exp));
+                }
+                return shuffleArray(questions);
+            },
+
+            // 17. A2: Belirsiz Zamir ve Sıfatlar
             'a2-4': () => {
                 const items = [
                     { q: '¿Hay _____ en la oficina ahora? — No, no hay nadie.', a: 'alguien', d: ['nadie', 'algo', 'algún'], exp: 'Soru cümlesinde bir kişinin varlığını sorarken "alguien" (birisi) kullanılır.' },
@@ -939,7 +1030,7 @@
                 return shuffleArray(questions);
             },
 
-            // 18. A2: Karşılaştırma Yapıları (Comparativos)
+            // 18. A2: Karşılaştırma Yapıları
             'a2-5': () => {
                 const items = [
                     { q: 'Madrid es _____ grande _____ Valencia. (Madrid, Valencia\'dan daha büyüktür)', a: 'más / que', d: ['más / como', 'tan / que', 'menos / como'], exp: 'Üstünlük karşılaştırması "más + sıfat + que" kalıbıyla yapılır.' },
@@ -956,6 +1047,90 @@
                 const questions = [];
                 for (let i = 0; i < 50; i++) {
                     const it = items[i % items.length];
+                    questions.push(createQ(it.q, it.a, it.d, it.exp));
+                }
+                return shuffleArray(questions);
+            },
+
+            // 19. A2: Karma Zamanlar (Zaman Zarfları Arenası) — AYNI ÖZNE, FARKLI ZAMANLAR
+            'a2-6': () => {
+                const arena = [
+                    {
+                        q: 'Ayer por la noche nosotros _____ (salir) a cenar con unos amigos.',
+                        a: 'salimos',
+                        d: ['hemos salido', 'salimos ahora', 'vamos a salir'],
+                        exp: '"Ayer por la noche" bitmiş geçmiş zaman zarfıdır; "nosotros" için Indefinido ("salimos") doğrudur. "Hemos salido" yakın geçmiş, "vamos a salir" gelecek plandır.'
+                    },
+                    {
+                        q: 'Esta semana yo _____ (trabajar) mucho desde casa.',
+                        a: 'he trabajado',
+                        d: ['trabajé', 'trabajo', 'voy a trabajar'],
+                        exp: '"Esta semana" (bu hafta) devam eden/kapanmamış dönemdir; "he trabajado" (Perfecto) uygundur. "Trabajé" geçmiş bir noktayı, "voy a trabajar" gelecek planı gösterir.'
+                    },
+                    {
+                        q: 'Todos los días él _____ (beber) dos cafés antes de empezar.',
+                        a: 'bebe',
+                        d: ['bebió', 'ha bebido', 'va a beber'],
+                        exp: '"Todos los días" düzenli alışkanlık bildirir; "él" için Presente ("bebe") kullanılır. "Bebió" geçmişte tek bir olayı, "ha bebido" yakın geçmişi ifade eder.'
+                    },
+                    {
+                        q: 'Mañana ellos _____ (comprar) los billetes para el concierto.',
+                        a: 'van a comprar',
+                        d: ['compraron', 'han comprado', 'compran'],
+                        exp: '"Mañana" gelecek planı belirtir; "van a comprar" (Ir + a) doğrudur. "Compraron" dün/geçmişte aldıklarını, "han comprado" bugüne kadar aldıklarını gösterir.'
+                    },
+                    {
+                        q: 'Hace cinco minutos tú _____ (llegar) a la estación.',
+                        a: 'llegaste',
+                        d: ['has llegado', 'llegas', 'vas a llegar'],
+                        exp: '"Hace cinco minutos" geçmiş zaman dilimidir; "tú" için Indefinido ("llegaste") seçilir. "Has llegado" etkisi süren yakın geçmiş, "vas a llegar" gelecektir.'
+                    },
+                    {
+                        q: 'Hoy nosotros no _____ (ver) las noticias todavía.',
+                        a: 'hemos visto',
+                        d: ['vimos', 'vemos', 'vamos a ver'],
+                        exp: '"Hoy ... todavía" ifadesi yakın geçmiş zamanı ("hemos visto") gerektirir. "Vimos" kapanmış geçmiş, "vamos a ver" gelecektir.'
+                    },
+                    {
+                        q: 'El verano pasado María _____ (aprender) a nadar.',
+                        a: 'aprendió',
+                        d: ['ha aprendido', 'aprende', 'va a aprender'],
+                        exp: '"El verano pasado" (geçen yaz) bitmiş bir dönemdir; "aprendió" (Indefinido) doğrudur. "Ha aprendido" yakın geçmiş, "aprende" şimdiki/geniş zamandır.'
+                    },
+                    {
+                        q: 'Este año vosotros _____ (estudiar) muchísimo español.',
+                        a: 'habéis estudiado',
+                        d: ['estudiasteis', 'estudiáis', 'vais a estudiar'],
+                        exp: '"Este año" (bu yıl) henüz bitmemiş zaman dilimidir; "habéis estudiado" (Perfecto) uygundur. "Estudiasteis" tamamlanmış geçmiş, "vais a estudiar" gelecektir.'
+                    },
+                    {
+                        q: 'La próxima semana yo _____ (empezar) un curso de cocina.',
+                        a: 'voy a empezar',
+                        d: ['empecé', 'he empezado', 'empiezo'],
+                        exp: '"La próxima semana" (gelecek hafta) planı için "voy a empezar" kullanılır. "Empecé" geçmişte başladığını, "he empezado" yakın geçmişi gösterir.'
+                    },
+                    {
+                        q: 'En 2019 mis padres _____ (visitar) Roma por primera vez.',
+                        a: 'visitaron',
+                        d: ['han visitado', 'visitan', 'van a visitar'],
+                        exp: 'Geçmişte kapanmış bir yıl ("En 2019") için Indefinido ("visitaron") kullanılır. "Han visitado" Perfecto, "visitan" Presente çekimidir.'
+                    },
+                    {
+                        q: 'Esta tarde ella _____ (escribir) tres correos importantes.',
+                        a: 'ha escrito',
+                        d: ['escribió', 'escribe', 'va a escribir'],
+                        exp: '"Esta tarde" içinde bulunulan zaman dilimidir; "ha escrito" (düzensiz ortaç: escrito) uygundur. "Escribió" geçmiş, "va a escribir" gelecek zamandır.'
+                    },
+                    {
+                        q: 'Normalmente los domingos nosotros _____ (comer) en familia.',
+                        a: 'comemos',
+                        d: ['comimos', 'hemos comido', 'vamos a comer'],
+                        exp: '"Normalmente los domingos" genel alışkanlıktır; Presente ("comemos") kullanılır. "Comimos" geçmiş, "hemos comido" yakın geçmiş, "vamos a comer" gelecektir.'
+                    }
+                ];
+                const questions = [];
+                for (let i = 0; i < 50; i++) {
+                    const it = arena[i % arena.length];
                     questions.push(createQ(it.q, it.a, it.d, it.exp));
                 }
                 return shuffleArray(questions);
