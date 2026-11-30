@@ -1,18 +1,24 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
+    <!-- Karakter seti ve mobil uyumlu görünüm ayarları -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>La Armada Invencible del Verbo | A1–A2 İspanyolca Test Platformu</title>
-    <!-- Tailwind CSS -->
+    <title>La Armada Invencible del Verbo</title>
+
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
+
+    <!-- Lucide İkon Kütüphanesi -->
     <script src="https://unpkg.com/lucide@latest"></script>
+
     <script>
+        // Tailwind renk ve yazı tipi özelleştirmeleri
         tailwind.config = {
             theme: {
                 extend: {
@@ -29,23 +35,22 @@
                             600: '#4f46e5',
                             700: '#4338ca',
                             900: '#1e1b4b',
-                        },
-                        coral: {
-                            500: '#f43f5e',
-                            600: '#e11d48',
                         }
                     }
                 }
             }
-        }
+        };
     </script>
+
     <style>
+        /* Temel sayfa arka planı ve dokunma davranışı */
         body {
             background-color: #f8fafc;
             color: #0f172a;
             -webkit-tap-highlight-color: transparent;
         }
-        /* Özel Kaydırma Çubuğu */
+
+        /* Sade özel kaydırma çubuğu */
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
@@ -60,7 +65,8 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #94a3b8;
         }
-        /* Kart giriş animasyonu */
+
+        /* Soru kartı giriş animasyonu */
         @keyframes fadeSlideUp {
             from {
                 opacity: 0;
@@ -74,7 +80,8 @@
         .question-card {
             animation: fadeSlideUp 0.25s ease-out forwards;
         }
-        /* Yenile butonu dönme animasyonu */
+
+        /* Yenile butonuna basıldığında 360 derece dönüş */
         .spin-once {
             animation: spin360 0.5s cubic-bezier(0.4, 0, 0.2, 1);
         }
@@ -82,29 +89,57 @@
             from { transform: rotate(0deg); }
             to { transform: rotate(360deg); }
         }
+
+        /* Señor Ben Chang görsel kapsayıcısı ve hover yakınlaştırma efekti */
+        .chang-frame {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1rem;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            box-shadow: 0 6px 18px -6px rgba(15, 23, 42, 0.14);
+            background-color: #1e293b;
+            transition: box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+        }
+        .chang-frame:hover {
+            box-shadow: 0 14px 28px -8px rgba(79, 70, 229, 0.25);
+            border-color: rgba(99, 102, 241, 0.45);
+        }
+        .chang-frame img {
+            display: block;
+            width: 100%;
+            height: 156px;
+            object-fit: cover;
+            object-position: center 22%;
+            transform: scale(1);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
+        .chang-frame:hover img {
+            transform: scale(1.16);
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-brand-100 selection:text-brand-900">
 
-    <!-- Mobil Menü Arka Plan Karartması -->
+    <!-- Mobil menü açıkken arka planı karartan katman -->
     <div id="mobile-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-30 hidden lg:hidden transition-opacity"></div>
 
     <div class="min-h-screen flex flex-col lg:flex-row">
-        
-        <!-- SOL SIDEBAR (Konu Listesi) -->
+
+        <!-- SOL KENAR ÇUBUĞU (Konu Menüsü) -->
         <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-80 bg-white border-r border-slate-200/80 flex flex-col transition-transform duration-300 -translate-x-full lg:translate-x-0 shadow-xl lg:shadow-none">
-            <!-- Logo & Başlık -->
-            <div class="p-5 border-b border-slate-100 flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-800 text-white flex items-center justify-center font-display font-extrabold text-lg shadow-md shadow-brand-500/20">
-                        ES
-                    </div>
-                    <div>
-                        <h1 class="font-display font-bold text-slate-900 text-sm sm:text-base leading-tight">La Armada Invencible del Verbo</h1>
-                        <p class="text-[11px] text-slate-500 font-medium leading-snug mt-0.5">A1–A2 İspanyolca • 50 Soruluk Dinamik Testler &amp; Zaman Çekimi Arenası</p>
-                    </div>
+
+            <!-- Sol Üst Alan: Yalnızca Señor Ben Chang Görseli (ES rozeti ve metinler kaldırıldı) -->
+            <div class="p-4 border-b border-slate-100 flex items-start justify-between gap-2">
+                <div class="chang-frame flex-1" title="¡Silencio! — Señor Ben Chang">
+                    <img
+                        id="senor-chang-img"
+                        src="https://upload.wikimedia.org/wikipedia/en/thumb/3/36/Senor_Chang_Season_1.jpg/440px-Senor_Chang_Season_1.jpg"
+                        alt="Señor Ben Chang sombrero ve yeşil yelekle tahtada ¡Silencio! önünde"
+                        onerror="this.onerror=null;this.src='https://placehold.co/600x360/1e293b/f8fafc?text=%C2%A1Silencio!+Senor+Chang';"
+                    >
                 </div>
-                <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100">
+                <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 shrink-0" aria-label="Menüyü Kapat">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
@@ -113,30 +148,35 @@
             <div class="p-3 border-b border-slate-100">
                 <div class="relative">
                     <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-                    <input type="text" id="topic-search" oninput="filterTopics(this.value)" placeholder="Konu ara..." class="w-full pl-9 pr-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all">
+                    <input
+                        type="text"
+                        id="topic-search"
+                        oninput="filterTopics(this.value)"
+                        placeholder="Konu ara..."
+                        class="w-full pl-9 pr-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all"
+                    >
                 </div>
             </div>
 
-            <!-- Konular Listesi -->
+            <!-- 19 Konunun Listelendiği Alan -->
             <nav id="topic-list" class="flex-1 overflow-y-auto p-3 space-y-5">
-                <!-- JS ile doldurulacak -->
+                <!-- JavaScript ile doldurulur -->
             </nav>
 
-            <!-- Alt Bilgi -->
+            <!-- Alt Durum Çubuğu -->
             <div class="p-4 border-t border-slate-100 bg-slate-50/70 text-xs text-slate-500 flex items-center justify-between">
                 <span>19 Konu • 950 Dinamik Soru</span>
-                <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-semibold">v3.0</span>
+                <span class="px-2 py-0.5 rounded-full bg-brand-100 text-brand-700 font-semibold">A1–A2</span>
             </div>
         </aside>
 
         <!-- SAĞ ANA İÇERİK ALANI -->
         <main class="flex-1 flex flex-col min-w-0">
-            
-            <!-- ÜST STICKY HEADER (Başlık, Skor, Progress Bar & Refresh Butonu) -->
+
+            <!-- Üst Sabit Başlık, Skor ve Refresh Butonu -->
             <header class="sticky top-0 z-20 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
                 <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3.5">
                     <div class="flex items-center justify-between gap-3">
-                        <!-- Sol: Mobil Menü Butonu & Aktif Konu Başlığı -->
                         <div class="flex items-center gap-3 min-w-0">
                             <button onclick="toggleSidebar()" class="lg:hidden p-2.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 active:scale-95 transition-all shrink-0" aria-label="Menüyü Aç">
                                 <i data-lucide="menu" class="w-5 h-5"></i>
@@ -144,22 +184,26 @@
                             <div class="min-w-0">
                                 <div class="flex items-center gap-2">
                                     <span id="current-level-badge" class="px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider rounded-md bg-brand-100 text-brand-700">A1</span>
-                                    <span class="text-xs text-slate-400 font-medium hidden sm:inline">50 Soruluk İnteraktif Test</span>
+                                    <span class="text-xs text-slate-400 font-medium hidden sm:inline">50 Soruluk Dinamik Test</span>
                                 </div>
-                                <h2 id="current-topic-title" class="font-display font-bold text-slate-900 text-base sm:text-xl truncate mt-0.5">
+                                <h1 id="current-topic-title" class="font-display font-bold text-slate-900 text-base sm:text-xl truncate mt-0.5">
                                     Yükleniyor...
-                                </h2>
+                                </h1>
                             </div>
                         </div>
 
-                        <!-- Sağ: Soruları Yenile (Refresh) Butonu -->
-                        <button id="refresh-btn" onclick="refreshCurrentQuiz()" class="shrink-0 inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 active:scale-95 text-white font-semibold text-xs sm:text-sm shadow-sm shadow-brand-600/25 transition-all cursor-pointer">
+                        <!-- Sağ Üst Yenile (Refresh) Butonu -->
+                        <button
+                            id="refresh-btn"
+                            onclick="refreshCurrentQuiz()"
+                            class="shrink-0 inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 active:scale-95 text-white font-semibold text-xs sm:text-sm shadow-sm shadow-brand-600/25 transition-all cursor-pointer"
+                        >
                             <i id="refresh-icon" data-lucide="refresh-cw" class="w-4 h-4"></i>
                             <span>Soruları Yenile</span>
                         </button>
                     </div>
 
-                    <!-- Skor Takibi ve İlerleme Çubuğu -->
+                    <!-- Skor Göstergeleri ve İlerleme Çubuğu -->
                     <div class="mt-3 pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                         <div class="flex items-center gap-3 sm:gap-5 text-xs sm:text-sm font-medium">
                             <div class="flex items-center gap-1.5 text-emerald-600">
@@ -176,7 +220,6 @@
                             </div>
                         </div>
 
-                        <!-- Progress Bar -->
                         <div class="flex items-center gap-2.5 flex-1 max-w-xs">
                             <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
                                 <div id="progress-bar" class="h-full bg-gradient-to-r from-brand-500 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
@@ -187,35 +230,35 @@
                 </div>
             </header>
 
-            <!-- TEST SORULARI ALANI -->
+            <!-- Test Soruları ve Konu Özeti -->
             <div class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
-                
-                <!-- Konu Kısa Bilgi Kartı -->
+
+                <!-- Konu Özeti Kartı -->
                 <div id="topic-summary-box" class="mb-6 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-brand-50 via-indigo-50/60 to-amber-50/40 border border-brand-100/80 flex items-start gap-3.5">
                     <div class="p-2 rounded-xl bg-white text-brand-600 shadow-xs shrink-0 mt-0.5">
                         <i data-lucide="sparkles" class="w-5 h-5"></i>
                     </div>
                     <div>
-                        <h3 class="text-sm font-bold text-slate-800">Konu Özeti & İpucu</h3>
+                        <h2 class="text-sm font-bold text-slate-800">Konu Özeti & İpucu</h2>
                         <p id="topic-description" class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
                             Konu açıklaması yükleniyor...
                         </p>
                     </div>
                 </div>
 
-                <!-- 50 Sorunun Listeleneceği Konteyner -->
+                <!-- 50 Soru Kartı Alanı -->
                 <div id="questions-container" class="space-y-5">
-                    <!-- JS ile 50 soru kartı oluşturulacak -->
+                    <!-- JavaScript ile 50 soru üretilir -->
                 </div>
 
-                <!-- Test Sonu Özet & Tekrar Çöz Butonu -->
+                <!-- Test Sonu Aksiyon Kartı -->
                 <div class="mt-10 p-6 sm:p-8 rounded-2xl bg-white border border-slate-200/80 text-center shadow-xs">
                     <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mx-auto mb-3">
                         <i data-lucide="award" class="w-6 h-6"></i>
                     </div>
                     <h3 class="font-display font-bold text-lg text-slate-900">Bu Konudaki 50 Soruyu Tamamladın mı?</h3>
                     <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">
-                        "Soruları Yenile" butonuna basarak aynı konudan yeni cümle yapıları, farklı özne çekimleri ve karıştırılmış şıklarla 50 yeni soru oluşturabilirsin.
+                        "Soruları Yenile" butonuna tıklayarak aynı konudan farklı zaman zarfları, özne çekimleri ve karıştırılmış şıklarla 50 yeni soru üretebilirsin.
                     </p>
                     <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
                         <button onclick="refreshCurrentQuiz(); window.scrollTo({top: 0, behavior: 'smooth'});" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-sm transition-all cursor-pointer">
@@ -243,17 +286,17 @@
 
     <script>
         // ============================================================================
-        // 1. KONU TANIMLARI (A1: 13 Konu, A2: 6 Konu = Toplam 19 Konu)
+        // 1. KONU TANIMLARI (13 A1 Konusu + 6 A2 Konusu = 19 Konu)
         // ============================================================================
         const TOPICS = [
-            // A1 KONULARI
+            // A1 KONULARI (1-13)
             {
                 id: 'a1-1',
                 level: 'A1',
                 number: 1,
                 title: 'Alfabe, Telaffuz ve Selamlaşma',
                 subtitle: 'El Alfabeto y Saludos',
-                desc: 'İspanyolcada "H" harfi okunmaz (Hola -> Ola). "LL" ve "Y" genellikle "y" gibi, "Ñ" ise "ny" gibi okunur. Günün saatlerine göre selamlaşma ve vedalaşma kalıplarını pekiştirin.'
+                desc: 'İspanyolcada "H" harfi sessizdir (Hola -> Ola). "LL" ve "Y" genellikle "y" gibi, "Ñ" ise "ny" gibi okunur. Günün saatlerine göre selamlaşma ve vedalaşma kalıplarını pekiştirin.'
             },
             {
                 id: 'a1-2',
@@ -261,7 +304,7 @@
                 number: 2,
                 title: "Kişi Zamirleri ve 'Ser' Fiili",
                 subtitle: 'Pronombres y Verbo Ser',
-                desc: 'Kalıcı özellikler, meslek, milliyet, karakter ve kimlik bildirirken SER fiili kullanılır: Yo soy, Tú eres, Él/Ella/Usted es, Nosotros somos, Vosotros sois, Ellos/Ellas/Ustedes son.'
+                desc: 'Kalıcı özellikler, meslek, milliyet, karakter ve kimlik bildirirken SER kullanılır: Yo soy, Tú eres, Él/Ella/Usted es, Nosotros somos, Vosotros sois, Ellos/Ellas/Ustedes son.'
             },
             {
                 id: 'a1-3',
@@ -269,7 +312,7 @@
                 number: 3,
                 title: "'Estar' Fiili ve Ser/Estar Farkı",
                 subtitle: 'Verbo Estar y Diferencias',
-                desc: 'Konum (nerede olduğu), geçici duygular, fiziksel durumlar ve eylem sonuçları için ESTAR kullanılır: Yo estoy, Tú estás, Él/Ella está, Nosotros estamos, Vosotros estáis, Ellos están.'
+                desc: 'Konum, geçici duygular ve anlık durumlar için ESTAR kullanılır: Yo estoy, Tú estás, Él/Ella está, Nosotros estamos, Vosotros estáis, Ellos están.'
             },
             {
                 id: 'a1-4',
@@ -277,7 +320,7 @@
                 number: 4,
                 title: 'İsimlerde Cinsiyet ve Çoğul Yapma',
                 subtitle: 'Género y Número',
-                desc: 'Genellikle -o ile biten isimler eril (masculino), -a ile bitenler dişildir (femenino). Ünlüyle bitenlere -s, ünsüzle bitenlere -es eklenerek çoğul yapılır (-z harfi çoğulda -ces olur).'
+                desc: 'Ünlüyle biten isimlere -s, ünsüzle bitenlere -es eklenerek çoğul yapılır; -z ile biten isimler çoğulda -ces olur (lápiz -> lápices).'
             },
             {
                 id: 'a1-5',
@@ -285,7 +328,7 @@
                 number: 5,
                 title: 'Belirli ve Belirsiz Artikeller',
                 subtitle: 'Artículos Definidos e Indefinidos',
-                desc: 'Belirli artikeller: el, la, los, las. Belirsiz artikeller: un, una, unos, unas. İsmin cinsiyetine ve tekil/çoğul durumuna göre uyum sağlar.'
+                desc: 'Belirli artikeller: el, la, los, las. Belirsiz artikeller: un, una, unos, unas. İsmin cinsiyetine ve tekil/çoğul durumuna uyum sağlar.'
             },
             {
                 id: 'a1-6',
@@ -293,7 +336,7 @@
                 number: 6,
                 title: 'Geniş Zaman Düzenli Fiiller (-AR, -ER, -IR)',
                 subtitle: 'Presente de Indicativo - Regulares',
-                desc: 'Fiil mastar ekleri (-ar, -er, -ir) atılır ve özneye göre düzenli ekler getirilir. Örn: Hablar -> hablo, hablas, habla... Comer -> como, comes... Vivir -> vivo, vives...'
+                desc: 'Mastar ekleri (-ar, -er, -ir) atılır ve özneye göre düzenli ekler getirilir: hablar, comer, vivir, estudiar, leer, escribir.'
             },
             {
                 id: 'a1-7',
@@ -301,7 +344,7 @@
                 number: 7,
                 title: 'Geniş Zaman Düzensiz Fiiller',
                 subtitle: 'Presente - Irregulares (Tener, Ir, Hacer, Querer, Poder)',
-                desc: 'Kök değişimi (e->ie, o->ue) veya 1. tekil şahısta (-go) düzensizliği gösteren sık kullanılan fiiller: Tener (tengo, tienes), Ir (voy, vas), Hacer (hago), Querer (quiero), Poder (puedo).'
+                desc: 'Kök değişimi (e->ie, o->ue) veya 1. tekil şahısta (-go) düzensizliği gösteren sık kullanılan fiilleri çalışın.'
             },
             {
                 id: 'a1-8',
@@ -309,7 +352,7 @@
                 number: 8,
                 title: 'Dönüşlü Fiiller (Verbos Reflexivos)',
                 subtitle: 'Llamarse, Levantarse, Ducharse',
-                desc: 'Eylemin özneye geri döndüğü fiillerdir. Fiilden önce dönüşlülük zamirleri (me, te, se, nos, os, se) kullanılır: Yo me levanto, Tú te duchas, Él se llama.'
+                desc: 'Dönüşlülük zamirleri (me, te, se, nos, os, se) ile çekilen günlük rutin fiillerini uygulayın.'
             },
             {
                 id: 'a1-9',
@@ -317,7 +360,7 @@
                 number: 9,
                 title: "'Gustar' ve Benzeri Fiiller",
                 subtitle: 'Verbo Gustar, Encantar, Interesar',
-                desc: 'Bu fiiller sevilen şeyin tekil veya çoğul olmasına göre çekilir! Tekil isim/mastar için "gusta / encanta", çoğul isimler için "gustan / encantan" + (A mí me, A ti te, A él le...).'
+                desc: 'Tekil isim ve mastarlar için "gusta / encanta", çoğul isimler için "gustan / encantan" kullanılır.'
             },
             {
                 id: 'a1-10',
@@ -325,7 +368,7 @@
                 number: 10,
                 title: 'İyelik ve İşaret Sıfatları',
                 subtitle: 'Posesivos y Demostrativos',
-                desc: 'İyelik: mi/mis, tu/tus, su/sus, nuestro(a)/os(as), vuestro(a)/os(as). İşaret: este/esta (bu), ese/esa (şu), aquel/aquella (o - uzaktaki).'
+                desc: 'İyelik sıfatları (mi/mis, tu/tus, su/sus, nuestro/a/os/as) ve uzaklığa göre işaret sıfatları (este, ese, aquel).'
             },
             {
                 id: 'a1-11',
@@ -333,7 +376,7 @@
                 number: 11,
                 title: 'Sayılar, Saatler, Günler ve Aylar',
                 subtitle: 'Números, Horas, Días y Meses',
-                desc: 'Saat 1 için "Es la una", diğer tüm saatler için "Son las dos/tres..." kullanılır. Günler ve aylar küçük harfle yazılır. Günlerin önünde "el" veya "los" artikeli kullanılır.'
+                desc: 'Saat 1 için "Es la una", diğer saatler için "Son las...", buçuk için "y media", çeyrek için "cuarto".'
             },
             {
                 id: 'a1-12',
@@ -341,7 +384,7 @@
                 number: 12,
                 title: "Yer Edatları ve 'Hay' Kullanımı",
                 subtitle: "Preposiciones de Lugar y 'Hay'",
-                desc: '"Hay" (var) hem tekil hem çoğul belirsiz varlıklar için değişmeden kullanılır. Yer edatları: encima de (üstünde), debajo de (altında), al lado de (yanında), delante de, detrás de, entre.'
+                desc: 'Belirsiz varlıklar için "hay" (var), yer bildirmek için "encima de, debajo de, al lado de, entre, delante de, detrás de".'
             },
             {
                 id: 'a1-13',
@@ -349,33 +392,33 @@
                 number: 13,
                 title: 'Soru Kalıpları (Interrogativos)',
                 subtitle: 'Qué, Quién, Dónde, Cuándo, Cómo, Cuánto',
-                desc: 'Soru kelimeleri her zaman vurgu işareti (tilde) alır: ¿Qué? (Ne), ¿Quién/Quiénes? (Kim), ¿Dónde? (Nerede), ¿Cuándo? (Ne zaman), ¿Cómo? (Nasıl), ¿Cuánto/a/os/as? (Ne kadar/Kaç).'
+                desc: 'Vurgulu soru sözcükleriyle yer, zaman, kişi, miktar, neden ve durum sorularını ayırt edin.'
             },
 
-            // A2 KONULARI
+            // A2 KONULARI (14-19)
             {
                 id: 'a2-1',
                 level: 'A2',
                 number: 14,
                 title: 'Yakın Gelecek Zaman: Ir + a + Mastar',
                 subtitle: 'Futuro Próximo: Ir + a + Infinitivo',
-                desc: 'Planlanmış gelecek eylemleri için "IR" çekimi + "a" + mastar kullanılır. Şıklarda aynı şahsın Presente, Indefinido ve Perfecto çekimleri yer alır; zaman zarfına (mañana, el próximo fin de semana vb.) göre seçim yapın.'
+                desc: 'Planlı gelecek eylemler için "ir + a + mastar" kullanılır. Şıklarda aynı şahsın Presente, Indefinido ve Perfecto çekimleri bulunur; zaman zarfına göre seçin.'
             },
             {
                 id: 'a2-2',
                 level: 'A2',
                 number: 15,
-                title: 'Yakın Geçmiş Zaman (Pretérito Perfecto)',
-                subtitle: 'Haber + Participio Pasado',
-                desc: 'Henüz bitmemiş zaman dilimleriyle (esta semana, hoy, este mes, todavía no) kullanılır: he/has/ha/hemos/habéis/han + ortaç. Şıklarda aynı şahsın Indefinido, Presente ve Ir+a çekimleriyle farkını ayırt edin.'
+                title: 'Yakın Geçmiş Zaman (Pretérito Perfecto & Acabar de)',
+                subtitle: 'Haber + Participio Pasado y Acabar de',
+                desc: 'Henüz kapanmamış zaman dilimleri (esta semana, hoy, todavía no) için haber + ortaç ve "acabar de + mastar" (az önce yapmak) yapılarını test edin.'
             },
             {
                 id: 'a2-3',
                 level: 'A2',
                 number: 16,
                 title: 'Belirli Geçmiş Zaman (Pretérito Indefinido)',
-                subtitle: 'Düzenli ve Temel Düzensizler',
-                desc: 'Geçmişte kapanmış zaman dilimleriyle (ayer, anoche, el año pasado, en 2020) kullanılır. Şıklarda aynı şahsın Perfecto, Presente ve Ir+a çekimleriyle zaman zarfı mantığını sınayın.'
+                subtitle: 'Pasado Definido - Regulares e Irregulares',
+                desc: 'Tamamlanmış geçmiş zaman zarflarıyla (ayer, anoche, el año pasado, en 2020) kullanılan düzenli ve düzensiz çekimleri ayırt edin.'
             },
             {
                 id: 'a2-4',
@@ -383,7 +426,7 @@
                 number: 17,
                 title: 'Belirsiz Zamir ve Sıfatlar (Indefinidos)',
                 subtitle: 'Algo, Nada, Alguien, Nadie, Algún, Ningún',
-                desc: 'Olumlu: algo (bir şey), alguien (birisi), algún/alguna (bazı/herhangi bir). Olumsuz: nada (hiçbir şey), nadie (hiç kimse), ningún/ninguna (hiçbir). Eril tekil isim önünde alguno -> algún, ninguno -> ningún olur.'
+                desc: 'Olumlu ve olumsuz cümlelerde belirsiz zamir/sıfat kullanımları ve isim önündeki kısalma kuralları (algún, ningún).'
             },
             {
                 id: 'a2-5',
@@ -391,7 +434,7 @@
                 number: 18,
                 title: 'Karşılaştırma Yapıları (Comparativos)',
                 subtitle: 'Más... que, Menos... que, Tan... como',
-                desc: 'Üstünlük: más + sıfat/zarf + que (...-den daha). Azlık: menos + sıfat/zarf + que. Eşitlik: tan + sıfat + como (kadar) veya tanto/a/os/as + isim + como. Düzensizler: mejor, peor, mayor, menor.'
+                desc: 'Üstünlük, azlık, eşitlik karşılaştırmaları ve düzensiz karşılaştırma sıfatları (mejor, peor, mayor, menor).'
             },
             {
                 id: 'a2-6',
@@ -399,14 +442,14 @@
                 number: 19,
                 title: 'Karma Zamanlar (Zaman Zarfları Arenası)',
                 subtitle: 'Presente, Perfecto, Indefinido, Ir + a, Acabar de',
-                desc: 'Cümledeki zaman zarflarına (ayer, esta semana, todos los días, mañana, ahora mismo, hace cinco minutos) bakarak doğru zaman çekimini seçin; tüm şıklar aynı özne (şahıs) için çekilmiştir.'
+                desc: 'Şıkların tamamı aynı özneye göre çekilmiştir; cümledeki zaman zarflarına bakarak doğru zamanı seçin.'
             }
         ];
 
         // ============================================================================
-        // 2. ZENGİN SORU ÜRETİM MOTORU (HER KONU İÇİN 50 SORU + ZAMAN ÇELDIRICILERI)
+        // 2. DİNAMİK SORU ÜRETİM MOTORU (HER KONU İÇİN 50 SORU)
         // ============================================================================
-        
+
         function shuffleArray(arr) {
             const copy = [...arr];
             for (let i = copy.length - 1; i > 0; i--) {
@@ -417,723 +460,379 @@
         }
 
         function createQ(questionText, correctAnswer, distractors, explanation) {
-            const uniqueDistractors = [...new Set(distractors.filter(d => d !== correctAnswer))];
-            const selectedDistractors = shuffleArray(uniqueDistractors).slice(0, 3);
-            const allOptions = shuffleArray([correctAnswer, ...selectedDistractors]);
-            const correctIndex = allOptions.indexOf(correctAnswer);
-            return {
-                q: questionText,
-                options: allOptions,
-                answer: correctIndex,
-                explanation: explanation
-            };
+            try {
+                const uniqueDistractors = [...new Set(distractors.filter((d) => d && d !== correctAnswer))];
+                const selectedDistractors = shuffleArray(uniqueDistractors).slice(0, 3);
+                while (selectedDistractors.length < 3) {
+                    selectedDistractors.push(`Seçenek ${selectedDistractors.length + 1}`);
+                }
+                const allOptions = shuffleArray([correctAnswer, ...selectedDistractors]);
+                const correctIndex = allOptions.indexOf(correctAnswer);
+                return {
+                    q: questionText,
+                    options: allOptions,
+                    answer: correctIndex,
+                    explanation: explanation
+                };
+            } catch (err) {
+                return {
+                    q: questionText,
+                    options: [correctAnswer, 'Seçenek B', 'Seçenek C', 'Seçenek D'],
+                    answer: 0,
+                    explanation: explanation
+                };
+            }
         }
 
-        // Ortak Özne Havuzu (idx: 0=yo, 1=tú, 2=él/ella/usted, 3=nosotros, 4=vosotros, 5=ellos/ellas/ustedes)
         const SUBJECTS_ALL = [
             { p: 'Yo', idx: 0, tr: 'Ben' },
             { p: 'Tú', idx: 1, tr: 'Sen' },
             { p: 'Él', idx: 2, tr: 'O (eril)' },
             { p: 'Ella', idx: 2, tr: 'O (dişil)' },
             { p: 'Usted', idx: 2, tr: 'Siz (resmi)' },
-            { p: 'Carlos', idx: 2, tr: 'Carlos (3. tekil)' },
-            { p: 'María', idx: 2, tr: 'María (3. tekil)' },
+            { p: 'Carlos', idx: 2, tr: 'Carlos' },
+            { p: 'María', idx: 2, tr: 'María' },
             { p: 'Nosotros', idx: 3, tr: 'Biz' },
-            { p: 'Mis amigos y yo', idx: 3, tr: 'Arkadaşlarım ve ben (Biz)' },
+            { p: 'Mis amigos y yo', idx: 3, tr: 'Arkadaşlarım ve ben' },
             { p: 'Vosotros', idx: 4, tr: 'Sizler' },
             { p: 'Ellos', idx: 5, tr: 'Onlar (eril)' },
             { p: 'Ellas', idx: 5, tr: 'Onlar (dişil)' },
             { p: 'Ustedes', idx: 5, tr: 'Sizler (resmi)' },
-            { p: 'Los estudiantes', idx: 5, tr: 'Öğrenciler (3. çoğul)' }
+            { p: 'Los estudiantes', idx: 5, tr: 'Öğrenciler' }
         ];
 
-        // Konu Bazlı Dinamik Soru Üreteçleri
         const GENERATORS = {
-            // 1. Alfabe, Telaffuz ve Selamlaşma
             'a1-1': () => {
                 const bank = [
                     () => createQ('İspanyolcada sabah saat 09:00\'da birine nasıl "Günaydın" dersiniz?', 'Buenos días', ['Buenas tardes', 'Buenas noches', 'Hasta luego'], 'Sabah saatlerinden öğlene kadar "Buenos días" kullanılır.'),
-                    () => createQ('Öğleden sonra saat 16:00\'da kullanılması gereken selamlaşma ifadesi hangisidir?', 'Buenas tardes', ['Buenos días', 'Buenas noches', 'Muchas gracias'], 'Öğleden sonra akşam hava kararana kadar "Buenas tardes" denir.'),
-                    () => createQ('Gece yatarken veya saat 22:00\'de vedalaşırken ne söylenir?', 'Buenas noches', ['Buenos días', 'Buenas tardes', 'De nada'], 'Gece selamlaşmalarında ve iyi geceler dilerken "Buenas noches" kullanılır.'),
-                    () => createQ('"Hola, ¿qué tal?" sorusuna verilebilecek en doğal olumlu cevap hangisidir?', 'Muy bien, gracias. ¿Y tú?', ['Me llamo Pedro', 'Soy de España', 'Tengo veinte años'], '"¿Qué tal?" (Nasılsın/Ne haber?) sorusuna "Muy bien, gracias" (Çok iyiyim, teşekkürler) yanıtı verilir.'),
-                    () => createQ('İspanyolcada "H" harfinin telaffuz kuralı nedir?', 'Hiç okunmaz (sessizdir)', ['Türkçedeki H gibi sert okunur', 'Ş gibi okunur', 'J gibi hırıltılı okunur'], 'İspanyolcada "H" harfi her zaman sessizdir. Örneğin "Hola" -> "Ola" şeklinde okunur.'),
-                    () => createQ('"España" kelimesindeki "ñ" harfi nasıl telaffuz edilir?', 'ny (Espanya)', ['n (Espana)', 'ng (Espanga)', 'y (Espaya)'], '"Ñ" harfi Türkçedeki "ny" sesine benzer şekilde okunur (Espanya).'),
-                    () => createQ('Birisi size "Muchas gracias" dediğinde kibar bir şekilde nasıl karşılık verirsiniz?', 'De nada', ['Por favor', 'Lo siento', 'Salud'], '"Muchas gracias" (Çok teşekkürler) ifadesine "De nada" (Rica ederim) ile cevap verilir.'),
+                    () => createQ('Öğleden sonra saat 16:00\'da kullanılması gereken selamlaşma ifadesi hangisidir?', 'Buenas tardes', ['Buenos días', 'Buenas noches', 'Muchas gracias'], 'Öğleden sonra akşam saatlerine kadar "Buenas tardes" denir.'),
+                    () => createQ('Gece yatarken veya saat 22:30\'da vedalaşırken ne söylenir?', 'Buenas noches', ['Buenos días', 'Buenas tardes', 'De nada'], 'Akşam geç saatlerde ve gece "Buenas noches" kullanılır.'),
+                    () => createQ('"Hola, ¿qué tal?" sorusuna verilebilecek doğal yanıt hangisidir?', 'Muy bien, gracias. ¿Y tú?', ['Me llamo Pedro', 'Soy de España', 'Tengo veinte años'], '"¿Qué tal?" nasılsın/ne haber anlamına gelir; "Muy bien, gracias" ile yanıtlanır.'),
+                    () => createQ('İspanyolcada "H" harfinin telaffuz kuralı nedir?', 'Hiç okunmaz (sessizdir)', ['Türkçedeki H gibi sert okunur', 'Ş gibi okunur', 'J gibi hırıltılı okunur'], 'İspanyolcada "H" harfi her zaman sessizdir ("Hola" -> "Ola").'),
+                    () => createQ('"España" kelimesindeki "ñ" harfi nasıl telaffuz edilir?', 'ny (Espanya)', ['n (Espana)', 'ng (Espanga)', 'y (Espaya)'], '"Ñ" harfi Türkçedeki "ny" sesine benzer şekilde okunur.'),
+                    () => createQ('"Muchas gracias" ifadesine kibar karşılık hangisidir?', 'De nada', ['Por favor', 'Lo siento', 'Salud'], 'Teşekkürlere karşılık "De nada" (Rica ederim) denir.'),
                     () => createQ('"Sonra görüşürüz" anlamına gelen İspanyolca ifade hangisidir?', 'Hasta luego', ['Hasta ayer', 'Buenos días', 'Bienvenido'], '"Hasta luego" daha sonra görüşürüz anlamına gelir.'),
                     () => createQ('"Yarın görüşürüz" demek için hangi kalıp kullanılır?', 'Hasta mañana', ['Hasta pronto', 'Hasta luego', 'Buenas tardes'], '"Mañana" yarın demektir; "Hasta mañana" yarın görüşürüz anlamına gelir.'),
-                    () => createQ('İspanyolcada "Ll" (çift L) harfi standart telaffuzda nasıl okunur?', 'Y sesi gibi (ör. Llamo -> Yamo)', ['K harfi gibi', 'R harfi gibi', 'Hiç okunmaz'], 'Çift L (ll) çoğu İspanyolca lehçesinde "y" sesiyle okunur (Me llamo -> Me yamo).'),
-                    () => createQ('"Por favor" ifadesinin Türkçe karşılığı nedir?', 'Lütfen', ['Teşekkür ederim', 'Özür dilerim', 'Hoş geldiniz'], '"Por favor" rica ederken kullanılan "Lütfen" anlamındaki kelimedir.'),
-                    () => createQ('Birinin adını resmi olarak sormak için hangi soru kullanılır?', '¿Cómo se llama usted?', ['¿Cómo te llamas?', '¿De dónde eres?', '¿Cuántos años tienes?'], 'Resmi hitapta (usted) "se llama" yapısı kullanılır.'),
-                    () => createQ('İspanyolcada soru cümlelerinin başına neden ters soru işareti (¿) konur?', 'Okuyucuya cümlenin soru olduğunu baştan bildirmek için', ['Sadece geçmiş zamanlarda kullanılır', 'Cümleyi olumsuz yapmak için', 'Özel isimleri belirtmek için'], 'İspanyolcada soru ve ünlem cümleleri ters işaretlerle (¿...?, ¡...!) başlar.'),
-                    () => createQ('"Encantado / Encantada" ifadesi ne zaman kullanılır?', 'Biriyle yeni tanışıldığında (Memnun oldum)', ['Yemekten kalkarken', 'Birinden özür dilerken', 'Yol tarifi sorarken'], 'Yeni tanışmalarda erkekler "Encantado", kadınlar "Encantada" (Memnun oldum) der.'),
-                    () => createQ('"Perdón / Disculpa" kelimeleri hangi durumda kullanılır?', 'Özür dilerken veya dikkat çekerken', ['Doğum günü kutlarken', 'Hesap isterken', 'Vedalaşırken'], 'Afedersiniz veya özür dilerim anlamında kullanılır.'),
-                    () => createQ('"Chico" kelimesindeki "ch" harf birleşimi nasıl okunur?', 'Ç (Çiko)', ['Ş (Şiko)', 'K (Kiko)', 'H (Hiko)'], 'İspanyolcada "ch" harfleri Türkçedeki "ç" sesini verir.'),
-                    () => createQ('"Gato" kelimesinde "g" harfi kalın ünlü (a) önünde nasıl okunur?', 'Türkçedeki G gibi (Gato)', ['Hırıltılı H gibi (Hato)', 'Y gibi (Yato)', 'C gibi (Cato)'], 'G harfi a, o, u önünde normal "g", e ve i önünde hırıltılı "h" okunur.'),
-                    () => createQ('"Gente" (insanlar) kelimesinin doğru telaffuzu nasıldır?', 'Hente', ['Gente', 'Cente', 'Kente'], 'G harfi "e" ve "i" harflerinden önce sert/hırıltılı bir "h" sesiyle okunur.'),
-                    () => createQ('"Casa" (ev) kelimesindeki "c" harfi nasıl okunur?', 'K (Kasa)', ['S (Sasa)', 'Ç (Çasa)', 'Z (Zasa)'], 'C harfi a, o, u önünde "k" sesiyle; e, i önünde "s/th" sesiyle okunur.'),
-                    () => createQ('"Cine" (sinema) kelimesi İspanyolcada nasıl telaffuz edilir?', 'Sine / Thine', ['Kine', 'Çine', 'Gine'], 'C harfi "i" ve "e" ünlülerinin önünde "s" (İspanya\'da peltek s/th) olarak okunur.'),
-                    () => createQ('"Adiós" kelimesinin anlamı nedir?', 'Elveda / Hoşça kal', ['Merhaba', 'Günaydın', 'Nasılsın'], '"Adiós" vedalaşırken kullanılan "Hoşça kal / Elveda" sözcüğüdür.'),
-                    () => createQ('"Bienvenido" kelimesi ne anlama gelir?', 'Hoş geldin', ['Güle güle', 'İyi şanslar', 'Afiyet olsun'], 'Birini karşılarken "Bienvenido/a" (Hoş geldin) denir.'),
-                    () => createQ('"¿Cómo estás?" sorusuna "Kötüyüm" demek için hangisi seçilmelidir?', 'Estoy mal', ['Estoy muy bien', 'Más o menos', 'Excelente'], '"Mal" kötü anlamına gelir.'),
-                    () => createQ('"İdare eder / Şöyle böyle" anlamına gelen kalıp hangisidir?', 'Más o menos', ['Muy bien', 'Hasta pronto', 'Muchas gracias'], '"Más o menos" ne iyi ne kötü, idare eder demektir.'),
-                    () => createQ('İspanyol alfabesinde olup İngiliz alfabesinde olmayan özel harf hangisidir?', 'Ñ', ['W', 'K', 'Q'], 'Ñ (eñe) İspanyol alfabesinin karakteristik harfidir.')
+                    () => createQ('İspanyolcada "Ll" (çift L) harfi standart telaffuzda nasıl okunur?', 'Y sesi gibi (ör. Llamo -> Yamo)', ['K harfi gibi', 'R harfi gibi', 'Hiç okunmaz'], 'Çift L (ll) standart telaffuzda "y" sesiyle okunur.'),
+                    () => createQ('"Por favor" ifadesinin Türkçe karşılığı nedir?', 'Lütfen', ['Teşekkür ederim', 'Özür dilerim', 'Hoş geldiniz'], '"Por favor" rica ederken kullanılan "Lütfen" sözcüğüdür.'),
+                    () => createQ('Birinin adını resmi olarak sormak için hangi soru kullanılır?', '¿Cómo se llama usted?', ['¿Cómo te llamas?', '¿De dónde eres?', '¿Cuántos años tienes?'], 'Resmi hitapta (usted) "se llama" kalıbı kullanılır.'),
+                    () => createQ('Soru cümlelerinin başında neden ters soru işareti (¿) bulunur?', 'Cümlenin soru olduğunu baştan göstermek için', ['Sadece geçmiş zamanda kullanılır', 'Cümleyi olumsuz yapmak için', 'Özel isimlerde kullanılır'], 'İspanyolcada soru ve ünlem cümleleri ters işaretlerle (¿...?, ¡...!) başlar.'),
+                    () => createQ('"Encantado / Encantada" ne zaman söylenir?', 'Yeni tanışıldığında (Memnun oldum)', ['Yemekten kalkarken', 'Birinden özür dilerken', 'Yol tarifi sorarken'], 'Yeni tanışmalarda erkekler "Encantado", kadınlar "Encantada" der.'),
+                    () => createQ('"Perdón / Disculpa" hangi durumda kullanılır?', 'Özür dilerken veya dikkat çekerken', ['Doğum günü kutlarken', 'Hesap isterken', 'Vedalaşırken'], 'Afedersiniz veya özür dilerim anlamında kullanılır.'),
+                    () => createQ('"Chico" kelimesindeki "ch" nasıl okunur?', 'Ç (Çiko)', ['Ş (Şiko)', 'K (Kiko)', 'H (Hiko)'], 'İspanyolcada "ch" harf birleşimi "ç" sesi verir.'),
+                    () => createQ('"Gente" (insanlar) kelimesinin doğru telaffuzu nasıldır?', 'Hente', ['Gente', 'Cente', 'Kente'], 'G harfi "e" ve "i" önünde hırıltılı "h" sesiyle okunur.'),
+                    () => createQ('"Cine" (sinema) kelimesi nasıl telaffuz edilir?', 'Sine / Thine', ['Kine', 'Çine', 'Gine'], 'C harfi "i" ve "e" önünde "s" (İspanya\'da peltek s/th) okunur.')
                 ];
-                const questions = [];
-                for (let i = 0; i < 50; i++) {
-                    questions.push(bank[i % bank.length]());
-                }
-                return shuffleArray(questions);
+                return shuffleArray(Array.from({ length: 50 }, (_, i) => bank[i % bank.length]()));
             },
 
-            // 2. Kişi Zamirleri ve 'Ser' Fiili
             'a1-2': () => {
                 const serConj = ['soy', 'eres', 'es', 'somos', 'sois', 'son'];
                 const predicates = [
-                    { es: 'estudiante de español', tr: 'İspanyolca öğrencisi' },
-                    { es: 'de Turquía', tr: 'Türkiyeli' },
-                    { es: 'muy inteligente y amable', tr: 'çok zeki ve kibar' },
-                    { es: 'profesor en una universidad', tr: 'üniversitede öğretmen' },
-                    { es: 'de Madrid', tr: 'Madridli' },
-                    { es: 'médico en el hospital', tr: 'hastanede doktor' },
-                    { es: 'muy simpático', tr: 'çok sempatik' },
-                    { es: 'ingeniero', tr: 'mühendis' },
-                    { es: 'amigo de Juan', tr: 'Juan\'ın arkadaşı' },
-                    { es: 'de Estambul', tr: 'İstanbullu' }
+                    'estudiante de español.',
+                    'de Turquía.',
+                    'muy inteligente y amable.',
+                    'profesor en una universidad.',
+                    'de Madrid.',
+                    'médico en el hospital.',
+                    'muy simpático.',
+                    'ingeniero.',
+                    'amigo de Juan.',
+                    'de Estambul.'
                 ];
-                const questions = [];
-                for (let i = 0; i < 50; i++) {
+                return shuffleArray(Array.from({ length: 50 }, (_, i) => {
                     const subj = SUBJECTS_ALL[i % SUBJECTS_ALL.length];
                     const pred = predicates[i % predicates.length];
                     const correct = serConj[subj.idx];
-                    questions.push(createQ(
-                        `${subj.p} _____ ${pred.es}.`,
+                    return createQ(
+                        `${subj.p} _____ ${pred}`,
                         correct,
                         serConj,
-                        `"${subj.p}" (${subj.tr}) öznesi için SER fiilinin geniş zaman çekimi "${correct}" şeklindedir. Kalıcı kimlik/meslek/köken bildirir.`
-                    ));
-                }
-                return shuffleArray(questions);
+                        `"${subj.p}" (${subj.tr}) öznesi için SER fiilinin geniş zaman çekimi "${correct}" şeklindedir.`
+                    );
+                }));
             },
 
-            // 3. 'Estar' Fiili ve Ser/Estar Farkı
             'a1-3': () => {
                 const estarConj = ['estoy', 'estás', 'está', 'estamos', 'estáis', 'están'];
                 const estarCases = [
-                    { s: 'Yo', idx: 0, end: 'muy cansado hoy.', reason: 'Geçici fiziksel durum (yorgunluk) için ESTAR kullanılır.' },
-                    { s: 'Tú', idx: 1, end: 'en la biblioteca ahora.', reason: 'Konum (nerede bulunulduğu) bildirmek için her zaman ESTAR kullanılır.' },
-                    { s: 'Madrid', idx: 2, end: 'en el centro de España.', reason: 'Coğrafi konumlar için bile daima ESTAR fiili kullanılır.' },
-                    { s: 'Nosotros', idx: 3, end: 'muy contentos con el resultado.', reason: 'Geçici duygu ve ruh halleri (mutlu olmak) için ESTAR kullanılır.' },
+                    { s: 'Yo', idx: 0, end: 'muy cansado hoy.', reason: 'Geçici fiziksel durum için ESTAR kullanılır.' },
+                    { s: 'Tú', idx: 1, end: 'en la biblioteca ahora.', reason: 'Konum bildirmek için ESTAR kullanılır.' },
+                    { s: 'Madrid', idx: 2, end: 'en el centro de España.', reason: 'Coğrafi konumlarda ESTAR kullanılır.' },
+                    { s: 'Nosotros', idx: 3, end: 'muy contentos con el resultado.', reason: 'Geçici duygu durumlarında ESTAR kullanılır.' },
                     { s: 'Los libros', idx: 5, end: 'encima de la mesa.', reason: 'Nesnelerin bulunduğu yeri belirtmek için ESTAR kullanılır.' },
-                    { s: 'María', idx: 2, end: 'enferma en casa.', reason: 'Hastalık ve geçici sağlık durumları için ESTAR kullanılır.' },
-                    { s: 'Vosotros', idx: 4, end: 'en el aeropuerto.', reason: 'Bulunulan konumu ifade etmek için ESTAR kullanılır.' },
-                    { s: 'La sopa', idx: 2, end: 'muy caliente todavía.', reason: 'Yiyeceklerin o anki sıcak/soğuk durumu için ESTAR kullanılır.' },
-                    { s: 'Ellos', idx: 5, end: 'de vacaciones en Antalya.', reason: 'Tatilde olma durumu (estar de vacaciones) ESTAR ile kurulur.' },
-                    { s: 'Yo', idx: 0, end: 'nervioso antes del examen.', reason: 'Sınav öncesi heyecan/gerginlik geçici bir duygu olduğu için ESTAR kullanılır.' }
+                    { s: 'María', idx: 2, end: 'enferma en casa.', reason: 'Sağlık durumları için ESTAR kullanılır.' },
+                    { s: 'Vosotros', idx: 4, end: 'en el aeropuerto.', reason: 'Bulunulan konum için ESTAR kullanılır.' },
+                    { s: 'Ellos', idx: 5, end: 'de vacaciones en Antalya.', reason: 'Tatilde olma durumu ESTAR ile ifade edilir.' }
                 ];
                 const serVsEstar = [
-                    { q: 'La fiesta _____ en mi casa esta noche. (Etkinlik yeri)', a: 'es', d: ['está', 'son', 'están'], exp: 'Dikkat! Kişi/nesne konumları ESTAR ile, etkinlik/parti yerleri ise SER (es) ile ifade edilir.' },
-                    { q: 'Mi hermano _____ muy alto y rubio. (Fiziksel özellik)', a: 'es', d: ['está', 'eres', 'estás'], exp: 'Kalıcı fiziksel özellikler (uzun boylu, sarışın) için SER (es) fiili kullanılır.' },
-                    { q: 'El café _____ frío, no me gusta así. (Anlık durum)', a: 'está', d: ['es', 'son', 'soy'], exp: 'Kahvenin soğumuş olması geçici bir durum değişikliğidir, bu yüzden ESTAR (está) kullanılır.' },
-                    { q: 'Hoy _____ lunes, empezamos la semana. (Günler)', a: 'es', d: ['está', 'son', 'están'], exp: 'Günleri, tarihleri ve saatleri söylerken daima SER fiili kullanılır.' },
-                    { q: 'La puerta _____ abierta. (Eylem sonucu durum)', a: 'está', d: ['es', 'son', 'están'], exp: 'Açık/kapalı olma gibi durumlar ESTAR + sıfat ile ifade edilir.' }
+                    { q: 'La fiesta _____ en mi casa esta noche. (Etkinlik yeri)', a: 'es', d: ['está', 'son', 'están'], exp: 'Etkinlik ve parti yerleri SER (es) ile ifade edilir.' },
+                    { q: 'Mi hermano _____ muy alto y rubio. (Fiziksel özellik)', a: 'es', d: ['está', 'eres', 'estás'], exp: 'Kalıcı fiziksel özellikler için SER (es) kullanılır.' },
+                    { q: 'El café _____ frío, no me gusta así. (Anlık durum)', a: 'está', d: ['es', 'son', 'soy'], exp: 'Yiyecek/içeceklerin o anki durumu ESTAR (está) ile söylenir.' },
+                    { q: 'Hoy _____ lunes, empezamos la semana. (Günler)', a: 'es', d: ['está', 'son', 'están'], exp: 'Günler ve tarihler için SER fiili kullanılır.' }
                 ];
-                const questions = [];
-                for (let i = 0; i < 50; i++) {
+                return shuffleArray(Array.from({ length: 50 }, (_, i) => {
                     if (i % 3 === 0) {
                         const item = serVsEstar[i % serVsEstar.length];
-                        questions.push(createQ(item.q, item.a, item.d, item.exp));
-                    } else {
-                        const item = estarCases[i % estarCases.length];
-                        const correct = estarConj[item.idx];
-                        questions.push(createQ(
-                            `${item.s} _____ ${item.end}`,
-                            correct,
-                            [...estarConj, 'es', 'son'],
-                            `${item.reason} "${item.s}" öznesi için doğru çekim "${correct}" olur.`
-                        ));
+                        return createQ(item.q, item.a, item.d, item.exp);
                     }
-                }
-                return shuffleArray(questions);
+                    const item = estarCases[i % estarCases.length];
+                    const correct = estarConj[item.idx];
+                    return createQ(
+                        `${item.s} _____ ${item.end}`,
+                        correct,
+                        [...estarConj, 'es', 'son'],
+                        `${item.reason} "${item.s}" için doğru çekim "${correct}" olur.`
+                    );
+                }));
             },
 
-            // 4. İsimlerde Cinsiyet ve Çoğul Yapma
             'a1-4': () => {
                 const items = [
-                    { q: '"El libro" (kitap) isminin çoğul hali hangisidir?', a: 'Los libros', d: ['Los libroes', 'Las libros', 'El libros'], exp: 'Ünlü ile biten kelimelere -s eklenir; "el" artikeli çoğulda "los" olur.' },
-                    { q: '"La ciudad" (şehir) isminin çoğul hali hangisidir?', a: 'Las ciudades', d: ['Las ciudads', 'Los ciudades', 'La ciudades'], exp: 'Ünsüz (-d) ile biten isimlere -es eklenir; "la" artikeli "las" olur.' },
-                    { q: '"El lápiz" (kurşun kalem) kelimesinin çoğul hali nasıl yazılır?', a: 'Los lápices', d: ['Los lápizes', 'Los lápizs', 'Las lápices'], exp: 'İspanyolcada "-z" ile biten isimler çoğul yapılırken "-z" harfi "-c"ye dönüşür ve "-es" alır.' },
-                    { q: '"La luz" (ışık) kelimesinin doğru çoğul biçimi hangisidir?', a: 'Las luces', d: ['Las luzes', 'Las luzs', 'Los luces'], exp: '-z ile biten "luz" kelimesi çoğulda "luces" olur.' },
-                    { q: 'Aşağıdaki kelimelerden hangisi "-a" ile bitmesine rağmen ERİL (masculino) bir isimdir?', a: 'El problema', d: ['La mesa', 'La casa', 'La ventana'], exp: 'Yunanca kökenli "-ma" ile biten bazı isimler (el problema, el tema, el sistema) erildir.' },
-                    { q: '"El día" (gün) isminin çoğulu hangisidir?', a: 'Los días', d: ['Las días', 'Los díaes', 'El días'], exp: '"Día" kelimesi -a ile bitse de istisnai olarak erildir (el día -> los días).' },
-                    { q: '"La mano" (el) kelimesinin çoğul hali nedir?', a: 'Las manos', d: ['Los manos', 'Las manoes', 'Los manoes'], exp: '"Mano" kelimesi -o ile bitmesine rağmen dişildir (la mano -> las manos).' },
-                    { q: '"El profesor" kelimesinin dişil (kadın öğretmen) karşılığı nedir?', a: 'La profesora', d: ['La profesore', 'El profesora', 'La profesor'], exp: 'Ünsüzle biten meslek isimlerinin sonuna "-a" getirilerek dişil yapılır.' },
-                    { q: '"El actor" (erkek oyuncu) kelimesinin dişil karşılığı hangisidir?', a: 'La actriz', d: ['La actora', 'La actriza', 'El actriz'], exp: '"Actor" kelimesinin düzensiz dişil karşılığı "la actriz"dir.' },
-                    { q: '"El pez" (balık) kelimesinin çoğul hali hangisidir?', a: 'Los peces', d: ['Los pezes', 'Los pezs', 'Las peces'], exp: 'Sonu -z ile biten kelimeler çoğulda -ces eki alır (pez -> peces).' },
-                    { q: '"La televisión" kelimesinin çoğul hali nasıl yazılır?', a: 'Las televisiones', d: ['Las televisiónes', 'Las televisións', 'Los televisiones'], exp: '-ión ile biten kelimeler çoğul olup -es aldığında üzerindeki vurgu işareti (tilde) düşer.' },
-                    { q: '"El mapa" (harita) kelimesi hangi cinsiyete sahiptir?', a: 'Eril (El mapa)', d: ['Dişil (La mapa)', 'Nötr (Lo mapa)', 'Cinsiyetsiz'], exp: '"Mapa" kelimesi -a ile bitmesine rağmen eril bir isimdir (el mapa / los mapas).' },
-                    { q: '"La foto" (fotoğraf) kelimesinin çoğul hali nedir?', a: 'Las fotos', d: ['Los fotos', 'Las fotoes', 'Los fotoes'], exp: '"La fotografía" kelimesinin kısaltması olduğu için dişildir: la foto -> las fotos.' },
-                    { q: '"El autobús" kelimesinin çoğul hali hangisidir?', a: 'Los autobuses', d: ['Los autobúses', 'Los autobúss', 'Las autobuses'], exp: 'Ünsüzle biten kelime -es alır ve vurgu kuralı gereği tilde kalkar: los autobuses.' },
-                    { q: '"El estudiante" (erkek öğrenci) kelimesinin kadın öğrenci karşılığı nedir?', a: 'La estudiante', d: ['La estudianta', 'El estudianta', 'Las estudiante'], exp: '-ante ile biten isimlerin sonu değişmez, sadece başındaki artikel "la" olur.' }
+                    () => createQ('"El libro" (kitap) isminin çoğul hali hangisidir?', 'Los libros', ['Los libroes', 'Las libros', 'El libros'], 'Ünlü ile biten isimlere -s eklenir; "el" çoğulda "los" olur.'),
+                    () => createQ('"La ciudad" (şehir) isminin çoğul hali hangisidir?', 'Las ciudades', ['Las ciudads', 'Los ciudades', 'La ciudades'], 'Ünsüz (-d) ile biten isimlere -es eklenir; "la" çoğulda "las" olur.'),
+                    () => createQ('"El lápiz" (kurşun kalem) kelimesinin çoğul hali nasıl yazılır?', 'Los lápices', ['Los lápizes', 'Los lápizs', 'Las lápices'], '-z ile biten isimler çoğul yapılırken "-z" -> "-c" dönüşür ve "-es" alır.'),
+                    () => createQ('"La luz" (ışık) kelimesinin doğru çoğul biçimi hangisidir?', 'Las luces', ['Las luzes', 'Las luzs', 'Los luces'], '-z ile biten "luz" çoğulda "luces" olur.'),
+                    () => createQ('Aşağıdakilerden hangisi "-a" ile bitmesine rağmen ERİL bir isimdir?', 'El problema', ['La mesa', 'La casa', 'La ventana'], '"El problema" eril bir isimdir.'),
+                    () => createQ('"El día" (gün) isminin çoğulu hangisidir?', 'Los días', ['Las días', 'Los díaes', 'El días'], '"Día" erildir; çoğulu "los días" olur.'),
+                    () => createQ('"La mano" (el) kelimesinin çoğul hali nedir?', 'Las manos', ['Los manos', 'Las manoes', 'El manos'], '"Mano" dişildir; çoğulu "las manos" olur.'),
+                    () => createQ('"El actor" kelimesinin dişil karşılığı hangisidir?', 'La actriz', ['La actora', 'La actriza', 'El actriz'], '"Actor" kelimesinin dişil karşılığı "la actriz"dir.'),
+                    () => createQ('"El pez" (balık) kelimesinin çoğul hali hangisidir?', 'Los peces', ['Los pezes', 'Los pezs', 'Las peces'], 'Sonu -z ile biten kelimeler çoğulda -ces alır.'),
+                    () => createQ('"La foto" (fotoğraf) kelimesinin çoğul hali nedir?', 'Las fotos', ['Los fotos', 'Las fotoes', 'El fotos'], '"La foto" dişildir; çoğulu "las fotos" olur.')
                 ];
-                const questions = [];
-                for (let i = 0; i < 50; i++) {
-                    questions.push(items[i % items.length]());
-                }
-                return shuffleArray(questions);
+                return shuffleArray(Array.from({ length: 50 }, (_, i) => items[i % items.length]()));
             },
 
-            // 5. Belirli ve Belirsiz Artikeller
             'a1-5': () => {
                 const nouns = [
                     { w: 'mesa', g: 'f', pl: false, tr: 'masa' },
                     { w: 'coche', g: 'm', pl: false, tr: 'araba' },
                     { w: 'manzanas', g: 'f', pl: true, tr: 'elmalar' },
                     { w: 'perros', g: 'm', pl: true, tr: 'köpekler' },
-                    { w: 'agua', g: 'f_el', pl: false, tr: 'su (istisna)' },
+                    { w: 'agua', g: 'f_el', pl: false, tr: 'su' },
                     { w: 'universidad', g: 'f', pl: false, tr: 'üniversite' },
                     { w: 'cuadernos', g: 'm', pl: true, tr: 'defterler' },
-                    { w: 'sillas', g: 'f', pl: true, tr: 'sandalyeler' },
-                    { w: 'teléfono', g: 'm', pl: false, tr: 'telefon' },
-                    { w: 'canción', g: 'f', pl: false, tr: 'şarkı' },
-                    { w: 'relajación', g: 'f', pl: false, tr: 'rahatlama' },
-                    { w: 'planeta', g: 'm', pl: false, tr: 'gezegen (eril)' },
-                    { w: 'moto', g: 'f', pl: false, tr: 'motosiklet (dişil)' }
+                    { w: 'sillas', g: 'f', pl: true, tr: 'sandalyeler' }
                 ];
-                const questions = [];
-                for (let i = 0; i < 50; i++) {
+                return shuffleArray(Array.from({ length: 50 }, (_, i) => {
                     const n = nouns[i % nouns.length];
-                    const isDef = i % 2 === 0;
                     if (n.g === 'f_el') {
-                        questions.push(createQ(
-                            'Vurgulu "a" sesiyle başladığı için tekil halde "_____ agua" şeklinde kullanılan kelime hangisidir?',
-                            'el',
-                            ['la', 'los', 'las'],
-                            '"Agua" dişil bir isimdir ancak tekil halde ses uyumundan dolayı "el agua" (çoğulda: las aguas) kullanılır.'
-                        ));
-                    } else if (isDef) {
-                        const ans = n.g === 'm' ? (n.pl ? 'los' : 'el') : (n.pl ? 'las' : 'la');
-                        questions.push(createQ(
-                            `Boşluğa uygun BELİRLİ artikeli seçin: _____ ${n.w} (${n.tr})`,
-                            ans,
-                            ['el', 'la', 'los', 'las'],
-                            `"${n.w}" kelimesi ${n.g === 'm' ? 'eril' : 'dişil'} ve ${n.pl ? 'çoğul' : 'tekil'} olduğu için belirli artikeli "${ans}" olur.`
-                        ));
-                    } else {
-                        const ans = n.g === 'm' ? (n.pl ? 'unos' : 'un') : (n.pl ? 'unas' : 'una');
-                        questions.push(createQ(
-                            `Boşluğa uygun BELİRSİZ artikeli seçin: _____ ${n.w} (bir / birkaç ${n.tr})`,
-                            ans,
-                            ['un', 'una', 'unos', 'unas'],
-                            `"${n.w}" kelimesi ${n.g === 'm' ? 'eril' : 'dişil'} ve ${n.pl ? 'çoğul' : 'tekil'} olduğu için belirsiz artikeli "${ans}" olur.`
-                        ));
+                        return createQ('Vurgulu "a" sesiyle başladığı için tekil halde "_____ agua" şeklinde kullanılan kelime hangisidir?', 'el', ['la', 'los', 'las'], 'Tekil "agua" önünde ses uyumundan dolayı "el" kullanılır.');
                     }
-                }
-                return shuffleArray(questions);
+                    if (i % 2 === 0) {
+                        const ans = n.g === 'm' ? (n.pl ? 'los' : 'el') : (n.pl ? 'las' : 'la');
+                        return createQ(`BELİRLİ artikeli seçin: _____ ${n.w} (${n.tr})`, ans, ['el', 'la', 'los', 'las'], `"${n.w}" için belirli artikel "${ans}" olur.`);
+                    }
+                    const ans = n.g === 'm' ? (n.pl ? 'unos' : 'un') : (n.pl ? 'unas' : 'una');
+                    return createQ(`BELİRSİZ artikeli seçin: _____ ${n.w} (${n.tr})`, ans, ['un', 'una', 'unos', 'unas'], `"${n.w}" için belirsiz artikel "${ans}" olur.`);
+                }));
             },
 
-            // 6. Geniş Zaman Düzenli Fiiller (-AR, -ER, -IR)
             'a1-6': () => {
                 const verbs = [
-                    { inf: 'hablar', stem: 'habl', type: 'ar', forms: ['hablo', 'hablas', 'habla', 'hablamos', 'habláis', 'hablan'], end: 'español todos los días.' },
-                    { inf: 'trabajar', stem: 'trabaj', type: 'ar', forms: ['trabajo', 'trabajas', 'trabaja', 'trabajamos', 'trabajáis', 'trabajan'], end: 'en una oficina moderna.' },
-                    { inf: 'estudiar', stem: 'estudi', type: 'ar', forms: ['estudio', 'estudias', 'estudia', 'estudiamos', 'estudiáis', 'estudian'], end: 'medicina en Madrid.' },
-                    { inf: 'comer', stem: 'com', type: 'er', forms: ['como', 'comes', 'come', 'comemos', 'coméis', 'comen'], end: 'paella los domingos.' },
-                    { inf: 'beber', stem: 'beb', type: 'er', forms: ['bebo', 'bebes', 'bebe', 'bebemos', 'bebéis', 'beben'], end: 'mucha agua después de correr.' },
-                    { inf: 'leer', stem: 'le', type: 'er', forms: ['leo', 'lees', 'lee', 'leemos', 'leéis', 'leen'], end: 'un libro interesante por la noche.' },
-                    { inf: 'vivir', stem: 'viv', type: 'ir', forms: ['vivo', 'vives', 'vive', 'vivimos', 'vivís', 'viven'], end: 'cerca del parque central.' },
-                    { inf: 'escribir', stem: 'escrib', type: 'ir', forms: ['escribo', 'escribes', 'escribe', 'escribimos', 'escribís', 'escriben'], end: 'correos electrónicos en español.' },
-                    { inf: 'abrir', stem: 'abr', type: 'ir', forms: ['abro', 'abres', 'abre', 'abrimos', 'abrís', 'abren'], end: 'la tienda a las nueve.' }
+                    { inf: 'hablar', forms: ['hablo', 'hablas', 'habla', 'hablamos', 'habláis', 'hablan'], end: 'español todos los días.' },
+                    { inf: 'trabajar', forms: ['trabajo', 'trabajas', 'trabaja', 'trabajamos', 'trabajáis', 'trabajan'], end: 'en una oficina.' },
+                    { inf: 'comer', forms: ['como', 'comes', 'come', 'comemos', 'coméis', 'comen'], end: 'paella los domingos.' },
+                    { inf: 'beber', forms: ['bebo', 'bebes', 'bebe', 'bebemos', 'bebéis', 'beben'], end: 'mucha agua.' },
+                    { inf: 'vivir', forms: ['vivo', 'vives', 'vive', 'vivimos', 'vivís', 'viven'], end: 'cerca del parque.' },
+                    { inf: 'escribir', forms: ['escribo', 'escribes', 'escribe', 'escribimos', 'escribís', 'escriben'], end: 'correos en español.' }
                 ];
-                const questions = [];
-                for (let i = 0; i < 50; i++) {
+                return shuffleArray(Array.from({ length: 50 }, (_, i) => {
                     const subj = SUBJECTS_ALL[i % SUBJECTS_ALL.length];
                     const v = verbs[i % verbs.length];
                     const correct = v.forms[subj.idx];
-                    questions.push(createQ(
-                        `${subj.p} _____ (${v.inf}) ${v.end}`,
-                        correct,
-                        v.forms,
-                        `Düzenli -${v.type.toUpperCase()} fiili olan "${v.inf}", "${subj.p}" (${subj.tr}) öznesine göre "${correct}" şeklinde çekilir.`
-                    ));
-                }
-                return shuffleArray(questions);
+                    return createQ(`${subj.p} _____ (${v.inf}) ${v.end}`, correct, v.forms, `"${v.inf}" fiili "${subj.p}" öznesine göre "${correct}" çekilir.`);
+                }));
             },
 
-            // 7. Geniş Zaman Düzensiz Fiiller
             'a1-7': () => {
                 const irregVerbs = [
-                    { inf: 'tener', forms: ['tengo', 'tienes', 'tiene', 'tenemos', 'tenéis', 'tienen'], end: 'veinticinco años.', rule: 'Tener fiili 1. tekil şahısta "tengo", diğer tekil ve 3. çoğulda e->ie değişimi alır.' },
-                    { inf: 'ir', forms: ['voy', 'vas', 'va', 'vamos', 'vais', 'van'], end: 'al supermercado en autobús.', rule: 'Ir (gitmek) tamamen düzensiz bir fiildir: voy, vas, va, vamos, vais, van.' },
-                    { inf: 'hacer', forms: ['hago', 'haces', 'hace', 'hacemos', 'hacéis', 'hacen'], end: 'los deberes por la tarde.', rule: 'Hacer fiili sadece "Yo" öznesinde "hago" olur, diğer öznelerde düzenli çekilir.' },
-                    { inf: 'querer', forms: ['quiero', 'quieres', 'quiere', 'queremos', 'queréis', 'quieren'], end: 'aprender idiomas extranjeros.', rule: 'Querer (istemek) fiilinde nosotros ve vosotros hariç e -> ie kök değişimi olur.' },
-                    { inf: 'poder', forms: ['puedo', 'puedes', 'puede', 'podemos', 'podéis', 'pueden'], end: 'ayudarte con tu proyecto.', rule: 'Poder (-ebilmek) fiilinde nosotros ve vosotros hariç o -> ue kök değişimi olur.' },
-                    { inf: 'venir', forms: ['vengo', 'vienes', 'viene', 'venimos', 'venís', 'vienen'], end: 'a la fiesta con sus primos.', rule: 'Venir (gelmek) fiili "tener" gibi çekilir: vengo, vienes, viene, venimos, venís, vienen.' },
-                    { inf: 'salir', forms: ['salgo', 'sales', 'sale', 'salimos', 'salís', 'salen'], end: 'de casa a las ocho de la mañana.', rule: 'Salir (çıkmak) fiili "Yo" öznesinde "salgo" şeklinde düzensizdir.' },
-                    { inf: 'dormir', forms: ['duermo', 'duermes', 'duerme', 'dormimos', 'dormís', 'duermen'], end: 'ocho horas cada noche.', rule: 'Dormir (uyumak) fiilinde o -> ue kök değişimi görülür (nosotros/vosotros hariç).' }
+                    { inf: 'tener', forms: ['tengo', 'tienes', 'tiene', 'tenemos', 'tenéis', 'tienen'], end: 'veinticinco años.' },
+                    { inf: 'ir', forms: ['voy', 'vas', 'va', 'vamos', 'vais', 'van'], end: 'al supermercado.' },
+                    { inf: 'hacer', forms: ['hago', 'haces', 'hace', 'hacemos', 'hacéis', 'hacen'], end: 'los deberes por la tarde.' },
+                    { inf: 'querer', forms: ['quiero', 'quieres', 'quiere', 'queremos', 'queréis', 'quieren'], end: 'aprender español.' },
+                    { inf: 'poder', forms: ['puedo', 'puedes', 'puede', 'podemos', 'podéis', 'pueden'], end: 'ayudarte hoy.' },
+                    { inf: 'venir', forms: ['vengo', 'vienes', 'viene', 'venimos', 'venís', 'vienen'], end: 'a la fiesta.' }
                 ];
-                const questions = [];
-                for (let i = 0; i < 50; i++) {
+                return shuffleArray(Array.from({ length: 50 }, (_, i) => {
                     const subj = SUBJECTS_ALL[i % SUBJECTS_ALL.length];
                     const v = irregVerbs[i % irregVerbs.length];
                     const correct = v.forms[subj.idx];
-                    questions.push(createQ(
-                        `${subj.p} _____ (${v.inf}) ${v.end}`,
-                        correct,
-                        v.forms,
-                        `"${subj.p}" için doğru çekim "${correct}" olur. ${v.rule}`
-                    ));
-                }
-                return shuffleArray(questions);
+                    return createQ(`${subj.p} _____ (${v.inf}) ${v.end}`, correct, v.forms, `Düzensiz "${v.inf}" fiili "${subj.p}" için "${correct}" olur.`);
+                }));
             },
 
-            // 8. Dönüşlü Fiiller (Verbos Reflexivos)
             'a1-8': () => {
                 const refVerbs = [
-                    { inf: 'levantarse', forms: ['me levanto', 'te levantas', 'se levanta', 'nos levantamos', 'os levantáis', 'se levantan'], end: 'a las siete de la mañana.' },
-                    { inf: 'ducharse', forms: ['me ducho', 'te duchas', 'se ducha', 'nos duchamos', 'os ducháis', 'se duchan'], end: 'con agua caliente antes de desayunar.' },
-                    { inf: 'llamarse', forms: ['me llamo', 'te llamas', 'se llama', 'nos llamamos', 'os llamáis', 'se llaman'], end: 'Alejandro y vivo en Sevilla.' },
-                    { inf: 'acostarse', forms: ['me acuesto', 'te acuestas', 'se acuesta', 'nos acostamos', 'os acostáis', 'se acuestan'], end: 'temprano entre semana.' },
-                    { inf: 'vestirse', forms: ['me visto', 'te vistes', 'se viste', 'nos vestimos', 'os vestís', 'se visten'], end: 'rápidamente para ir al trabajo.' },
-                    { inf: 'lavarse', forms: ['me lavo', 'te lavas', 'se lava', 'nos lavamos', 'os laváis', 'se lavan'], end: 'las manos antes de comer.' }
+                    { inf: 'levantarse', forms: ['me levanto', 'te levantas', 'se levanta', 'nos levantamos', 'os levantáis', 'se levantan'], end: 'a las siete.' },
+                    { inf: 'ducharse', forms: ['me ducho', 'te duchas', 'se ducha', 'nos duchamos', 'os ducháis', 'se duchan'], end: 'por la mañana.' },
+                    { inf: 'llamarse', forms: ['me llamo', 'te llamas', 'se llama', 'nos llamamos', 'os llamáis', 'se llaman'], end: 'Alejandro.' },
+                    { inf: 'acostarse', forms: ['me acuesto', 'te acuestas', 'se acuesta', 'nos acostamos', 'os acostáis', 'se acuestan'], end: 'temprano.' }
                 ];
-                const questions = [];
-                for (let i = 0; i < 50; i++) {
+                return shuffleArray(Array.from({ length: 50 }, (_, i) => {
                     const subj = SUBJECTS_ALL[i % SUBJECTS_ALL.length];
                     const v = refVerbs[i % refVerbs.length];
                     const correct = v.forms[subj.idx];
-                    questions.push(createQ(
-                        `${subj.p} _____ (${v.inf}) ${v.end}`,
-                        correct,
-                        v.forms,
-                        `Dönüşlü "${v.inf}" fiili "${subj.p}" (${subj.tr}) öznesine uygun zamir (me/te/se/nos/os/se) ile "${correct}" şeklinde çekilir.`
-                    ));
-                }
-                return shuffleArray(questions);
+                    return createQ(`${subj.p} _____ (${v.inf}) ${v.end}`, correct, v.forms, `Dönüşlü "${v.inf}" çekimi "${subj.p}" için "${correct}" olur.`);
+                }));
             },
 
-            // 9. 'Gustar' ve Benzeri Fiiller
             'a1-9': () => {
                 const scenarios = [
-                    { q: 'A mí _____ mucho el chocolate negro.', a: 'me gusta', d: ['me gustan', 'te gusta', 'le gusta'], exp: '"A mí" için zamir "me", "el chocolate" tekil olduğu için fiil "gusta" olur.' },
-                    { q: 'A mí _____ los deportes acuáticos.', a: 'me gustan', d: ['me gusta', 'nos gustan', 'se gustan'], exp: '"Los deportes" çoğul bir isim olduğu için "gustan" kullanılır.' },
-                    { q: '¿A ti _____ viajar en tren?', a: 'te gusta', d: ['te gustan', 'me gusta', 'le gusta'], exp: 'Mastar fiillerle (viajar) daima tekil çekim olan "gusta" kullanılır.' },
-                    { q: 'A ella _____ las películas de ciencia ficción.', a: 'le encantan', d: ['le encanta', 'la encantan', 'les encantan'], exp: '"A ella" için zamir "le", "las películas" çoğul olduğu için "encantan" kullanılır.' },
-                    { q: 'A nosotros _____ mucho la música latina.', a: 'nos gusta', d: ['nos gustan', 'os gusta', 'les gusta'], exp: '"A nosotros" -> zamir "nos"; "la música" tekil -> "gusta".' },
-                    { q: 'A ellos no _____ levantarse temprano.', a: 'les gusta', d: ['les gustan', 'los gusta', 'le gusta'], exp: '"A ellos" için dolaylı nesne zamiri "les"tir; mastar fiil geldiği için "gusta" seçilir.' },
-                    { q: '¿A vosotros _____ el fútbol?', a: 'os interesa', d: ['os interesan', 'vos interesa', 'les interesa'], exp: '"A vosotros" için zamir "os", "el fútbol" tekil olduğu için "interesa" kullanılır.' },
-                    { q: 'A mi padre _____ leer el periódico por la mañana.', a: 'le encanta', d: ['le encantan', 'me encanta', 'les encanta'], exp: '"A mi padre" (3. tekil) -> "le"; mastar fiil (leer) -> tekil "encanta".' },
-                    { q: 'A mis amigos _____ los conciertos de rock.', a: 'les gustan', d: ['les gusta', 'le gustan', 'nos gustan'], exp: '"A mis amigos" (3. çoğul) -> "les"; "los conciertos" (çoğul) -> "gustan".' },
-                    { q: 'A mí _____ la cabeza hoy. (Başım ağrıyor)', a: 'me duele', d: ['me duelen', 'yo duelo', 'le duele'], exp: 'Doler (ağrımak) fiili gustar gibi çalışır: "la cabeza" tekil olduğu için "me duele".' },
-                    { q: 'A Juan _____ los pies después de caminar tanto.', a: 'le duelen', d: ['le duele', 'les duelen', 'se duele'], exp: '"Los pies" (ayaklar) çoğul olduğu için "le duelen" kullanılır.' },
-                    { q: '¿A usted _____ el café con leche?', a: 'le gusta', d: ['te gusta', 'le gustan', 'se gusta'], exp: 'Resmi "usted" öznesi için "le" zamiri ve tekil isim için "gusta" kullanılır.' }
+                    { q: 'A mí _____ mucho el chocolate negro.', a: 'me gusta', d: ['me gustan', 'te gusta', 'le gusta'], exp: '"El chocolate" tekil olduğu için "me gusta" kullanılır.' },
+                    { q: 'A mí _____ los deportes acuáticos.', a: 'me gustan', d: ['me gusta', 'nos gustan', 'se gustan'], exp: '"Los deportes" çoğul olduğu için "me gustan" kullanılır.' },
+                    { q: '¿A ti _____ viajar en tren?', a: 'te gusta', d: ['te gustan', 'me gusta', 'le gusta'], exp: 'Mastar fiillerle (viajar) tekil "te gusta" kullanılır.' },
+                    { q: 'A ella _____ las películas de ciencia ficción.', a: 'le encantan', d: ['le encanta', 'la encantan', 'les encantan'], exp: '"A ella" -> "le", "las películas" çoğul -> "encantan".' },
+                    { q: 'A nosotros _____ mucho la música.', a: 'nos gusta', d: ['nos gustan', 'os gusta', 'les gusta'], exp: '"A nosotros" -> "nos", "la música" tekil -> "gusta".' },
+                    { q: 'A ellos no _____ levantarse temprano.', a: 'les gusta', d: ['les gustan', 'los gusta', 'le gusta'], exp: '"A ellos" -> "les", mastar fiil ile tekil "gusta".' }
                 ];
-                const questions = [];
-                for (let i = 0; i < 50; i++) {
+                return shuffleArray(Array.from({ length: 50 }, (_, i) => {
                     const s = scenarios[i % scenarios.length];
-                    questions.push(createQ(s.q, s.a, s.d, s.exp));
-                }
-                return shuffleArray(questions);
+                    return createQ(s.q, s.a, s.d, s.exp);
+                }));
             },
 
-            // 10. İyelik ve İşaret Sıfatları
             'a1-10': () => {
                 const items = [
-                    { q: 'Yo tengo un perro. _____ perro es muy juguetón. (Benim köpeğim)', a: 'Mi', d: ['Mis', 'Tu', 'Su'], exp: '1. tekil şahıs tekil isim önünde "Mi" (benim) kullanılır.' },
-                    { q: 'Yo tengo dos gatos. _____ gatos duermen mucho. (Benim kedilerim)', a: 'Mis', d: ['Mi', 'Tus', 'Sus'], exp: 'İsim çoğul (gatos) olduğu için iyelik sıfatı da çoğul "Mis" olur.' },
-                    { q: 'Nosotros vivimos aquí. _____ casa es blanca. (Bizim evimiz)', a: 'Nuestra', d: ['Nuestro', 'Nuestros', 'Vuestra'], exp: '"Casa" dişil tekil bir isim olduğu için "Nuestra" şeklinde cinsiyet uyumu sağlar.' },
-                    { q: 'Nosotros tenemos tres hijos. _____ hijos estudian. (Bizim çocuklarımız)', a: 'Nuestros', d: ['Nuestra', 'Nuestras', 'Nuestro'], exp: '"Hijos" eril çoğul olduğu için "Nuestros" kullanılır.' },
-                    { q: '¿Dónde están _____ llaves, Pedro? (Senin anahtarların)', a: 'tus', d: ['tu', 'sus', 'mis'], exp: '"Llaves" çoğul olduğu için "senin" anlamında "tus" seçilir.' },
-                    { q: '_____ libro que tengo en la mano es nuevo. (Elimdeki BU kitap)', a: 'Este', d: ['Esta', 'Ese', 'Aquel'], exp: 'Konuşana çok yakın eril tekil nesne için "Este" (bu) kullanılır.' },
-                    { q: '_____ camisa que llevas puesta es muy bonita. (Üzerindeki ŞU gömlek)', a: 'Esa', d: ['Esta', 'Aquella', 'Ese'], exp: 'Dinleyene yakın dişil tekil isim (camisa) için "Esa" (şu) kullanılır.' },
-                    { q: 'Mira _____ montañas allí lejos. (Oradaki uzaktaki O dağlar)', a: 'aquellas', d: ['estas', 'esas', 'aquellos'], exp: 'Hem konuşana hem dinleyene uzak dişil çoğul isim (montañas) için "aquellas" kullanılır.' },
-                    { q: '_____ zapatos de aquí son muy cómodos. (Buradaki BU ayakkabılar)', a: 'Estos', d: ['Estes', 'Esos', 'Aquellos'], exp: 'Dikkat! "Este" kelimesinin eril çoğul hali "Estos"tur ("Estes" diye bir kelime yoktur).' },
-                    { q: '_____ chico de allí es mi primo. (Oradaki O çocuk)', a: 'Aquel', d: ['Aquello', 'Este', 'Ese'], exp: 'Uzaktaki eril tekil isim önünde işaret sıfatı olarak "Aquel" kullanılır.' }
+                    { q: 'Yo tengo un perro. _____ perro es juguetón.', a: 'Mi', d: ['Mis', 'Tu', 'Su'], exp: 'Tekil isim önünde 1. tekil iyelik sıfatı "Mi" olur.' },
+                    { q: 'Yo tengo dos gatos. _____ gatos duermen mucho.', a: 'Mis', d: ['Mi', 'Tus', 'Sus'], exp: 'Çoğul isim önünde "Mis" kullanılır.' },
+                    { q: 'Nosotros vivimos aquí. _____ casa es blanca.', a: 'Nuestra', d: ['Nuestro', 'Nuestros', 'Vuestra'], exp: '"Casa" dişil tekil olduğu için "Nuestra" seçilir.' },
+                    { q: '_____ libro que tengo aquí es nuevo.', a: 'Este', d: ['Esta', 'Ese', 'Aquel'], exp: 'Konuşana yakın eril tekil nesne için "Este" kullanılır.' },
+                    { q: 'Mira _____ montañas allí lejos.', a: 'aquellas', d: ['estas', 'esas', 'aquellos'], exp: 'Uzaktaki dişil çoğul isim için "aquellas" kullanılır.' }
                 ];
-                const questions = [];
-                for (let i = 0; i < 50; i++) {
+                return shuffleArray(Array.from({ length: 50 }, (_, i) => {
                     const it = items[i % items.length];
-                    questions.push(createQ(it.q, it.a, it.d, it.exp));
-                }
-                return shuffleArray(questions);
+                    return createQ(it.q, it.a, it.d, it.exp);
+                }));
             },
 
-            // 11. Sayılar, Saatler, Günler ve Aylar
             'a1-11': () => {
                 const items = [
-                    { q: 'Saat 01:00\'i İspanyolcada nasıl ifade edersiniz?', a: 'Es la una', d: ['Son las una', 'Es las una', 'Son la una'], exp: 'Sadece saat 1 için tekil olarak "Es la una" kullanılır.' },
-                    { q: 'Saat 03:15\'i (Üçü çeyrek geçiyor) nasıl söylersiniz?', a: 'Son las tres y cuarto', d: ['Es las tres y cuarto', 'Son las tres y cuatro', 'Son las tres menos cuarto'], exp: 'Çeyrek geçe için "y cuarto" (cuatro=4 ile karıştırmayın!) kullanılır.' },
-                    { q: 'Saat 05:30\'u (Beş buçuk) nasıl ifade edersiniz?', a: 'Son las cinco y media', d: ['Son las cinco y medio', 'Es las cinco y media', 'Son las cinco menos media'], exp: 'Buçuk anlamında saatlerde her zaman dişil olan "y media" kullanılır.' },
-                    { q: 'Saat 07:45\'i (Sekize çeyrek var) nasıl söylersiniz?', a: 'Son las ocho menos cuarto', d: ['Son las siete menos cuarto', 'Son las ocho y cuarto', 'Es las ocho menos cuarto'], exp: 'Bir sonraki saate çeyrek var derken "Son las [sonraki saat] menos cuarto" kalıbı kullanılır.' },
-                    { q: 'Haftanın günlerinden "Çarşamba" İspanyolcada nedir?', a: 'Miércoles', d: ['Martes', 'Jueves', 'Viernes'], exp: 'Lunes (Pzt), Martes (Sal), Miércoles (Çar), Jueves (Per), Viernes (Cum).' },
-                    { q: '"Pazartesi günleri spor yaparım" cümlesinde günün önüne ne gelir?', a: 'Los lunes hago deporte.', d: ['En lunes hago deporte.', 'El luneses hago deporte.', 'A lunes hago deporte.'], exp: 'Her pazartesi anlamında çoğul artikel "Los lunes" kullanılır.' },
-                    { q: '15 sayısının doğru İspanyolca yazılışı hangisidir?', a: 'Quince', d: ['Catorce', 'Dieciséis', 'Cincuenta'], exp: '11: once, 12: doce, 13: trece, 14: catorce, 15: quince.' },
-                    { q: '24 sayısının tek kelime olarak doğru yazılışı hangisidir?', a: 'Veinticuatro', d: ['Veinte y cuatro', 'Vienticuatro', 'Veintecuatro'], exp: '21-29 arası sayılar İspanyolcada bitişik yazılır (veinti + cuatro = veinticuatro).' },
-                    { q: '100 sayısının isim önünde (ör. 100 euro) kullanımı nasıldır?', a: 'Cien euros', d: ['Ciento euros', 'Cientos euros', 'Ciena euros'], exp: 'Tam 100 anlamında isimlerden önce "cien" (101-199 arası "ciento...") kullanılır.' },
-                    { q: 'Yılın 8. ayı olan "Ağustos" İspanyolcada nasıl yazılır?', a: 'agosto', d: ['Agosto (büyük harfle)', 'octubre', 'abril'], exp: 'İspanyolcada aylar ve günler cümle başında değilse küçük harfle yazılır: agosto.' },
-                    { q: '500 sayısının İspanyolca yazılışı hangisidir?', a: 'Quinientos', d: ['Cincocientos', 'Quincentos', 'Cincuenta'], exp: '500 düzensizdir: "Quinientos" (700: setecientos, 900: novecientos).' },
-                    { q: 'Saat 12:00 (Öğle vakti) için hangisi doğrudur?', a: 'Son las doce / Es mediodía', d: ['Es las doce', 'Son la doce', 'Es medianoche'], exp: '12 için "Son las doce" veya öğle ise "Es mediodía" kullanılır.' }
+                    { q: 'Saat 01:00\'i İspanyolcada nasıl söylersiniz?', a: 'Es la una', d: ['Son las una', 'Es las una', 'Son la una'], exp: 'Saat 1 için tekil "Es la una" kullanılır.' },
+                    { q: 'Saat 03:15\'i nasıl ifade edersiniz?', a: 'Son las tres y cuarto', d: ['Es las tres y cuarto', 'Son las tres y cuatro', 'Son las tres menos cuarto'], exp: 'Çeyrek geçe için "y cuarto" kullanılır.' },
+                    { q: 'Saat 05:30\'u nasıl söylersiniz?', a: 'Son las cinco y media', d: ['Son las cinco y medio', 'Es las cinco y media', 'Son las cinco menos media'], exp: 'Saatlerde buçuk için daima "y media" kullanılır.' },
+                    { q: 'Saat 07:45\'i nasıl ifade edersiniz?', a: 'Son las ocho menos cuarto', d: ['Son las siete menos cuarto', 'Son las ocho y cuarto', 'Es las ocho menos cuarto'], exp: 'Sekize çeyrek var: "Son las ocho menos cuarto".' },
+                    { q: '15 sayısının doğru yazılışı hangisidir?', a: 'Quince', d: ['Catorce', 'Dieciséis', 'Cincuenta'], exp: '15 sayısı "quince" olarak yazılır.' }
                 ];
-                const questions = [];
-                for (let i = 0; i < 50; i++) {
+                return shuffleArray(Array.from({ length: 50 }, (_, i) => {
                     const it = items[i % items.length];
-                    questions.push(createQ(it.q, it.a, it.d, it.exp));
-                }
-                return shuffleArray(questions);
+                    return createQ(it.q, it.a, it.d, it.exp);
+                }));
             },
 
-            // 12. Yer Edatları ve 'Hay' Kullanımı
             'a1-12': () => {
                 const items = [
-                    { q: 'En mi barrio _____ tres supermercados grandes. (Mahallemde 3 büyük süpermarket var)', a: 'hay', d: ['están', 'son', 'tiene'], exp: 'Belirsiz sayıda varlıkların mevcudiyetini (var) belirtmek için hem tekil hem çoğulda "hay" kullanılır.' },
-                    { q: '¿_____ una farmacia cerca de aquí? (Buralarda bir eczane var mı?)', a: 'Hay', d: ['Está', 'Es', 'Tiene'], exp: '"Una farmacia" (belirsiz artikel) ile var olup olmadığını sorarken "Hay" kullanılır.' },
-                    { q: 'El gato está _____ de la mesa. (Kedi masanın ALTINDA)', a: 'debajo', d: ['encima', 'delante', 'entre'], exp: '"Debajo de" altında, "encima de" üstünde anlamına gelir.' },
-                    { q: 'El libro está _____ de la silla. (Kitap sandalyenin ÜSTÜNDE)', a: 'encima', d: ['debajo', 'detrás', 'dentro'], exp: '"Encima de" bir şeyin üzerinde/üstünde demektir.' },
-                    { q: 'La farmacia está _____ el banco y el supermercado. (Banka ile süpermarket ARASINDA)', a: 'entre', d: ['al lado de', 'encima de', 'debajo de'], exp: 'İki yerin arasında demek için "entre" kullanılır (arkasından "de" gelmez!).' },
-                    { q: 'Mi casa está _____ del parque. (Evim parkın YANINDA)', a: 'al lado', d: ['entre', 'en', 'sobre'], exp: '"Al lado de" bitişiğinde/yanında anlamındadır (de + el = del).' },
-                    { q: 'El coche está aparcado _____ de la casa. (Araba evin ÖNÜNDE park edilmiş)', a: 'delante', d: ['dentro', 'sobre', 'entre'], exp: '"Delante de" önünde, "detrás de" arkasında demektir.' },
-                    { q: 'Las llaves están _____ del bolso. (Anahtarlar çantanın İÇİNDE)', a: 'dentro', d: ['fuera', 'detrás', 'al lado'], exp: '"Dentro de" içinde anlamını verir.' },
-                    { q: 'Dikkat! "El libro de Pedro _____ en la mesa." (Belirli bir nesnenin yeri)', a: 'está', d: ['hay', 'son', 'es'], exp: 'Belirli artikelle (El libro) başlayan öznenin yerini söylerken "hay" değil "está" kullanılır!' },
-                    { q: 'En la clase _____ veinte estudiantes. (Sınıfta 20 öğrenci var)', a: 'hay', d: ['están', 'son', 'hayn'], exp: 'Sayılarla birlikte "var" derken daima "hay" kullanılır (çoğul eki almaz).' }
+                    { q: 'En mi barrio _____ tres supermercados.', a: 'hay', d: ['están', 'son', 'tiene'], exp: 'Belirsiz sayıdaki varlıklar için "hay" kullanılır.' },
+                    { q: 'El gato está _____ de la mesa. (Altında)', a: 'debajo', d: ['encima', 'delante', 'entre'], exp: '"Debajo de" altında demektir.' },
+                    { q: 'El libro está _____ de la silla. (Üstünde)', a: 'encima', d: ['debajo', 'detrás', 'dentro'], exp: '"Encima de" üstünde demektir.' },
+                    { q: 'La farmacia está _____ el banco y el parque. (Arasında)', a: 'entre', d: ['al lado de', 'encima de', 'debajo de'], exp: 'İki yerin arasında için "entre" kullanılır.' },
+                    { q: 'Mi casa está _____ del parque. (Yanında)', a: 'al lado', d: ['entre', 'en', 'sobre'], exp: '"Al lado de" yanında demektir.' }
                 ];
-                const questions = [];
-                for (let i = 0; i < 50; i++) {
+                return shuffleArray(Array.from({ length: 50 }, (_, i) => {
                     const it = items[i % items.length];
-                    questions.push(createQ(it.q, it.a, it.d, it.exp));
-                }
-                return shuffleArray(questions);
+                    return createQ(it.q, it.a, it.d, it.exp);
+                }));
             },
 
-            // 13. Soru Kalıpları
             'a1-13': () => {
                 const items = [
-                    { q: '¿_____ vives ahora? — Vivo en Barcelona.', a: 'Dónde', d: ['Cuándo', 'Quién', 'Cuánto'], exp: 'Yer sormak için "¿Dónde?" (Nerede?) soru kelimesi kullanılır.' },
-                    { q: '¿_____ es tu cumpleaños? — Es el 15 de mayo.', a: 'Cuándo', d: ['Dónde', 'Cómo', 'Qué'], exp: 'Zaman sormak için "¿Cuándo?" (Ne zaman?) kullanılır.' },
-                    { q: '¿_____ es esa chica? — Es mi hermana menor.', a: 'Quién', d: ['Qué', 'Dónde', 'Cuál'], exp: 'Kişi sormak için tekil halde "¿Quién?" (Kim?) kullanılır.' },
-                    { q: '¿_____ son aquellos señores? — Son mis profesores.', a: 'Quiénes', d: ['Quién', 'Qué', 'Cuáles'], exp: 'Çoğul kişiler sorulurken "¿Quiénes?" (Kimler?) kullanılır.' },
-                    { q: '¿_____ cuesta este jersey? — Cuesta treinta euros.', a: 'Cuánto', d: ['Cuántos', 'Cómo', 'Qué'], exp: 'Fiyat sorarken "¿Cuánto cuesta?" (Ne kadar tutuyor?) kalıbı kullanılır.' },
-                    { q: '¿_____ hermanos tienes? — Tengo dos hermanos.', a: 'Cuántos', d: ['Cuánto', 'Cuántas', 'Qué'], exp: '"Hermanos" eril çoğul olduğu için soru kelimesi "Cuántos" (Kaç tane) olur.' },
-                    { q: '¿_____ horas estudias al día? — Estudio tres horas.', a: 'Cuántas', d: ['Cuántos', 'Cuánto', 'Cuáles'], exp: '"Horas" dişil çoğul olduğu için "Cuántas" kullanılır.' },
-                    { q: '¿_____ vas al trabajo? — Voy en metro.', a: 'Cómo', d: ['Qué', 'Quién', 'Dónde'], exp: 'Ulaşım şeklini veya durumunu sormak için "¿Cómo?" (Nasıl?) kullanılır.' },
-                    { q: '¿_____ haces los fines de semana? — Leo y salgo con amigos.', a: 'Qué', d: ['Cuál', 'Quién', 'Cómo'], exp: 'Eylem veya nesne tanımı sorarken "¿Qué?" (Ne?) kullanılır.' },
-                    { q: '¿_____ es tu número de teléfono?', a: 'Cuál', d: ['Qué', 'Quién', 'Cómo'], exp: 'Belirli bir küme içinden seçim/veri (telefon numarası, ad, tarih) sorulurken "ser" önünde "¿Cuál?" kullanılır.' },
-                    { q: '¿_____ estudias español? — Porque me gusta mucho la cultura.', a: 'Por qué', d: ['Porque', 'Para qué', 'Qué'], exp: 'Soru sorarken ayrı ve vurgulu "¿Por qué?" (Neden?), cevap verirken bitişik "Porque" (Çünkü) yazılır.' }
+                    { q: '¿_____ vives ahora? — Vivo en Madrid.', a: 'Dónde', d: ['Cuándo', 'Quién', 'Cuánto'], exp: 'Yer sormak için "¿Dónde?" kullanılır.' },
+                    { q: '¿_____ es tu cumpleaños? — El 15 de mayo.', a: 'Cuándo', d: ['Dónde', 'Cómo', 'Qué'], exp: 'Zaman sormak için "¿Cuándo?" kullanılır.' },
+                    { q: '¿_____ es esa chica? — Es mi hermana.', a: 'Quién', d: ['Qué', 'Dónde', 'Cuál'], exp: 'Kişi sormak için "¿Quién?" kullanılır.' },
+                    { q: '¿_____ cuesta este jersey? — Treinta euros.', a: 'Cuánto', d: ['Cuántos', 'Cómo', 'Qué'], exp: 'Fiyat için "¿Cuánto cuesta?" kullanılır.' },
+                    { q: '¿_____ vas al trabajo? — En metro.', a: 'Cómo', d: ['Qué', 'Quién', 'Dónde'], exp: 'Nasıl/ulaşım için "¿Cómo?" kullanılır.' }
                 ];
-                const questions = [];
-                for (let i = 0; i < 50; i++) {
+                return shuffleArray(Array.from({ length: 50 }, (_, i) => {
                     const it = items[i % items.length];
-                    questions.push(createQ(it.q, it.a, it.d, it.exp));
-                }
-                return shuffleArray(questions);
+                    return createQ(it.q, it.a, it.d, it.exp);
+                }));
             },
 
-            // 14. A2: Yakın Gelecek Zaman (Ir + a + Infinitivo) — AYNI ŞAHIS, FARKLI ZAMAN ÇELDIRICILERI
+            // A2 KONULARI (14-19) — AYNI ŞAHIS, FARKLI ZAMAN ÇELDIRICILERI
             'a2-1': () => {
                 const cases = [
-                    {
-                        q: 'Mañana por la tarde yo _____ (llamar) a mi abuela.',
-                        a: 'voy a llamar',
-                        d: ['llamé', 'he llamado', 'llamo'],
-                        exp: '"Mañana" gelecek planı gösterir; "yo" için Ir+a ("voy a llamar") doğrudur. "Llamé" dün/geçmiş (Indefinido), "he llamado" bugün/yakın geçmiş (Perfecto), "llamo" geniş zamandır.'
-                    },
-                    {
-                        q: 'El próximo fin de semana tú _____ (visitar) el museo del Prado.',
-                        a: 'vas a visitar',
-                        d: ['visitaste', 'has visitado', 'visitas'],
-                        exp: '"El próximo fin de semana" gelecekteki bir planı bildirir ("vas a visitar"). "Visitaste" geçmiş zaman, "has visitado" yakın geçmiş, "visitas" geniş zamandır.'
-                    },
-                    {
-                        q: 'Esta noche Carlos _____ (preparar) una tortilla de patatas.',
-                        a: 'va a preparar',
-                        d: ['preparó', 'ha preparado', 'prepara'],
-                        exp: 'Henüz gelmemiş "esta noche" planı için "va a preparar" kullanılır. "Preparó" bitmiş geçmiş, "ha preparado" gerçekleşmiş yakın geçmiş, "prepara" genel/şimdiki zamandır.'
-                    },
-                    {
-                        q: 'El mes que viene nosotros _____ (mudarse) a un piso más grande.',
-                        a: 'vamos a mudarnos',
-                        d: ['nos mudamos', 'nos hemos mudado', 'nos mudamos ahora'],
-                        exp: '"El mes que viene" (gelecek ay) planı için "vamos a mudarnos" uygundur. "Nos hemos mudado" zaten taşınıldığını (Perfecto) ifade eder.'
-                    },
-                    {
-                        q: '¿Vosotros _____ (ver) el partido juntos esta noche?',
-                        a: 'vais a ver',
-                        d: ['visteis', 'habéis visto', 'veis'],
-                        exp: '"Esta noche" planı için "vais a ver" kullanılır. "Visteis" geçmiş zaman, "habéis visto" yakın geçmiş, "veis" geniş zamandır.'
-                    },
-                    {
-                        q: 'Ellos _____ (viajar) a Granada en tren el viernes que viene.',
-                        a: 'van a viajar',
-                        d: ['viajaron', 'han viajado', 'viajan'],
-                        exp: '"El viernes que viene" (gelecek cuma) için "van a viajar" doğrudur. "Viajaron" geçmişte seyahat ettiklerini, "han viajado" bugüne kadar ettiklerini anlatır.'
-                    },
-                    {
-                        q: 'Usted _____ (firmar) el contrato mañana a las diez.',
-                        a: 'va a firmar',
-                        d: ['firmó', 'ha firmado', 'firma'],
-                        exp: '"Mañana a las diez" gelecek planıdır ("va a firmar"). "Firmó" geçmişte imzaladı, "ha firmado" bugün imzaladı demektir.'
-                    },
-                    {
-                        q: 'Mis amigos y yo _____ (cenar) en ese restaurante nuevo este sábado.',
-                        a: 'vamos a cenar',
-                        d: ['cenamos', 'hemos cenado', 'cenamos hoy'],
-                        exp: '"Este sábado" planı için "vamos a cenar" kullanılır. "Hemos cenado" yemeğin çoktan yendiğini (Perfecto) gösterir.'
-                    }
+                    { q: 'Mañana por la tarde yo _____ (llamar) a mi abuela.', a: 'voy a llamar', d: ['llamé', 'he llamado', 'llamo'], exp: '"Mañana" gelecek planı gösterir; "voy a llamar" doğrudur.' },
+                    { q: 'El próximo fin de semana tú _____ (visitar) el museo.', a: 'vas a visitar', d: ['visitaste', 'has visitado', 'visitas'], exp: 'Gelecek hafta sonu planı için "vas a visitar" kullanılır.' },
+                    { q: 'Esta noche Carlos _____ (preparar) la cena.', a: 'va a preparar', d: ['preparó', 'ha preparado', 'prepara'], exp: 'Gelecek plan için "va a preparar" seçilir.' },
+                    { q: 'El mes que viene nosotros _____ (mudarse) de casa.', a: 'vamos a mudarnos', d: ['nos mudamos', 'nos hemos mudado', 'mudamos'], exp: '"El mes que viene" planı için "vamos a mudarnos" kullanılır.' },
+                    { q: 'Ellos _____ (viajar) a Granada el viernes que viene.', a: 'van a viajar', d: ['viajaron', 'han viajado', 'viajan'], exp: 'Gelecek cuma planı için "van a viajar" doğrudur.' }
                 ];
-                const questions = [];
-                for (let i = 0; i < 50; i++) {
+                return shuffleArray(Array.from({ length: 50 }, (_, i) => {
                     const it = cases[i % cases.length];
-                    questions.push(createQ(it.q, it.a, it.d, it.exp));
-                }
-                return shuffleArray(questions);
+                    return createQ(it.q, it.a, it.d, it.exp);
+                }));
             },
 
-            // 15. A2: Yakın Geçmiş Zaman (Pretérito Perfecto) — AYNI ŞAHIS, INDEFINIDO/PRESENTE/IR+A ÇELDIRICILERI
             'a2-2': () => {
                 const cases = [
-                    {
-                        q: 'Esta semana ustedes _____ (vivir) en tres países diferentes.',
-                        a: 'han vivido',
-                        d: ['vivieron', 'viven', 'van a vivir'],
-                        exp: '"Esta semana" henüz kapanmamış bir zaman dilimidir; "ustedes" için Perfecto ("han vivido") doğrudur. "Vivieron" Indefinido, "viven" Presente, "van a vivir" gelecek plandır.'
-                    },
-                    {
-                        q: 'Hoy yo no _____ (desayunar) todavía.',
-                        a: 'he desayunado',
-                        d: ['desayuné', 'desayuno', 'voy a desayunar'],
-                        exp: '"Hoy" ve "todavía" (henüz) ile yakın geçmiş zaman ("he desayunado") kullanılır. "Desayuné" kapanmış geçmiş zaman, "voy a desayunar" gelecek plandır.'
-                    },
-                    {
-                        q: 'Este mes María _____ (leer) dos novelas en español.',
-                        a: 'ha leído',
-                        d: ['leyó', 'lee', 'va a leer'],
-                        exp: '"Este mes" (bu ay) devam eden süreç olduğu için "ha leído" seçilir. "Leyó" geçmiş zaman (Indefinido), "lee" geniş/şimdiki zamandır.'
-                    },
-                    {
-                        q: '¿Tú alguna vez _____ (probar) el pulpo a la gallega?',
-                        a: 'has probado',
-                        d: ['probaste', 'pruebas', 'vas a probar'],
-                        exp: 'Hayat tecrübesini sorarken ("alguna vez") "has probado" kullanılır. "Probaste" belirli geçmiş noktaya, "vas a probar" geleceğe odaklıdır.'
-                    },
-                    {
-                        q: 'Esta mañana nosotros _____ (hacer) todos los ejercicios.',
-                        a: 'hemos hecho',
-                        d: ['hicimos', 'hacemos', 'vamos a hacer'],
-                        exp: '"Esta mañana" (bu sabah) aynı gün içinde olduğu için "hemos hecho" uygundur. "Hicimos" geçmiş zaman, "vamos a hacer" gelecek plandır.'
-                    },
-                    {
-                        q: 'Vosotros _____ (ver) esa película tres veces esta semana.',
-                        a: 'habéis visto',
-                        d: ['visteis', 'veis', 'vais a ver'],
-                        exp: '"Esta semana" kapsamında tekrarlanan eylem için "habéis visto" (düzensiz ortaç: visto) kullanılır.'
-                    },
-                    {
-                        q: 'Ellos _____ (decir) que llegan en diez minutos.',
-                        a: 'han dicho',
-                        d: ['dijeron', 'dicen', 'van a decir'],
-                        exp: 'Az önce/bugün söylenmiş ve etkisi süren söz için "han dicho" (ortaç: dicho) kullanılır. "Dijeron" Indefinido, "dicen" Presente çekimidir.'
-                    },
-                    {
-                        q: 'Mis amigos y yo _____ (escribir) el informe hoy por la mañana.',
-                        a: 'hemos escrito',
-                        d: ['escribimos', 'escribimos ahora', 'vamos a escribir'],
-                        exp: '"Hoy por la mañana" için "hemos escrito" (düzensiz ortaç: escrito) doğrudur.'
-                    }
+                    { q: 'Esta semana ustedes _____ (vivir) en tres países.', a: 'han vivido', d: ['vivieron', 'viven', 'van a vivir'], exp: '"Esta semana" bitmemiş dönemdir; "han vivido" (Perfecto) doğrudur.' },
+                    { q: 'Hoy yo no _____ (desayunar) todavía.', a: 'he desayunado', d: ['desayuné', 'desayuno', 'voy a desayunar'], exp: '"Hoy ... todavía" yakın geçmiş zamanı ("he desayunado") gerektirir.' },
+                    { q: 'Este mes María _____ (leer) dos libros.', a: 'ha leído', d: ['leyó', 'lee', 'va a leer'], exp: '"Este mes" devam eden süreç olduğu için "ha leído" kullanılır.' },
+                    { q: 'Acabo de _____ (llegar) a casa hace un momento.', a: 'llegar', d: ['llegué', 'he llegado', 'llego'], exp: '"Acabar de + mastar" kalıbında fiil mastar halde (llegar) kalır.' },
+                    { q: 'Nosotros _____ (acabar de) terminar la clase.', a: 'acabamos de', d: ['acabamos ayer', 'acabaremos', 'acabamos ya'], exp: 'Az önce biten eylem için "acabamos de + mastar" kullanılır.' }
                 ];
-                const questions = [];
-                for (let i = 0; i < 50; i++) {
+                return shuffleArray(Array.from({ length: 50 }, (_, i) => {
                     const it = cases[i % cases.length];
-                    questions.push(createQ(it.q, it.a, it.d, it.exp));
-                }
-                return shuffleArray(questions);
+                    return createQ(it.q, it.a, it.d, it.exp);
+                }));
             },
 
-            // 16. A2: Belirli Geçmiş Zaman (Pretérito Indefinido) — AYNI ŞAHIS, FARKLI ZAMAN ÇELDIRICILERI
             'a2-3': () => {
                 const cases = [
-                    {
-                        q: 'Ayer yo _____ (hablar) con el director durante una hora.',
-                        a: 'hablé',
-                        d: ['he hablado', 'hablo', 'voy a hablar'],
-                        exp: '"Ayer" (dün) tamamlanmış geçmiş zamandır; "yo" için Indefinido ("hablé") kullanılır. "He hablado" yakın geçmiş, "hablo" geniş zaman, "voy a hablar" gelecektir.'
-                    },
-                    {
-                        q: 'Anoche tú _____ (comer) paella en el centro.',
-                        a: 'comiste',
-                        d: ['has comido', 'comes', 'vas a comer'],
-                        exp: '"Anoche" (dün gece) bitmiş geçmiş zaman zarfıdır; "tú" için "comiste" doğrudur. "Has comido" Perfecto, "comes" Presente çekimidir.'
-                    },
-                    {
-                        q: 'El año pasado Carlos _____ (ir) a México de vacaciones.',
-                        a: 'fue',
-                        d: ['ha ido', 'va', 'va a ir'],
-                        exp: '"El año pasado" (geçen yıl) tamamlanmış bir dönemdir; "ir" fiilinin 3. tekil Indefinido çekimi "fue" olur. "Ha ido" yakın geçmiş, "va" geniş zamandır.'
-                    },
-                    {
-                        q: 'La semana pasada nosotros _____ (tener) tres exámenes difíciles.',
-                        a: 'tuvimos',
-                        d: ['hemos tenido', 'tenemos', 'vamos a tener'],
-                        exp: '"La semana pasada" (geçen hafta) bitmiş geçmiş zamandır; "tener" için "tuvimos" kullanılır. "Hemos tenido" bu haftaya/yakın geçmişe yöneliktir.'
-                    },
-                    {
-                        q: 'Ayer por la tarde María _____ (hacer) una tarta de chocolate.',
-                        a: 'hizo',
-                        d: ['ha hecho', 'hace', 'va a hacer'],
-                        exp: '"Ayer por la tarde" geçmiş zaman zarfıdır; "hacer" 3. tekil Indefinido çekimi "hizo" olur. "Ha hecho" Perfecto, "hace" Presente çekimidir.'
-                    },
-                    {
-                        q: 'En 2021 vosotros _____ (vivir) en un pueblo cerca del mar.',
-                        a: 'vivisteis',
-                        d: ['habéis vivido', 'vivís', 'vais a vivir'],
-                        exp: 'Tamamlanmış geçmiş bir yıl ("En 2021") için "vivisteis" kullanılır. "Habéis vivido" Perfecto, "vivís" Presente çekimidir.'
-                    },
-                    {
-                        q: 'El sábado pasado ellos _____ (estar) en la montaña.',
-                        a: 'estuvieron',
-                        d: ['han estado', 'están', 'van a estar'],
-                        exp: '"El sábado pasado" (geçen cumartesi) için "estar" fiilinin Indefinido çekimi "estuvieron" olur.'
-                    },
-                    {
-                        q: 'Hace dos días yo _____ (decir) toda la verdad.',
-                        a: 'dije',
-                        d: ['he dicho', 'digo', 'voy a decir'],
-                        exp: '"Hace dos días" (iki gün önce) net geçmiş zamandır; "decir" için "dije" kullanılır. "He dicho" Perfecto, "digo" Presente çekimidir.'
-                    }
+                    { q: 'Ayer yo _____ (hablar) con el director.', a: 'hablé', d: ['he hablado', 'hablo', 'voy a hablar'], exp: '"Ayer" tamamlanmış geçmiş zamandır; "hablé" (Indefinido) kullanılır.' },
+                    { q: 'Anoche tú _____ (comer) paella en el centro.', a: 'comiste', d: ['has comido', 'comes', 'vas a comer'], exp: '"Anoche" geçmiş zaman zarfıdır; "comiste" doğrudur.' },
+                    { q: 'El año pasado Carlos _____ (ir) a México.', a: 'fue', d: ['ha ido', 'va', 'va a ir'], exp: '"El año pasado" için "ir" fiilinin Indefinido çekimi "fue" olur.' },
+                    { q: 'La semana pasada nosotros _____ (tener) exámenes.', a: 'tuvimos', d: ['hemos tenido', 'tenemos', 'vamos a tener'], exp: '"La semana pasada" için "tuvimos" kullanılır.' },
+                    { q: 'En 2020 ellos _____ (estar) en España.', a: 'estuvieron', d: ['han estado', 'están', 'van a estar'], exp: 'Tamamlanmış geçmiş yıl ("En 2020") için "estuvieron" seçilir.' }
                 ];
-                const questions = [];
-                for (let i = 0; i < 50; i++) {
+                return shuffleArray(Array.from({ length: 50 }, (_, i) => {
                     const it = cases[i % cases.length];
-                    questions.push(createQ(it.q, it.a, it.d, it.exp));
-                }
-                return shuffleArray(questions);
+                    return createQ(it.q, it.a, it.d, it.exp);
+                }));
             },
 
-            // 17. A2: Belirsiz Zamir ve Sıfatlar
             'a2-4': () => {
                 const items = [
-                    { q: '¿Hay _____ en la oficina ahora? — No, no hay nadie.', a: 'alguien', d: ['nadie', 'algo', 'algún'], exp: 'Soru cümlesinde bir kişinin varlığını sorarken "alguien" (birisi) kullanılır.' },
-                    { q: 'No conozco a _____ en esta ciudad nueva.', a: 'nadie', d: ['alguien', 'ningún', 'nada'], exp: 'Cümle "No" ile olumsuz başladığı için çift olumsuzluk kuralı gereği "nadie" (hiç kimse) kullanılır.' },
-                    { q: '¿Quieres beber _____ frío? Tengo zumo y agua.', a: 'algo', d: ['nada', 'alguien', 'algún'], exp: 'Bir şey ikram ederken veya sorarken "algo" (bir şey) zamiri kullanılır.' },
-                    { q: 'No tengo _____ que hacer esta tarde, estoy libre.', a: 'nada', d: ['algo', 'nadie', 'ningún'], exp: 'Olumsuz cümlede (No tengo...) "hiçbir şey" anlamında "nada" kullanılır.' },
-                    { q: '¿Tienes _____ libro de gramática española? (Eril tekil isim önünde)', a: 'algún', d: ['alguno', 'alguna', 'ningún'], exp: 'Eril tekil bir isimden (libro) hemen önce "alguno" kısalarak "algún" olur.' },
-                    { q: 'No queda _____ problema pendiente. (Eril tekil isim önünde)', a: 'ningún', d: ['ninguno', 'ninguna', 'algún'], exp: 'Olumsuz cümlede eril tekil isim (problema) önünde "ninguno" kısalarak "ningún" olur.' },
-                    { q: 'No tengo _____ idea de dónde está la llave. (Dişil tekil isim)', a: 'ninguna', d: ['ningún', 'ninguno', 'alguna'], exp: '"Idea" dişil tekil bir isim olduğu için kısaltma yapılmaz, "ninguna" kullanılır.' },
-                    { q: '_____ días voy al gimnasio por la mañana. (Bazı günler)', a: 'Algunos', d: ['Algún', 'Algunas', 'Ningunos'], exp: '"Días" eril çoğul isimdir; "bazı günler" anlamında "Algunos" kullanılır.' },
-                    { q: '¿Tienes hermanos? — No, no tengo _____. (İsim düştüğünde tek başına zamir)', a: 'ninguno', d: ['ningún', 'nadie', 'nada'], exp: 'Arkasından isim gelmediğinde (tek başına zamir olarak) "ninguno" tam haliyle yazılır.' },
-                    { q: '_____ personas prefieren vivir en el campo. (Bazı insanlar)', a: 'Algunas', d: ['Algunos', 'Alguna', 'Nadie'], exp: '"Personas" dişil çoğul olduğu için "Algunas" sıfatı gelir.' },
-                    { q: 'Llaman a la puerta, debe de ser _____. (Kapıyı çalıyorlar, birisi olmalı)', a: 'alguien', d: ['algo', 'nadie', 'algún'], exp: 'Kişi ifade ettiği için "alguien" (birisi) kullanılır.' },
-                    { q: 'No entiendo _____ de lo que dice este texto.', a: 'nada', d: ['algo', 'nadie', 'ninguno'], exp: '"No entiendo nada" (Hiçbir şey anlamıyorum).' }
+                    { q: '¿Hay _____ en la oficina? — No, no hay nadie.', a: 'alguien', d: ['nadie', 'algo', 'algún'], exp: 'Olumlu/soru cümlesinde kişi için "alguien" kullanılır.' },
+                    { q: 'No conozco a _____ en esta ciudad.', a: 'nadie', d: ['alguien', 'ningún', 'nada'], exp: 'Olumsuz cümlede kişi için "nadie" (hiç kimse) kullanılır.' },
+                    { q: '¿Quieres beber _____ frío?', a: 'algo', d: ['nada', 'alguien', 'algún'], exp: 'Bir şey sorarken/önerirken "algo" kullanılır.' },
+                    { q: 'No tengo _____ que hacer hoy.', a: 'nada', d: ['algo', 'nadie', 'ningún'], exp: 'Olumsuz cümlede nesne için "nada" (hiçbir şey) kullanılır.' },
+                    { q: '¿Tienes _____ libro de español?', a: 'algún', d: ['alguno', 'alguna', 'ningún'], exp: 'Eril tekil isim önünde "alguno" kısalarak "algún" olur.' },
+                    { q: 'No queda _____ problema.', a: 'ningún', d: ['ninguno', 'ninguna', 'algún'], exp: 'Olumsuz eril tekil isim önünde "ninguno" kısalarak "ningún" olur.' }
                 ];
-                const questions = [];
-                for (let i = 0; i < 50; i++) {
+                return shuffleArray(Array.from({ length: 50 }, (_, i) => {
                     const it = items[i % items.length];
-                    questions.push(createQ(it.q, it.a, it.d, it.exp));
-                }
-                return shuffleArray(questions);
+                    return createQ(it.q, it.a, it.d, it.exp);
+                }));
             },
 
-            // 18. A2: Karşılaştırma Yapıları
             'a2-5': () => {
                 const items = [
-                    { q: 'Madrid es _____ grande _____ Valencia. (Madrid, Valencia\'dan daha büyüktür)', a: 'más / que', d: ['más / como', 'tan / que', 'menos / como'], exp: 'Üstünlük karşılaştırması "más + sıfat + que" kalıbıyla yapılır.' },
-                    { q: 'Este teléfono es _____ barato _____ el otro. (Bu telefon diğerinden daha ucuz)', a: 'menos / que', d: ['menos / como', 'tan / que', 'más / de'], exp: 'Azlık karşılaştırması "menos + sıfat + que" (...-den daha az) ile kurulur.' },
-                    { q: 'Mi hermano es _____ alto _____ mi padre. (Kardeşim babam kadar uzun)', a: 'tan / como', d: ['tanto / como', 'tan / que', 'más / como'], exp: 'Sıfatlarla eşitlik bildirirken "tan + sıfat + como" (... kadar) kullanılır.' },
-                    { q: 'En verano hace _____ calor _____ en primavera. (İlkbahardaki kadar çok sıcaklık)', a: 'tanto / como', d: ['tan / como', 'tanta / como', 'tanto / que'], exp: '"El calor" eril tekil bir isimdir; isimlerle eşitlikte "tanto + isim + como" kullanılır.' },
-                    { q: 'Ella tiene _____ libros _____ yo. (Benim kadar çok kitabı var)', a: 'tantos / como', d: ['tan / como', 'tantas / como', 'tanto / que'], exp: '"Libros" eril çoğul isim olduğu için "tantos ... como" şeklinde uyum sağlar.' },
-                    { q: 'Hoy tengo _____ paciencia _____ ayer. (Dünkü kadar sabrım var)', a: 'tanta / como', d: ['tan / como', 'tanto / como', 'tantas / que'], exp: '"La paciencia" dişil tekil isim olduğu için "tanta ... como" kullanılır.' },
-                    { q: 'Este restaurante es _____ que el anterior. (Daha iyi - düzensiz)', a: 'mejor', d: ['más bueno', 'mayor', 'más bien'], exp: '"Más bueno" yerine düzensiz karşılaştırma sıfatı olan "mejor" (daha iyi) kullanılır.' },
-                    { q: 'El tráfico hoy es _____ que ayer. (Daha kötü - düzensiz)', a: 'peor', d: ['más malo', 'menor', 'más mal'], exp: '"Más malo" yerine düzensiz olan "peor" (daha kötü) kullanılır.' },
-                    { q: 'Mi abuelo es _____ que mi abuela. (Yaşça daha büyük)', a: 'mayor', d: ['más grande', 'mejor', 'menor'], exp: 'Yaş karşılaştırmalarında "más viejo" yerine "mayor" (daha büyük/yaşlı) tercih edilir.' },
-                    { q: 'Mi hermana tiene 10 años y yo 15; ella es _____ que yo. (Yaşça daha küçük)', a: 'menor', d: ['más pequeña', 'peor', 'mayor'], exp: 'Yaşça daha küçük anlamında "menor" kullanılır.' }
+                    { q: 'Madrid es _____ grande _____ Valencia.', a: 'más / que', d: ['más / como', 'tan / que', 'menos / como'], exp: 'Üstünlük karşılaştırması "más + sıfat + que" ile yapılır.' },
+                    { q: 'Este móvil es _____ barato _____ el otro.', a: 'menos / que', d: ['menos / como', 'tan / que', 'más / de'], exp: 'Azlık karşılaştırması "menos + sıfat + que" ile kurulur.' },
+                    { q: 'Mi hermano es _____ alto _____ mi padre.', a: 'tan / como', d: ['tanto / como', 'tan / que', 'más / como'], exp: 'Sıfatlarla eşitlikte "tan + sıfat + como" kullanılır.' },
+                    { q: 'Hoy tengo _____ paciencia _____ ayer.', a: 'tanta / como', d: ['tan / como', 'tanto / como', 'tantas / que'], exp: 'Dişil tekil isim (la paciencia) ile "tanta ... como" kullanılır.' },
+                    { q: 'Este restaurante es _____ que el otro. (Daha iyi)', a: 'mejor', d: ['más bueno', 'mayor', 'más bien'], exp: '"Más bueno" yerine düzensiz "mejor" kullanılır.' }
                 ];
-                const questions = [];
-                for (let i = 0; i < 50; i++) {
+                return shuffleArray(Array.from({ length: 50 }, (_, i) => {
                     const it = items[i % items.length];
-                    questions.push(createQ(it.q, it.a, it.d, it.exp));
-                }
-                return shuffleArray(questions);
+                    return createQ(it.q, it.a, it.d, it.exp);
+                }));
             },
 
-            // 19. A2: Karma Zamanlar (Zaman Zarfları Arenası) — AYNI ÖZNE, FARKLI ZAMANLAR
             'a2-6': () => {
                 const arena = [
-                    {
-                        q: 'Ayer por la noche nosotros _____ (salir) a cenar con unos amigos.',
-                        a: 'salimos',
-                        d: ['hemos salido', 'salimos ahora', 'vamos a salir'],
-                        exp: '"Ayer por la noche" bitmiş geçmiş zaman zarfıdır; "nosotros" için Indefinido ("salimos") doğrudur. "Hemos salido" yakın geçmiş, "vamos a salir" gelecek plandır.'
-                    },
-                    {
-                        q: 'Esta semana yo _____ (trabajar) mucho desde casa.',
-                        a: 'he trabajado',
-                        d: ['trabajé', 'trabajo', 'voy a trabajar'],
-                        exp: '"Esta semana" (bu hafta) devam eden/kapanmamış dönemdir; "he trabajado" (Perfecto) uygundur. "Trabajé" geçmiş bir noktayı, "voy a trabajar" gelecek planı gösterir.'
-                    },
-                    {
-                        q: 'Todos los días él _____ (beber) dos cafés antes de empezar.',
-                        a: 'bebe',
-                        d: ['bebió', 'ha bebido', 'va a beber'],
-                        exp: '"Todos los días" düzenli alışkanlık bildirir; "él" için Presente ("bebe") kullanılır. "Bebió" geçmişte tek bir olayı, "ha bebido" yakın geçmişi ifade eder.'
-                    },
-                    {
-                        q: 'Mañana ellos _____ (comprar) los billetes para el concierto.',
-                        a: 'van a comprar',
-                        d: ['compraron', 'han comprado', 'compran'],
-                        exp: '"Mañana" gelecek planı belirtir; "van a comprar" (Ir + a) doğrudur. "Compraron" dün/geçmişte aldıklarını, "han comprado" bugüne kadar aldıklarını gösterir.'
-                    },
-                    {
-                        q: 'Hace cinco minutos tú _____ (llegar) a la estación.',
-                        a: 'llegaste',
-                        d: ['has llegado', 'llegas', 'vas a llegar'],
-                        exp: '"Hace cinco minutos" geçmiş zaman dilimidir; "tú" için Indefinido ("llegaste") seçilir. "Has llegado" etkisi süren yakın geçmiş, "vas a llegar" gelecektir.'
-                    },
-                    {
-                        q: 'Hoy nosotros no _____ (ver) las noticias todavía.',
-                        a: 'hemos visto',
-                        d: ['vimos', 'vemos', 'vamos a ver'],
-                        exp: '"Hoy ... todavía" ifadesi yakın geçmiş zamanı ("hemos visto") gerektirir. "Vimos" kapanmış geçmiş, "vamos a ver" gelecektir.'
-                    },
-                    {
-                        q: 'El verano pasado María _____ (aprender) a nadar.',
-                        a: 'aprendió',
-                        d: ['ha aprendido', 'aprende', 'va a aprender'],
-                        exp: '"El verano pasado" (geçen yaz) bitmiş bir dönemdir; "aprendió" (Indefinido) doğrudur. "Ha aprendido" yakın geçmiş, "aprende" şimdiki/geniş zamandır.'
-                    },
-                    {
-                        q: 'Este año vosotros _____ (estudiar) muchísimo español.',
-                        a: 'habéis estudiado',
-                        d: ['estudiasteis', 'estudiáis', 'vais a estudiar'],
-                        exp: '"Este año" (bu yıl) henüz bitmemiş zaman dilimidir; "habéis estudiado" (Perfecto) uygundur. "Estudiasteis" tamamlanmış geçmiş, "vais a estudiar" gelecektir.'
-                    },
-                    {
-                        q: 'La próxima semana yo _____ (empezar) un curso de cocina.',
-                        a: 'voy a empezar',
-                        d: ['empecé', 'he empezado', 'empiezo'],
-                        exp: '"La próxima semana" (gelecek hafta) planı için "voy a empezar" kullanılır. "Empecé" geçmişte başladığını, "he empezado" yakın geçmişi gösterir.'
-                    },
-                    {
-                        q: 'En 2019 mis padres _____ (visitar) Roma por primera vez.',
-                        a: 'visitaron',
-                        d: ['han visitado', 'visitan', 'van a visitar'],
-                        exp: 'Geçmişte kapanmış bir yıl ("En 2019") için Indefinido ("visitaron") kullanılır. "Han visitado" Perfecto, "visitan" Presente çekimidir.'
-                    },
-                    {
-                        q: 'Esta tarde ella _____ (escribir) tres correos importantes.',
-                        a: 'ha escrito',
-                        d: ['escribió', 'escribe', 'va a escribir'],
-                        exp: '"Esta tarde" içinde bulunulan zaman dilimidir; "ha escrito" (düzensiz ortaç: escrito) uygundur. "Escribió" geçmiş, "va a escribir" gelecek zamandır.'
-                    },
-                    {
-                        q: 'Normalmente los domingos nosotros _____ (comer) en familia.',
-                        a: 'comemos',
-                        d: ['comimos', 'hemos comido', 'vamos a comer'],
-                        exp: '"Normalmente los domingos" genel alışkanlıktır; Presente ("comemos") kullanılır. "Comimos" geçmiş, "hemos comido" yakın geçmiş, "vamos a comer" gelecektir.'
-                    }
+                    { q: 'Ayer por la noche nosotros _____ (salir) a cenar.', a: 'salimos', d: ['hemos salido', 'salimos ahora', 'vamos a salir'], exp: '"Ayer por la noche" bitmiş geçmiş zamandır; "salimos" (Indefinido) doğrudur.' },
+                    { q: 'Esta semana yo _____ (trabajar) mucho.', a: 'he trabajado', d: ['trabajé', 'trabajo', 'voy a trabajar'], exp: '"Esta semana" bitmemiş dönemdir; "he trabajado" (Perfecto) seçilir.' },
+                    { q: 'Todos los días él _____ (beber) dos cafés.', a: 'bebe', d: ['bebió', 'ha bebido', 'va a beber'], exp: '"Todos los días" düzenli alışkanlıktır; "bebe" (Presente) kullanılır.' },
+                    { q: 'Mañana ellos _____ (comprar) las entradas.', a: 'van a comprar', d: ['compraron', 'han comprado', 'compran'], exp: '"Mañana" gelecek planı gösterir; "van a comprar" (Ir + a) doğrudur.' },
+                    { q: 'El verano pasado María _____ (aprender) a nadar.', a: 'aprendió', d: ['ha aprendido', 'aprende', 'va a aprender'], exp: '"El verano pasado" geçmiş dönemdir; "aprendió" (Indefinido) kullanılır.' },
+                    { q: 'Hoy nosotros no _____ (ver) las noticias todavía.', a: 'hemos visto', d: ['vimos', 'vemos', 'vamos a ver'], exp: '"Hoy ... todavía" için "hemos visto" (Perfecto) uygundur.' }
                 ];
-                const questions = [];
-                for (let i = 0; i < 50; i++) {
+                return shuffleArray(Array.from({ length: 50 }, (_, i) => {
                     const it = arena[i % arena.length];
-                    questions.push(createQ(it.q, it.a, it.d, it.exp));
-                }
-                return shuffleArray(questions);
+                    return createQ(it.q, it.a, it.d, it.exp);
+                }));
             }
         };
 
@@ -1142,23 +841,20 @@
         // ============================================================================
         let currentTopicId = 'a1-1';
         let currentQuestions = [];
-        // userState[qIndex] = { selected: number | null, revealed: boolean }
         let userState = [];
 
-        // Başlangıç
         document.addEventListener('DOMContentLoaded', () => {
             renderSidebar();
             selectTopic('a1-1');
             lucide.createIcons();
         });
 
-        // Sol Menüyü Render Et
         function renderSidebar(filterText = '') {
             const listEl = document.getElementById('topic-list');
             const query = filterText.toLowerCase().trim();
 
-            const a1Topics = TOPICS.filter(t => t.level === 'A1' && (t.title.toLowerCase().includes(query) || t.subtitle.toLowerCase().includes(query)));
-            const a2Topics = TOPICS.filter(t => t.level === 'A2' && (t.title.toLowerCase().includes(query) || t.subtitle.toLowerCase().includes(query)));
+            const a1Topics = TOPICS.filter((t) => t.level === 'A1' && (t.title.toLowerCase().includes(query) || t.subtitle.toLowerCase().includes(query)));
+            const a2Topics = TOPICS.filter((t) => t.level === 'A2' && (t.title.toLowerCase().includes(query) || t.subtitle.toLowerCase().includes(query)));
 
             let html = '';
 
@@ -1166,11 +862,11 @@
                 html += `
                     <div>
                         <div class="px-3 mb-2 flex items-center justify-between">
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">A1 Temel Seviye</span>
-                            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-brand-50 text-brand-600">${a1Topics.length} Konu</span>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">A1 Temel Konular</span>
+                            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-brand-50 text-brand-600">${a1Topics.length}</span>
                         </div>
                         <div class="space-y-1">
-                            ${a1Topics.map(t => renderTopicButton(t)).join('')}
+                            ${a1Topics.map((t) => renderTopicButton(t)).join('')}
                         </div>
                     </div>
                 `;
@@ -1180,18 +876,18 @@
                 html += `
                     <div>
                         <div class="px-3 mb-2 flex items-center justify-between">
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">A2 Başlangıç-Orta Seviye</span>
-                            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-50 text-amber-700">${a2Topics.length} Konu</span>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">A2 & Zaman Arenası</span>
+                            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-50 text-amber-700">${a2Topics.length}</span>
                         </div>
                         <div class="space-y-1">
-                            ${a2Topics.map(t => renderTopicButton(t)).join('')}
+                            ${a2Topics.map((t) => renderTopicButton(t)).join('')}
                         </div>
                     </div>
                 `;
             }
 
-            if (html === '') {
-                html = `<div class="text-center py-8 text-sm text-slate-400">Aramanızla eşleşen konu bulunamadı.</div>`;
+            if (!html) {
+                html = '<div class="text-center py-8 text-sm text-slate-400">Aramanızla eşleşen konu bulunamadı.</div>';
             }
 
             listEl.innerHTML = html;
@@ -1201,13 +897,13 @@
             const isActive = topic.id === currentTopicId;
             return `
                 <button onclick="selectTopic('${topic.id}')" class="w-full text-left px-3 py-2.5 rounded-xl transition-all flex items-start gap-2.5 group cursor-pointer ${
-                    isActive 
-                        ? 'bg-brand-600 text-white shadow-sm shadow-brand-600/20' 
+                    isActive
+                        ? 'bg-brand-600 text-white shadow-sm shadow-brand-600/20'
                         : 'text-slate-700 hover:bg-slate-100/80'
                 }">
                     <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ${
-                        isActive 
-                            ? 'bg-white/20 text-white' 
+                        isActive
+                            ? 'bg-white/20 text-white'
                             : 'bg-slate-100 text-slate-500 group-hover:bg-white group-hover:text-brand-600'
                     }">
                         ${topic.number}
@@ -1224,60 +920,51 @@
             renderSidebar(val);
         }
 
-        // Konu Seçimi
         function selectTopic(topicId) {
             currentTopicId = topicId;
-            const topic = TOPICS.find(t => t.id === topicId);
+            const topic = TOPICS.find((t) => t.id === topicId);
             if (!topic) return;
 
-            // Üst bilgileri güncelle
             const badge = document.getElementById('current-level-badge');
             badge.textContent = topic.level;
-            badge.className = topic.level === 'A1' 
+            badge.className = topic.level === 'A1'
                 ? 'px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider rounded-md bg-brand-100 text-brand-700'
                 : 'px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider rounded-md bg-amber-100 text-amber-800';
 
             document.getElementById('current-topic-title').textContent = `${topic.number}. ${topic.title}`;
             document.getElementById('topic-description').textContent = topic.desc;
 
-            // Sidebar aktif durumunu güncelle
             renderSidebar(document.getElementById('topic-search').value);
 
-            // Mobil menü açıksa kapat
             const sidebar = document.getElementById('sidebar');
             if (!sidebar.classList.contains('-translate-x-full') && window.innerWidth < 1024) {
                 toggleSidebar();
             }
 
-            // 50 Soruyu Üret
-            generateAndRenderQuestions(false);
+            generateAndRenderQuestions();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // Soruları Yenile (Refresh) Butonu Aksiyonu
         function refreshCurrentQuiz() {
             const icon = document.getElementById('refresh-icon');
             icon.classList.remove('spin-once');
-            void icon.offsetWidth; // reflow tetikle
+            void icon.offsetWidth;
             icon.classList.add('spin-once');
 
-            generateAndRenderQuestions(true);
-            showToast('50 soru yeni varyasyonlarla yenilendi!');
+            generateAndRenderQuestions();
+            showToast('50 soru yenilendi!');
         }
 
-        // 50 Soru Üret ve Ekrana Bas
-        function generateAndRenderQuestions(isRefresh) {
+        function generateAndRenderQuestions() {
             const generator = GENERATORS[currentTopicId];
-            currentQuestions = generator ? generator() : [];
-            // Tam 50 soru garantisi
-            currentQuestions = currentQuestions.slice(0, 50);
+            const rawQuestions = generator ? generator() : [];
+            currentQuestions = rawQuestions.slice(0, 50);
             userState = currentQuestions.map(() => ({ selected: null, revealed: false }));
 
             updateScoreBoard();
             renderQuestions();
         }
 
-        // 50 Soruyu Render Et
         function renderQuestions() {
             const container = document.getElementById('questions-container');
             const letters = ['A', 'B', 'C', 'D'];
@@ -1287,44 +974,47 @@
                 const isAnswered = state.selected !== null || state.revealed;
 
                 return `
-                    <article id="q-card-${qIdx}" class="question-card bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-xs transition-all hover:border-slate-300/90" style="animation-delay: ${Math.min(qIdx * 15, 300)}ms">
-                        <!-- Soru Üst Başlık & Cevabı Gör Butonu -->
+                    <article id="q-card-${qIdx}" class="question-card bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-xs transition-all hover:border-slate-300/90" style="animation-delay: ${Math.min(qIdx * 12, 240)}ms">
                         <div class="flex items-start justify-between gap-3 mb-4">
                             <div class="flex items-start gap-3">
                                 <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-display font-bold text-xs shrink-0 mt-0.5">
                                     Soru ${qIdx + 1}
                                 </span>
-                                <h4 class="text-base sm:text-[17px] font-semibold text-slate-900 leading-snug">
+                                <h3 class="text-base sm:text-[17px] font-semibold text-slate-900 leading-snug">
                                     ${qObj.q}
-                                </h4>
+                                </h3>
                             </div>
 
-                            <!-- Cevabı Gör Butonu -->
-                            <button onclick="revealAnswer(${qIdx})" id="reveal-btn-${qIdx}" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                                isAnswered 
-                                    ? 'bg-slate-100 text-slate-400 cursor-default' 
-                                    : 'bg-amber-50 text-amber-700 hover:bg-amber-100 border border-amber-200/70 active:scale-95'
-                            }" ${isAnswered ? 'disabled' : ''}>
+                            <button
+                                onclick="revealAnswer(${qIdx})"
+                                id="reveal-btn-${qIdx}"
+                                class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                                    isAnswered
+                                        ? 'bg-slate-100 text-slate-400 cursor-default'
+                                        : 'bg-amber-50 text-amber-700 hover:bg-amber-100 border border-amber-200/70 active:scale-95'
+                                }"
+                                ${isAnswered ? 'disabled' : ''}
+                            >
                                 <i data-lucide="eye" class="w-3.5 h-3.5"></i>
                                 <span>Cevabı Gör</span>
                             </button>
                         </div>
 
-                        <!-- 4 Şık (A, B, C, D) -->
                         <div id="options-${qIdx}" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                            ${qObj.options.map((optText, optIdx) => {
-                                return `
-                                    <button onclick="selectOption(${qIdx}, ${optIdx})" id="opt-${qIdx}-${optIdx}" class="option-btn w-full text-left p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-brand-50/50 hover:border-brand-300 transition-all flex items-center gap-3 cursor-pointer group">
-                                        <span class="opt-letter w-7 h-7 rounded-lg bg-white border border-slate-200 text-slate-600 font-bold text-xs flex items-center justify-center shrink-0 group-hover:border-brand-400 group-hover:text-brand-600 transition-colors">
-                                            ${letters[optIdx]}
-                                        </span>
-                                        <span class="text-sm font-medium text-slate-800">${optText}</span>
-                                    </button>
-                                `;
-                            }).join('')}
+                            ${qObj.options.map((optText, optIdx) => `
+                                <button
+                                    onclick="selectOption(${qIdx}, ${optIdx})"
+                                    id="opt-${qIdx}-${optIdx}"
+                                    class="option-btn w-full text-left p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-brand-50/50 hover:border-brand-300 transition-all flex items-center gap-3 cursor-pointer group"
+                                >
+                                    <span class="opt-letter w-7 h-7 rounded-lg bg-white border border-slate-200 text-slate-600 font-bold text-xs flex items-center justify-center shrink-0 group-hover:border-brand-400 group-hover:text-brand-600 transition-colors">
+                                        ${letters[optIdx]}
+                                    </span>
+                                    <span class="text-sm font-medium text-slate-800">${optText}</span>
+                                </button>
+                            `).join('')}
                         </div>
 
-                        <!-- Açıklama Kutusu (Başlangıçta Gizli) -->
                         <div id="exp-${qIdx}" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed flex items-start gap-2.5">
                             <i data-lucide="info" class="w-4 h-4 shrink-0 mt-0.5"></i>
                             <div>
@@ -1339,34 +1029,27 @@
             lucide.createIcons();
         }
 
-        // Kullanıcı Bir Şık İşaretlediğinde
         function selectOption(qIdx, optIdx) {
             const state = userState[qIdx];
-            // Daha önce işaretlendiyse veya cevabı gör dendiyse tekrar işlem yapma
-            if (state.selected !== null || state.revealed) return;
-
+            if (!state || state.selected !== null || state.revealed) return;
             state.selected = optIdx;
             applyQuestionFeedback(qIdx);
             updateScoreBoard();
         }
 
-        // Kullanıcı "Cevabı Gör" Butonuna Bastığında
         function revealAnswer(qIdx) {
             const state = userState[qIdx];
-            if (state.selected !== null || state.revealed) return;
-
+            if (!state || state.selected !== null || state.revealed) return;
             state.revealed = true;
             applyQuestionFeedback(qIdx);
             updateScoreBoard();
         }
 
-        // Görsel Geri Bildirim (Yeşil / Kırmızı ve Açıklama)
         function applyQuestionFeedback(qIdx) {
             const qObj = currentQuestions[qIdx];
             const state = userState[qIdx];
             const correctIdx = qObj.answer;
 
-            // Tüm şıkları kilitle ve renklendir
             for (let i = 0; i < 4; i++) {
                 const btn = document.getElementById(`opt-${qIdx}-${i}`);
                 const letterSpan = btn.querySelector('.opt-letter');
@@ -1375,27 +1058,22 @@
                 btn.classList.add('cursor-default');
 
                 if (i === correctIdx) {
-                    // Doğru şık -> Yeşil
                     btn.classList.add('bg-emerald-50', 'border-emerald-500', 'ring-1', 'ring-emerald-500');
                     letterSpan.classList.remove('bg-white', 'border-slate-200', 'text-slate-600');
                     letterSpan.classList.add('bg-emerald-600', 'border-emerald-600', 'text-white');
                 } else if (state.selected === i && i !== correctIdx) {
-                    // Yanlış seçilen şık -> Kırmızı
                     btn.classList.add('bg-rose-50', 'border-rose-500', 'ring-1', 'ring-rose-500');
                     letterSpan.classList.remove('bg-white', 'border-slate-200', 'text-slate-600');
                     letterSpan.classList.add('bg-rose-600', 'border-rose-600', 'text-white');
                 } else {
-                    // Diğer şıklar -> Soluk
                     btn.classList.add('opacity-55', 'bg-slate-50');
                 }
             }
 
-            // Cevabı Gör butonunu pasifleştir
             const revealBtn = document.getElementById(`reveal-btn-${qIdx}`);
             revealBtn.disabled = true;
             revealBtn.className = 'shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-400 cursor-default';
 
-            // Açıklama kutusunu göster
             const expBox = document.getElementById(`exp-${qIdx}`);
             const expTitle = document.getElementById(`exp-title-${qIdx}`);
             expBox.classList.remove('hidden');
@@ -1405,14 +1083,13 @@
                 expTitle.textContent = `Doğru Cevap: ${['A', 'B', 'C', 'D'][correctIdx]} (${qObj.options[correctIdx]})`;
             } else if (state.selected === correctIdx) {
                 expBox.classList.add('bg-emerald-50/90', 'text-emerald-900', 'border', 'border-emerald-200');
-                expTitle.textContent = 'Harika! Doğru Cevap';
+                expTitle.textContent = 'Doğru Cevap';
             } else {
                 expBox.classList.add('bg-rose-50/90', 'text-rose-900', 'border', 'border-rose-200');
                 expTitle.textContent = `Yanlış Cevap — Doğrusu: ${['A', 'B', 'C', 'D'][correctIdx]} (${qObj.options[correctIdx]})`;
             }
         }
 
-        // Üst Skor Tablosu ve İlerleme Çubuğunu Güncelle
         function updateScoreBoard() {
             let correctCount = 0;
             let wrongCount = 0;
@@ -1441,14 +1118,12 @@
             document.getElementById('progress-percent').textContent = `%${percent}`;
         }
 
-        // Sonraki Konuya Geç
         function nextTopic() {
-            const idx = TOPICS.findIndex(t => t.id === currentTopicId);
+            const idx = TOPICS.findIndex((t) => t.id === currentTopicId);
             const nextIdx = (idx + 1) % TOPICS.length;
             selectTopic(TOPICS[nextIdx].id);
         }
 
-        // Mobil Sidebar Aç/Kapat
         function toggleSidebar() {
             const sidebar = document.getElementById('sidebar');
             const backdrop = document.getElementById('mobile-backdrop');
@@ -1456,7 +1131,6 @@
             backdrop.classList.toggle('hidden');
         }
 
-        // Bildirim Toast Göster
         let toastTimer;
         function showToast(msg) {
             const toast = document.getElementById('toast');
