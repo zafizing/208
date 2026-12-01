@@ -54,7 +54,7 @@
             </span>
           </div>
           <p class="text-[11px] sm:text-xs text-slate-500 font-medium">
-            Nuevo Ven 1 (Unidades 1–12) • Tekrarsız Dinamik Soru Havuzu
+            Nuevo Ven 1 (Unidades 1–12) • Nivel A2 • Tekrarsız Dinamik Soru Havuzu
           </p>
         </div>
       </div>
@@ -94,7 +94,7 @@
           <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
           </svg>
-          <span>Sınavı Yenile / Yeni Sınav Getir</span>
+          <span>Sınavı Yenile</span>
         </button>
       </div>
     </div>
@@ -176,7 +176,7 @@
     <section id="sec-escucha" class="bg-white border border-stone-200 rounded-2xl shadow-sm overflow-hidden">
       <div class="bg-slate-900 text-white px-5 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Bölüm 1 • Comprensión Auditiva (3 Farklı Kayıt)</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Bölüm 1 • Comprensión Auditiva (Nivel A2 • 3 Farklı Kayıt)</span>
           <h2 class="text-lg sm:text-xl font-extrabold">1. Escucha (Dinleme Anlama)</h2>
         </div>
         <span class="px-3 py-1 rounded-full bg-white/15 text-xs sm:text-sm font-bold">15 Puan (3 Kayıt × 5 Soru × 1p)</span>
@@ -185,7 +185,7 @@
       <div class="p-5 sm:p-6 space-y-8">
         <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-3.5 text-xs sm:text-sm text-amber-950 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <strong>Bilgi:</strong> Bu bölümde <em>Nuevo Ven 1</em> (Ünite 1–12) havuzundan seçilen <strong>3 farklı ses kaydı</strong> yer alır. Her kaydı bağımsız olarak dinleyebilir, hızını ayarlayabilir veya gerekirse transkripsiyonunu açabilirsiniz.
+            <strong>Bilgi (A2 Ortası):</strong> Bu bölümde <em>Nuevo Ven 1</em> (Ünite 1–12) havuzundan seçilen <strong>3 farklı ses kaydı</strong> yer alır. Cümleler sade ve anlaşılır A2 düzeyindedir; sorular doğrudan kim, nerede, saat kaçta ve ne yaptı gibi net bilgileri ölçer. Varsayılan hız <strong>0.9x</strong> olarak ayarlanmıştır.
           </div>
           <span id="escucha-units-summary" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-white border border-amber-300 text-amber-900"></span>
         </div>
@@ -251,7 +251,7 @@
 
       <div class="p-5 sm:p-6 space-y-6">
         <p class="text-xs sm:text-sm text-slate-600">
-          Kitaptaki <strong>12 ünitenin tamamından</strong> derlenen 120+ kelimelik <em>"Amplía tu vocabulario"</em> havuzundan seçilen kelimelerin doğru Türkçe karşılıklarını işaretleyiniz (1–8 çoktan seçmeli, 9–14 açılır liste eşleştirme).
+          Kitaptaki <strong>12 ünitenin tamamından</strong> derlenen kelimelerin doğru Türkçe karşılıklarını işaretleyiniz (1–8 çoktan seçmeli, 9–14 açılır liste eşleştirme).
         </p>
 
         <!-- Part 4A: 8 Multiple Choice Vocab -->
@@ -317,249 +317,243 @@
   </footer>
 
   <!-- ===================================================================== -->
-  <!-- JAVASCRIPT: MASSIVE POOLS (U.1–U.12), NON-REPEATING ENGINE & TTS      -->
+  <!-- JAVASCRIPT: MID-A2 ESCUCHA + FULL POOLS (U.1–U.12) + TTS ENGINE      -->
   <!-- ===================================================================== -->
   <script>
     /**
      * =========================================================================
-     * 1. ESCUCHA POOL: 12 DISTINCT LISTENING SCENARIOS (1 PER UNIT: U.1 - U.12)
+     * 1. ESCUCHA POOL: 12 CLEAR MID-A2 SCENARIOS (1 PER UNIT: U.1 - U.12)
+     *    Short, clear sentences, high-frequency A2 vocabulary, direct Qs.
      *    Each exam selects 3 distinct tracks -> 3 x 5 questions x 1 pt = 15 pts
      * =========================================================================
      */
     const ESCUCHA_POOL = [
       {
-        id: "u1-zocalo",
+        id: "u1-presentacion",
         unit: "Unidad 1",
-        title: "Encuentro en el Zócalo de Ciudad de México",
+        title: "En la clase de español",
         lines: [
-          { speaker: "Diego", text: "¡Hola! Perdone, ¿es usted profesora de español?" },
-          { speaker: "Elvira", text: "Sí, soy Elvira. Soy española, de Salamanca, pero trabajo aquí en México. ¿Y tú cómo te llamas?" },
-          { speaker: "Diego", text: "Me llamo Diego Morales. Soy estudiante de arquitectura y soy mexicano, de Guadalajara." },
-          { speaker: "Janet", text: "Hola, yo soy Janet. Soy estadounidense, de Chicago, y soy periodista. Mi apellido se deletrea W-I-L-S-O-N." },
-          { speaker: "Carla", text: "Mucho gusto. Yo soy Carla, soy italiana, de Milán, y trabajo como diseñadora gráfica en una revista." }
+          { speaker: "Ana", text: "¡Hola! Soy Ana. Soy de Madrid y soy profesora de español." },
+          { speaker: "Lucas", text: "¡Hola, Ana! Me llamo Lucas. Soy de Argentina y soy estudiante." },
+          { speaker: "Ana", text: "¿Qué estudias en la universidad, Lucas?" },
+          { speaker: "Lucas", text: "Estudio arquitectura. Vivo en el centro con mi hermano." },
+          { speaker: "Ana", text: "¡Qué bien! Yo también vivo en el centro." }
         ],
         questions: [
-          { q: "¿De dónde es Elvira y cuál es su profesión?", options: ["Es mexicana y periodista", "Es española y profesora de español", "Es italiana y diseñadora", "Es estadounidense y estudiante"], answer: 1, exp: "Elvira Salamanca'lı (İspanyol) bir İspanyolca öğretmenidir ('Soy española, de Salamanca... profesora de español')." },
-          { q: "¿Qué estudia Diego Morales?", options: ["Medicina", "Derecho", "Arquitectura", "Periodismo"], answer: 2, exp: "Diego mimarlık öğrencisidir ('Soy estudiante de arquitectura')." },
-          { q: "¿De qué ciudad de Estados Unidos es Janet?", options: ["Nueva York", "Los Ángeles", "Chicago", "Miami"], answer: 2, exp: "Janet ABD'nin Chicago şehrindendir ('de Chicago')." },
-          { q: "¿Cómo se deletrea el apellido de Janet?", options: ["W-I-L-S-O-N", "M-O-R-A-L-E-S", "G-A-R-C-I-A", "B-E-N-S-O-N"], answer: 0, exp: "Janet soyadını W-I-L-S-O-N olarak kodlamaktadır." },
-          { q: "¿Dónde trabaja Carla?", options: ["En un banco", "En una revista como diseñadora", "En un hospital", "En una escuela primaria"], answer: 1, exp: "Carla bir dergide grafik tasarımcı olarak çalışmaktadır ('diseñadora gráfica en una revista')." }
+          { q: "¿De dónde es la profesora Ana?", options: ["De Madrid", "De Buenos Aires", "De México", "De Sevilla"], answer: 0, exp: "Ana 'Soy de Madrid' diyerek Madridli olduğunu açıkça söyler." },
+          { q: "¿Cómo se llama el estudiante?", options: ["Carlos", "Lucas", "Mateo", "Javier"], answer: 1, exp: "Öğrencinin adı Lucas'tır ('Me llamo Lucas')." },
+          { q: "¿Qué estudia Lucas?", options: ["Medicina", "Arquitectura", "Historia", "Música"], answer: 1, exp: "Lucas mimarlık okumaktadır ('Estudio arquitectura')." },
+          { q: "¿Con quién vive Lucas?", options: ["Solo", "Con sus padres", "Con su hermano", "Con una amiga"], answer: 2, exp: "Lucas kardeşiyle birlikte yaşamaktadır ('con mi hermano')." },
+          { q: "¿Dónde viven Ana y Lucas?", options: ["En las afueras", "En el centro", "En la playa", "En otro país"], answer: 1, exp: "İkisi de şehir merkezinde ('en el centro') yaşamaktadır." }
         ]
       },
       {
-        id: "u2-banco",
+        id: "u2-telefono",
         unit: "Unidad 2",
-        title: "Nuevos compañeros y visita al banco en México",
+        title: "Datos y trabajo en la oficina",
         lines: [
-          { speaker: "Álvaro", text: "Buenos días, señora García. Le presento a Fernando, el nuevo cajero del banco. Fernando, ella es la señora Isabel García, directora de la sucursal." },
-          { speaker: "Isabel", text: "Encantada, Fernando. Bienvenido a nuestro equipo. ¿Cuál es su número de teléfono móvil para la ficha?" },
-          { speaker: "Fernando", text: "Mucho gusto, señora García. Mi móvil es el cinco, cinco, cuatro, ocho, nueve, dos, siete, cero." },
-          { speaker: "Victoria", text: "¡Hola, Fernando! Yo soy Victoria, soy secretaria aquí. Tú y yo podemos tutearnos, ¿verdad? Si necesitas ayuda con los clientes, dime." },
-          { speaker: "Fernando", text: "¡Claro que sí, Victoria! Muchas gracias por recibirme tan bien." }
+          { speaker: "Sara", text: "Buenos días. ¿Cuál es tu apellido, Pablo?" },
+          { speaker: "Pablo", text: "Mi apellido es Martín. Trabajo aquí como camarero." },
+          { speaker: "Sara", text: "¿Cuál es tu número de teléfono?" },
+          { speaker: "Pablo", text: "Es el seis, cuatro, dos, ocho, uno, nueve." },
+          { speaker: "Sara", text: "Perfecto, gracias, Pablo." }
         ],
         questions: [
-          { q: "¿Cuál es el puesto de la señora Isabel García en el banco?", options: ["Cajera", "Secretaria", "Directora de la sucursal", "Abogada"], answer: 2, exp: "Bayan Isabel García şube müdürüdür ('directora de la sucursal')." },
-          { q: "¿Qué trabajo tiene Fernando?", options: ["Es el nuevo cajero", "Es el director", "Es el guardia de seguridad", "Es arquitecto"], answer: 0, exp: "Fernando bankanın yeni veznedarıdır ('el nuevo cajero del banco')." },
-          { q: "¿Cuál es el número de teléfono móvil de Fernando?", options: ["55-48-92-70", "55-48-29-70", "54-48-92-07", "55-84-92-70"], answer: 0, exp: "Rakamlar sırasıyla 5-5-4-8-9-2-7-0'dır." },
-          { q: "¿Qué tratamiento usan Álvaro y Fernando con la señora García?", options: ["De tú (informal)", "De usted (formal)", "De vosotros", "No la saludan"], answer: 1, exp: "Müdire hanıma resmi hitap olan 'usted' ('Le presento', 'su número') kullanılmaktadır." },
-          { q: "¿Qué le propone Victoria a Fernando?", options: ["Ir a comer fuera", "Tutearse (hablar de tú)", "Cambiar de oficina", "Llamar al director"], answer: 1, exp: "Victoria senli benli konuşmayı ('tutearnos') teklif etmektedir." }
+          { q: "¿Cuál es el apellido de Pablo?", options: ["Martín", "López", "García", "Pérez"], answer: 0, exp: "Pablo soyadının Martín olduğunu söyler ('Mi apellido es Martín')." },
+          { q: "¿En qué trabaja Pablo?", options: ["De médico", "De camarero", "De policía", "De taxista"], answer: 1, exp: "Pablo garson olarak çalışmaktadır ('Trabajo aquí como camarero')." },
+          { q: "¿Qué pide Sara a Pablo?", options: ["Su pasaporte", "Su número de teléfono", "Su dirección", "Su edad"], answer: 1, exp: "Sara telefon numarasını sorar ('¿Cuál es tu número de teléfono?')." },
+          { q: "¿Cuál es el teléfono de Pablo?", options: ["642-819", "624-891", "642-189", "652-819"], answer: 0, exp: "Rakamlar 6-4-2-8-1-9 şeklindedir." },
+          { q: "¿Dónde hablan Sara y Pablo?", options: ["En un avión", "En la oficina", "En un hospital", "En un tren"], answer: 1, exp: "Konuşma ofiste ('en la oficina') geçmektedir." }
         ]
       },
       {
         id: "u3-piso",
         unit: "Unidad 3",
-        title: "Visitando un piso de alquiler con Natalia y David",
+        title: "Nuestro piso nuevo",
         lines: [
-          { speaker: "Agente", text: "Pasen por aquí, por favor. Este es el recibidor y justo enfrente está el salón-comedor. Como ven, es muy luminoso y tiene un sofá nuevo, un sillón y una estantería." },
-          { speaker: "Natalia", text: "¡Qué amplio! ¿Y dónde están los dormitorios y el cuarto de baño?" },
-          { speaker: "Agente", text: "Al fondo del pasillo, a la izquierda, está el dormitorio principal con un armario grande y una cama doble. A la derecha está el segundo dormitorio y al lado está el cuarto de baño." },
-          { speaker: "David", text: "¿La cocina tiene electrodomésticos? Necesitamos lavadora y frigorífico." },
-          { speaker: "Agente", text: "Sí, la cocina está completamente equipada. El alquiler cuesta setecientos noventa euros al mes." }
+          { speaker: "Elena", text: "Este es nuestro piso nuevo. Es pequeño, pero tiene mucha luz." },
+          { speaker: "Mario", text: "En el salón hay un sofá cómodo y una mesa." },
+          { speaker: "Elena", text: "La cocina está al lado del salón. Tiene un frigorífico nuevo." },
+          { speaker: "Mario", text: "Mi dormitorio está al fondo, a la derecha." },
+          { speaker: "Elena", text: "Es un piso muy agradable para los dos." }
         ],
         questions: [
-          { q: "¿Qué habitación está justo enfrente del recibidor?", options: ["La cocina", "El salón-comedor", "El cuarto de baño", "El dormitorio principal"], answer: 1, exp: "Giriş holünün hemen karşısında salon-yemek odası ('justo enfrente está el salón-comedor') yer alır." },
-          { q: "¿Dónde está el dormitorio principal?", options: ["Al lado del recibidor", "Al fondo del pasillo, a la izquierda", "A la derecha de la cocina", "En la terraza"], answer: 1, exp: "Koridorun sonunda solda ('al fondo del pasillo, a la izquierda') ana yatak odası bulunur." },
-          { q: "¿Qué muebles hay en el dormitorio principal?", options: ["Un sofá y una estantería", "Un armario grande y una cama doble", "Una mesa y cuatro sillas", "Un sillón y una alfombra"], answer: 1, exp: "Ana yatak odasında büyük bir gardırop ve çift kişilik yatak ('un armario grande y una cama doble') vardır." },
-          { q: "¿Qué electrodomésticos menciona David?", options: ["Televisor y horno", "Lavadora y frigorífico", "Microondas y cafetera", "Lavavajillas y plancha"], answer: 1, exp: "David çamaşır makinesi ve buzdolabından ('lavadora y frigorífico') bahsetmektedir." },
-          { q: "¿Cuánto cuesta el alquiler mensual del piso?", options: ["790 euros", "690 euros", "890 euros", "750 euros"], answer: 0, exp: "Aylık kira 790 Euro'dur ('setecientos noventa euros')." }
+          { q: "¿Cómo es el piso nuevo de Elena y Mario?", options: ["Grande y oscuro", "Pequeño pero con mucha luz", "Muy viejo", "Sin ventanas"], answer: 1, exp: "Daire küçük ama aydınlıktır ('pequeño, pero tiene mucha luz')." },
+          { q: "¿Qué hay en el salón?", options: ["Una cama y un armario", "Un sofá cómodo y una mesa", "Una ducha y un espejo", "Dos bicicletas"], answer: 1, exp: "Salonda rahat bir koltuk ve masa ('un sofá cómodo y una mesa') vardır." },
+          { q: "¿Dónde está la cocina?", options: ["En la terraza", "Al lado del salón", "En el jardín", "Arriba"], answer: 1, exp: "Mutfak salonun yanındadır ('al lado del salón')." },
+          { q: "¿Qué tiene nuevo la cocina?", options: ["Un frigorífico", "Una televisión", "Una lámpara", "Una silla"], answer: 0, exp: "Mutfakta yeni bir buzdolabı ('un frigorífico nuevo') vardır." },
+          { q: "¿Dónde está el dormitorio de Mario?", options: ["A la izquierda", "Al fondo, a la derecha", "En la entrada", "Fuera del piso"], answer: 1, exp: "Mario'nun yatak odası sonda sağdadır ('al fondo, a la derecha')." }
         ]
       },
       {
         id: "u4-ciudad",
         unit: "Unidad 4",
-        title: "Preguntando direcciones y horarios en la ciudad",
+        title: "Ir a la biblioteca",
         lines: [
-          { speaker: "Turista", text: "Perdone, ¿hay una gasolinera por aquí cerca? Necesito poner gasolina." },
-          { speaker: "Vecino", text: "Sí, siga todo recto por esta avenida hasta el segundo cruce, gire a la derecha hacia la calle Frida Kahlo y la gasolinera está justo al lado de un estanco." },
-          { speaker: "Turista", text: "Muchas gracias. Y otra pregunta: ¿sabe cómo puedo ir al Museo de Arte Moderno en transporte público?" },
-          { speaker: "Vecino", text: "Claro, tiene que coger el autobús número veintiuno en la parada que está enfrente de la comisaría." },
-          { speaker: "Turista", text: "¿A qué hora cierra el museo hoy? Son ya las cinco y cuarto." },
-          { speaker: "Vecino", text: "No se preocupe, abre hasta las ocho y media de la noche." }
+          { speaker: "Sofía", text: "Perdona, ¿dónde está la biblioteca?" },
+          { speaker: "Luis", text: "Sigue todo recto por esta calle hasta el semáforo." },
+          { speaker: "Sofía", text: "¿Giro a la izquierda o a la derecha en el semáforo?" },
+          { speaker: "Luis", text: "Gira a la izquierda. La biblioteca está enfrente del parque." },
+          { speaker: "Sofía", text: "¡Muchas gracias, Luis!" }
         ],
         questions: [
-          { q: "¿Dónde tiene que girar el turista para llegar a la gasolinera?", options: ["A la izquierda en el primer cruce", "A la derecha en el segundo cruce", "Todo recto hasta la plaza", "Detrás del museo"], answer: 1, exp: "İkinci kavşakta sağa ('hasta el segundo cruce, gire a la derecha') dönmesi gerekmektedir." },
-          { q: "¿Qué hay justo al lado de la gasolinera?", options: ["Una comisaría", "Un estanco", "Una panadería", "Un quiosco de prensa"], answer: 1, exp: "Benzin istasyonu bir tütün/pul bayisinin hemen yanındadır ('al lado de un estanco')." },
-          { q: "¿Qué autobús lleva al Museo de Arte Moderno?", options: ["El autobús 12", "El autobús 21", "El autobús 31", "El autobús 20"], answer: 1, exp: "21 numaralı otobüse ('el autobús número veintiuno') binmelidir." },
-          { q: "¿Dónde está la parada del autobús 21?", options: ["Detrás de correos", "Enfrente de la comisaría", "En la calle Frida Kahlo", "Al lado del hospital"], answer: 1, exp: "Durak polis karakolunun karşısındadır ('enfrente de la comisaría')." },
-          { q: "¿A qué hora cierra el Museo de Arte Moderno?", options: ["A las seis de la tarde", "A las siete y media", "A las ocho y media de la noche", "A las nueve en punto"], answer: 2, exp: "Müze akşam 20:30'a kadar ('hasta las ocho y media de la noche') açıktır." }
+          { q: "¿Adónde quiere ir Sofía?", options: ["A la farmacia", "A la biblioteca", "Al banco", "Al cine"], answer: 1, exp: "Sofía kütüphaneye ('la biblioteca') gitmek istemektedir." },
+          { q: "¿Hasta dónde debe ir todo recto?", options: ["Hasta el río", "Hasta el semáforo", "Hasta la estación", "Hasta el hotel"], answer: 1, exp: "Trafik ışığına kadar ('hasta el semáforo') dümdüz gitmelidir." },
+          { q: "¿Cómo debe girar en el semáforo?", options: ["A la derecha", "A la izquierda", "No debe girar", "Hacia atrás"], answer: 1, exp: "Trafik ışığında sola ('a la izquierda') dönmelidir." },
+          { q: "¿Dónde está la biblioteca?", options: ["Enfrente del parque", "Detrás del cine", "Dentro del banco", "Lejos de la ciudad"], answer: 0, exp: "Kütüphane parkın karşısındadır ('enfrente del parque')." },
+          { q: "¿Quién da las indicaciones a Sofía?", options: ["Su madre", "Luis", "Un policía", "Un niño"], answer: 1, exp: "Yolu tarif eden kişi Luis'tir." }
         ]
       },
       {
-        id: "u5-restaurante",
+        id: "u5-comida",
         unit: "Unidad 5",
-        title: "Cenando de tapas y platos típicos con amigos",
+        title: "Comer en el restaurante",
         lines: [
-          { speaker: "Camarera", text: "Buenas noches, ¿qué desean tomar para compartir?" },
-          { speaker: "Daniel", text: "Hola, queremos una ración de jamón serrano, una tortilla de patatas y dos gazpachos fríos de primero." },
-          { speaker: "Sandra", text: "Yo de segundo prefiero pescado: ¿tienen bacalao o trucha?" },
-          { speaker: "Camarera", text: "Hoy tenemos un bacalao al pil-pil riquísimo. ¿Y para beber?" },
-          { speaker: "Mónica", text: "Una jarra de agua fresca y dos zumos de naranja, por favor. Por cierto, me falta un cuchillo y una cuchara." },
-          { speaker: "Camarera", text: "Ahora mismo se los traigo. De postre hoy tenemos fresas con nata y flan casero." }
+          { speaker: "Camarero", text: "Hola, buenas tardes. ¿Qué queréis comer?" },
+          { speaker: "Clara", text: "Yo quiero una ensalada de primero y pollo con patatas de segundo." },
+          { speaker: "Tomás", text: "Para mí, una sopa y pescado. También queremos agua." },
+          { speaker: "Camarero", text: "Muy bien. ¿Algo de postre?" },
+          { speaker: "Clara", text: "Sí, un flan para los dos, por favor." }
         ],
         questions: [
-          { q: "¿Qué piden para compartir y de primero?", options: ["Ensalada y sopa de pescado", "Jamón serrano, tortilla de patatas y dos gazpachos", "Ternera asada y arroz", "Sardinas y espinacas"], answer: 1, exp: "Paylaşmak için jambon, patatesli omlet ve iki soğuk gazpacho istemişlerdir." },
-          { q: "¿Qué segundo plato recomienda la camarera a Sandra?", options: ["Trucha frita", "Cordero asado", "Bacalao al pil-pil", "Pollo con patatas"], answer: 2, exp: "Garson bugün çok lezzetli 'bacalao al pil-pil' (morina balığı) olduğunu söylemektedir." },
-          { q: "¿Qué piden para beber?", options: ["Dos refrescos y un café", "Una jarra de agua fresca y dos zumos de naranja", "Una botella de vino tinto", "Tres cervezas sin alcohol"], answer: 1, exp: "Bir sürahi soğuk su ve iki portakal suyu ('una jarra de agua fresca y dos zumos de naranja') sipariş etmişlerdir." },
-          { q: "¿Qué cubiertos le faltan a Mónica en la mesa?", options: ["Un tenedor y una servilleta", "Un cuchillo y una cuchara", "Un plato y un vaso", "Una taza y un cuchillo"], answer: 1, exp: "Mónica'nın masasında bir bıçak ve bir kaşık ('un cuchillo y una cuchara') eksiktir." },
-          { q: "¿Qué fruta hay de postre hoy?", options: ["Melocotones", "Uvas", "Fresas con nata", "Plátanos"], answer: 2, exp: "Tatlı olarak kremalı çilek ('fresas con nata') ve ev yapımı flan vardır." }
+          { q: "¿Qué pide Clara de primer plato?", options: ["Sopa", "Una ensalada", "Arroz", "Pan"], answer: 1, exp: "Clara ilk yemek olarak salata ('una ensalada de primero') ister." },
+          { q: "¿Qué pide Clara de segundo plato?", options: ["Pollo con patatas", "Carne fría", "Pasta", "Pizza"], answer: 0, exp: "Clara ikinci yemek olarak patatesli tavuk ('pollo con patatas') ister." },
+          { q: "¿Qué pide Tomás de segundo?", options: ["Pollo", "Pescado", "Tortilla", "Ensalada"], answer: 1, exp: "Tomás ikinci yemek olarak balık ('pescado') ister." },
+          { q: "¿Qué piden para beber?", options: ["Zumo", "Café", "Agua", "Leche"], answer: 2, exp: "İkisi de su ('agua') istemektedir." },
+          { q: "¿Qué piden de postre?", options: ["Helado", "Fruta", "Un flan", "Pastel"], answer: 2, exp: "Tatlı olarak ikisi için bir flan ('un flan para los dos') isterler." }
         ]
       },
       {
         id: "u6-rutina",
         unit: "Unidad 6",
-        title: "La rutina diaria de un pinchadiscos y encuentro en la calle",
+        title: "Un día normal de trabajo",
         lines: [
-          { speaker: "Celia", text: "¡Hola, Natalia! ¡Cuánto tiempo! ¿Qué tal te va todo?" },
-          { speaker: "Natalia", text: "¡Hola, Celia! Muy bien, ahora salgo con un chico nuevo. Se llama Jorge, es alto, tiene el pelo castaño y rizado y los ojos verdes." },
-          { speaker: "Celia", text: "¡Qué bien! ¿Y a qué se dedica?" },
-          { speaker: "Natalia", text: "Es pinchadiscos en una emisora de radio musical. Tiene un horario muy diferente al mío: se acuesta a las cuatro de la madrugada y se levanta a las doce del mediodía." },
-          { speaker: "Celia", text: "¡Vaya horario! ¿Y cuándo os veis entonces?" },
-          { speaker: "Natalia", text: "Desayunamos juntos a la una, luego él se ducha, se viste y vamos a pasear por el parque antes de que entre a trabajar a las seis." }
+          { speaker: "Marta", text: "Me levanto a las siete todos los días." },
+          { speaker: "Pedro", text: "¿Desayunas en casa?" },
+          { speaker: "Marta", text: "Sí, tomo café y pan. Salgo de casa a las ocho menos cuarto." },
+          { speaker: "Pedro", text: "¿A qué hora empiezas a trabajar?" },
+          { speaker: "Marta", text: "Empiezo a las ocho y media. Termino a las cuatro de la tarde." }
         ],
         questions: [
-          { q: "¿Cómo es físicamente Jorge, el novio de Natalia?", options: ["Bajo, rubio y con ojos azules", "Alto, con pelo castaño y rizado y ojos verdes", "Calvo y con barba", "Moreno, con pelo liso y gafas"], answer: 1, exp: "Jorge uzun boylu, kumral kıvırcık saçlı ve yeşil gözlüdür." },
-          { q: "¿Cuál es la profesión de Jorge?", options: ["Médico en un hospital", "Pinchadiscos en una emisora de radio", "Cocinero en un restaurante", "Conductor de autobús"], answer: 1, exp: "Jorge bir müzik radyosunda DJ/sunucudur ('pinchadiscos en una emisora de radio')." },
-          { q: "¿A qué hora se acuesta Jorge?", options: ["A las doce de la noche", "A las dos de la madrugada", "A las cuatro de la madrugada", "A las once de la noche"], answer: 2, exp: "Jorge sabaha karşı saat dörtte ('a las cuatro de la madrugada') yatmaktadır." },
-          { q: "¿A qué hora desayunan juntos Natalia y Jorge?", options: ["A las nueve de la mañana", "A las once", "A la una de la tarde", "A las doce del mediodía"], answer: 2, exp: "Saat 12'de kalktıktan sonra saat 1'de ('a la una') birlikte kahvaltı ederler." },
-          { q: "¿Qué hacen antes de que Jorge empiece a trabajar a las seis?", options: ["Van al cine", "Van a pasear por el parque", "Hacen la compra", "Estudian español"], answer: 1, exp: "Jorge saat 6'da işe girmeden önce parkta yürüyüşe çıkarlar ('vamos a pasear por el parque')." }
+          { q: "¿A qué hora se levanta Marta?", options: ["A las seis", "A las siete", "A las ocho", "A las nueve"], answer: 1, exp: "Marta her gün saat yedide ('a las siete') kalkar." },
+          { q: "¿Qué desayuna Marta?", options: ["Leche y fruta", "Café y pan", "Té y galletas", "Zumo y huevos"], answer: 1, exp: "Kahvaltıda kahve ve ekmek ('café y pan') içer/yer." },
+          { q: "¿A qué hora sale de casa?", options: ["A las ocho menos cuarto", "A las ocho y media", "A las siete y media", "A las nueve en punto"], answer: 0, exp: "Evden sekize çeyrek kala ('a las ocho menos cuarto') çıkar." },
+          { q: "¿A qué hora empieza su trabajo?", options: ["A las ocho", "A las ocho y media", "A las nueve", "A las diez"], answer: 1, exp: "İşe sekiz buçukta ('a las ocho y media') başlar." },
+          { q: "¿A qué hora termina de trabajar?", options: ["A las dos", "A las tres", "A las cuatro de la tarde", "A las seis"], answer: 2, exp: "Öğleden sonra saat dörtte ('a las cuatro de la tarde') işten çıkar." }
         ]
       },
       {
-        id: "u7-compras",
+        id: "u7-ropa",
         unit: "Unidad 7",
-        title: "De compras en la tienda de ropa y pedido al supermercado",
+        title: "Comprando ropa en la tienda",
         lines: [
-          { speaker: "Dependienta", text: "Buenas tardes, ¿en qué puedo ayudarles?" },
-          { speaker: "Diego", text: "Hola, busco unos pantalones vaqueros oscuros. Normalmente uso la talla cuarenta y cuatro." },
-          { speaker: "Dependienta", text: "Aquí tiene este modelo de algodón. Los probadores están al fondo a la derecha." },
-          { speaker: "Elvira", text: "Y yo estoy mirando esta falda negra de cuero y este jersey de lana de rayas. ¿Cuánto cuesta el jersey?" },
-          { speaker: "Dependienta", text: "El jersey cuesta treinta y cinco euros y la falda cuarenta y ocho. Además, hoy tienen un diez por ciento de descuento." },
-          { speaker: "Diego", text: "Me quedan un poco estrechos los pantalones. ¿Tiene la talla cuarenta y seis?" }
+          { speaker: "Javi", text: "Busco un jersey azul. ¿Cuánto cuesta este?" },
+          { speaker: "Dependienta", text: "Cuesta veinticinco euros. Es de algodón." },
+          { speaker: "Javi", text: "Me gusta mucho. También necesito unos pantalones." },
+          { speaker: "Dependienta", text: "Estos pantalones negros son muy cómodos. Cuestan treinta euros." },
+          { speaker: "Javi", text: "Perfecto, compro el jersey y los pantalones." }
         ],
         questions: [
-          { q: "¿Qué talla de pantalones usa normalmente Diego?", options: ["La talla 40", "La talla 42", "La talla 44", "La talla 46"], answer: 2, exp: "Diego normalde 44 beden ('la talla cuarenta y cuatro') giymektedir." },
-          { q: "¿Dónde están los probadores de la tienda?", options: ["Al lado de la caja", "Al fondo a la derecha", "En la segunda planta", "Enfrente de la puerta"], answer: 1, exp: "Deneme kabinleri dip tarafta sağdadır ('al fondo a la derecha')." },
-          { q: "¿De qué material es la falda negra que mira Elvira?", options: ["De seda", "De lana", "De cuero", "De algodón"], answer: 2, exp: "Elvira'nın baktığı siyah etek deridir ('falda negra de cuero')." },
-          { q: "¿Cómo es el diseño del jersey de lana?", options: ["Liso", "De cuadros", "De rayas", "De lunares"], answer: 2, exp: "Yün kazak çizgilidir ('jersey de lana de rayas')." },
-          { q: "¿Por qué pide Diego la talla cuarenta y seis?", options: ["Porque los pantalones son muy largos", "Porque le quedan un poco estrechos", "Porque no le gusta el color", "Porque están rotos"], answer: 1, exp: "44 beden pantolon biraz dar geldiği için ('me quedan un poco estrechos') 46 beden istemektedir." }
+          { q: "¿Qué prenda busca primero Javi?", options: ["Un abrigo", "Un jersey azul", "Unos zapatos", "Una camisa"], answer: 1, exp: "Javi önce mavi bir kazak ('un jersey azul') arar." },
+          { q: "¿Cuánto cuesta el jersey?", options: ["Quince euros", "Veinte euros", "Veinticinco euros", "Treinta euros"], answer: 2, exp: "Kazak 25 Euro'dur ('veinticinco euros')." },
+          { q: "¿De qué material es el jersey?", options: ["De lana", "De algodón", "De cuero", "De seda"], answer: 1, exp: "Kazak pamukludur ('Es de algodón')." },
+          { q: "¿De qué color son los pantalones que mira?", options: ["Blancos", "Negros", "Verdes", "Rojos"], answer: 1, exp: "Baktığı pantolon siyahtır ('pantalones negros')." },
+          { q: "¿Qué compra finalmente Javi?", options: ["Solo el jersey", "Solo los pantalones", "El jersey y los pantalones", "Nada"], answer: 2, exp: "Hem kazağı hem de pantolonu ('el jersey y los pantalones') satın alır." }
         ]
       },
       {
-        id: "u8-fiesta",
+        id: "u8-fin-de-semana",
         unit: "Unidad 8",
-        title: "Preparando la fiesta de cumpleaños en casa de Natalia",
+        title: "Planes para el sábado",
         lines: [
-          { speaker: "Miguel", text: "¡Hola, Alejandro! ¿Qué tal la fiesta de Natalia? ¿Qué está haciendo la gente?" },
-          { speaker: "Alejandro", text: "¡Está genial! En el salón, Daniel y David están viendo el partido de fútbol entre el Real Madrid y el Barcelona en la televisión." },
-          { speaker: "Miguel", text: "¿Y dónde están Elvira y Carla?" },
-          { speaker: "Alejandro", text: "Están en la terraza bailando salsa y escuchando música latina. Natalia está en la cocina preparando bocadillos y sacando refrescos de la nevera." },
-          { speaker: "Miguel", text: "¿Cuándo es exactamente el cumpleaños de Natalia? Yo soy Piscis, nací en marzo." },
-          { speaker: "Alejandro", text: "Hoy mismo, dieciocho de octubre. Ella es Libra, como mi hermana." }
+          { speaker: "Raúl", text: "¡Hola, Eva! ¿Qué haces este sábado por la tarde?" },
+          { speaker: "Eva", text: "Voy al cine con mi amiga Laura. ¿Quieres venir?" },
+          { speaker: "Raúl", text: "Sí, me gusta mucho el cine. ¿A qué hora es la película?" },
+          { speaker: "Eva", text: "Es a las seis. Después podemos tomar algo." },
+          { speaker: "Raúl", text: "Genial. Nos vemos a las cinco y media en la plaza." }
         ],
         questions: [
-          { q: "¿Qué están haciendo Daniel y David en el salón?", options: ["Jugando al ajedrez", "Viendo un partido de fútbol en la televisión", "Bailando salsa", "Preparando bocadillos"], answer: 1, exp: "Daniel ve David salonda Real Madrid - Barcelona maçını izlemektedir." },
-          { q: "¿Dónde están Elvira y Carla y qué hacen?", options: ["En la cocina cocinando", "En el salón leyendo", "En la terraza bailando salsa y escuchando música", "En el jardín hablando por teléfono"], answer: 2, exp: "Elvira ve Carla terasta salsa dansı yapıp Latin müziği dinlemektedir." },
-          { q: "¿Qué está haciendo Natalia en la cocina?", options: ["Lavando los platos", "Preparando bocadillos y sacando refrescos", "Haciendo una tarta de chocolate", "Hablando con su madre"], answer: 1, exp: "Natalia mutfakta sandviç hazırlayıp buzdolabından içecek çıkarmaktadır." },
-          { q: "¿Cuándo es el cumpleaños de Natalia?", options: ["En marzo", "El 18 de octubre", "El 8 de octubre", "El 18 de noviembre"], answer: 1, exp: "Natalia'nın doğum günü tam bugün, 18 Ekim'dir ('dieciocho de octubre')." },
-          { q: "¿Cuál es el signo del horóscopo de Miguel?", options: ["Libra", "Leo", "Piscis", "Tauro"], answer: 2, exp: "Miguel Mart ayında doğduğunu ve Balık burcu ('Piscis') olduğunu söylemektedir." }
+          { q: "¿Adónde va Eva el sábado por la tarde?", options: ["Al teatro", "Al cine", "Al museo", "Al estadio"], answer: 1, exp: "Eva Cumartesi öğleden sonra sinemaya ('al cine') gider." },
+          { q: "¿Con quién va Eva al cine?", options: ["Con su hermano", "Con su amiga Laura", "Con su profesor", "Sola"], answer: 1, exp: "Arkadaşı Laura ile ('con mi amiga Laura') gider." },
+          { q: "¿A qué hora es la película?", options: ["A las cinco", "A las seis", "A las siete", "A las ocho"], answer: 1, exp: "Film saat altıda ('a las seis') başlar." },
+          { q: "¿Qué quieren hacer después de la película?", options: ["Estudiar", "Dormir", "Tomar algo", "Ir al supermercado"], answer: 2, exp: "Filmden sonra bir şeyler içmek ('tomar algo') isterler." },
+          { q: "¿Dónde y a qué hora quedan?", options: ["En la estación a las cinco", "En la plaza a las cinco y media", "En casa a las seis", "En el parque a las cuatro"], answer: 1, exp: "Saat beşte buçukta meydanda ('a las cinco y media en la plaza') buluşurlar." }
         ]
       },
       {
         id: "u9-excursion",
         unit: "Unidad 9",
-        title: "Organizando una excursión a Xochimilco y un recado telefónico",
+        title: "Una excursión al campo",
         lines: [
-          { speaker: "Elvira", text: "Oye, Carla, este domingo queremos hacer una excursión fuera de la ciudad. ¿Adónde vamos?" },
-          { speaker: "Carla", text: "Yo propongo ir al bosque de Chapultepec para visitar el castillo y pasear por el lago." },
-          { speaker: "Diego", text: "Pues a mí me apetece más ir en barca por los canales de Xochimilco y comer allí. Podemos salir temprano en autocar." },
-          { speaker: "Elvira", text: "¡Buena idea, Diego! Vamos a Xochimilco. Por cierto, ayer llamó tu primo Pablo por teléfono cuando no estabas y dejó un recado." },
-          { speaker: "Diego", text: "¿Ah, sí? ¿Qué dijo?" },
-          { speaker: "Elvira", text: "Dijo que va a venir con nosotros el domingo y que él lleva la cámara de fotos y algo de fruta." }
+          { speaker: "Inés", text: "Mañana vamos de excursión al lago. Salimos a las ocho." },
+          { speaker: "Marcos", text: "¿Vamos en coche o en autobús?" },
+          { speaker: "Inés", text: "Vamos en autobús. Hay que llevar agua y comida." },
+          { speaker: "Marcos", text: "Yo llevo fruta y bocadillos para todos." },
+          { speaker: "Inés", text: "¡Muy bien! Va a ser un día estupendo." }
         ],
         questions: [
-          { q: "¿Qué propone hacer Carla el domingo?", options: ["Ir a la playa", "Ir al bosque de Chapultepec y pasear por el lago", "Quedarse en casa viendo películas", "Ir a un concierto de rock"], answer: 1, exp: "Carla Chapultepec ormanına gidip kaleyi gezmeyi ve göl kenarında yürümeyi önermektedir." },
-          { q: "¿Qué prefiere hacer Diego?", options: ["Ir en barca por los canales de Xochimilco", "Subir a una montaña", "Visitar el Museo del Prado", "Ir de compras al centro"], answer: 0, exp: "Diego Xochimilco kanallarında tekneyle gezmeyi ('ir en barca por los canales de Xochimilco') tercih etmektedir." },
-          { q: "¿En qué medio de transporte piensan ir?", options: ["En tren de alta velocidad", "En autocar", "En bicicleta", "En metro"], answer: 1, exp: "Şehirlerarası/tur otobüsüyle ('en autocar') erken çıkmayı planlamaktadırlar." },
-          { q: "¿Quién dejó un recado telefónico para Diego?", options: ["Su hermano", "Su primo Pablo", "Su profesora", "Su abuelo"], answer: 1, exp: "Kuzeni Pablo ('tu primo Pablo') telefonla mesaj bırakmıştır." },
-          { q: "¿Qué va a llevar Pablo el domingo?", options: ["Los billetes y el mapa", "La cámara de fotos y algo de fruta", "El equipaje y las bebidas", "Un balón y una guitarra"], answer: 1, exp: "Pablo fotoğraf makinesini ve biraz meyve ('la cámara de fotos y algo de fruta') getireceğini söylemiştir." }
+          { q: "¿Adónde van de excursión mañana?", options: ["A la montaña", "Al lago", "A la ciudad", "A un museo"], answer: 1, exp: "Yarın göle ('al lago') geziye giderler." },
+          { q: "¿A qué hora salen?", options: ["A las siete", "A las ocho", "A las nueve", "A las diez"], answer: 1, exp: "Saat sekizde ('a las ocho') çıkarlar." },
+          { q: "¿En qué transporte van?", options: ["En coche", "En tren", "En autobús", "En bicicleta"], answer: 2, exp: "Otobüsle ('en autobús') giderler." },
+          { q: "¿Qué hay que llevar según Inés?", options: ["Libros y cuadernos", "Agua y comida", "Ropa de invierno", "Dinero en efectivo"], answer: 1, exp: "Su ve yiyecek ('agua y comida') götürmek gerekir." },
+          { q: "¿Qué lleva Marcos?", options: ["Fruta y bocadillos", "Zumo y galletas", "Agua y café", "Pan y queso"], answer: 0, exp: "Marcos meyve ve sandviç ('fruta y bocadillos') getirir." }
         ]
       },
       {
         id: "u10-vacaciones",
         unit: "Unidad 10",
-        title: "Excusas por llegar tarde y recuerdos de vacaciones",
+        title: "Las vacaciones en Málaga",
         lines: [
-          { speaker: "Mónica", text: "¡Perdonad el retraso! Es que perdí el autobús de las ocho y tuve que esperar veinte minutos al siguiente." },
-          { speaker: "Alejandro", text: "No pasa nada, Mónica, yo también llegué tarde ayer porque hubo un atasco terrible en el centro." },
-          { speaker: "Marisa", text: "Chicos, ¿qué hicisteis las vacaciones pasadas? Yo fui a Egipto y vi las pirámides y el río Nilo. ¡Fue un paisaje inolvidable!" },
-          { speaker: "Miguel", text: "Qué maravilla. Pues mi familia y yo fuimos al Pirineo aragonés. Subimos a varias cumbres, caminamos por la selva de Irati y dormimos en una casa de campo." },
-          { speaker: "Mónica", text: "¡Qué envidia! Yo el verano pasado no viajé porque empecé a trabajar en una empresa nueva en julio." }
+          { speaker: "Carmen", text: "El verano pasado estuve en Málaga una semana." },
+          { speaker: "Hugo", text: "¿Qué tal el tiempo?" },
+          { speaker: "Carmen", text: "Hizo mucho calor y mucho sol todos los días." },
+          { speaker: "Hugo", text: "¿Qué hiciste allí?" },
+          { speaker: "Carmen", text: "Fui a la playa, comí pescado y visité el centro." }
         ],
         questions: [
-          { q: "¿Por qué llegó tarde Mónica hoy?", options: ["Porque se quedó dormida", "Porque perdió el autobús de las ocho", "Porque se rompió su coche", "Porque fue al médico"], answer: 1, exp: "Mónica saat 8 otobüsünü kaçırdığı için ('perdí el autobús de las ocho') gecikmiştir." },
-          { q: "¿Por qué llegó tarde Alejandro ayer?", options: ["Porque llovió mucho", "Porque hubo un atasco terrible en el centro", "Porque perdió las llaves", "Porque no encontró taxi"], answer: 1, exp: "Şehir merkezinde korkunç bir trafik sıkışıklığı ('un atasco terrible') olduğu için geç kalmıştır." },
-          { q: "¿Adónde fue Marisa en sus vacaciones pasadas?", options: ["A Perú", "A Egipto", "A Grecia", "A Marruecos"], answer: 1, exp: "Marisa geçen tatilinde Mısır'a ('fui a Egipto') gitmiş ve piramitleri görmüştür." },
-          { q: "¿Dónde se alojó Miguel con su familia en el Pirineo?", options: ["En un hotel de cinco estrellas", "En una casa de campo", "En un camping", "En un albergue"], answer: 1, exp: "Pireneler'de bir kır evinde ('en una casa de campo') kalmışlardır." },
-          { q: "¿Por qué no viajó Mónica el verano pasado?", options: ["Porque no tenía dinero", "Porque estaba enferma", "Porque empezó a trabajar en una empresa nueva en julio", "Porque estudió para sus exámenes"], answer: 2, exp: "Temmuz ayında yeni bir şirkette çalışmaya başladığı için seyahat etmemiştir." }
+          { q: "¿Dónde estuvo Carmen el verano pasado?", options: ["En Madrid", "En Málaga", "En Bilbao", "En Granada"], answer: 1, exp: "Carmen geçen yaz Málaga'daydı ('estuve en Málaga')." },
+          { q: "¿Cuánto tiempo estuvo allí?", options: ["Dos días", "Una semana", "Un mes", "Tres días"], answer: 1, exp: "Bir hafta ('una semana') kalmıştır." },
+          { q: "¿Qué tiempo hizo?", options: ["Llovió mucho", "Hizo frío", "Hizo mucho calor y sol", "Hubo nieve"], answer: 2, exp: "Her gün çok sıcak ve güneşli ('mucho calor y mucho sol') olmuştur." },
+          { q: "¿Qué comió en Málaga?", options: ["Carne", "Pescado", "Sopa", "Pizza"], answer: 1, exp: "Balık yediğini söyler ('comí pescado')." },
+          { q: "¿Qué lugar visitó?", options: ["El centro", "Un castillo", "Un zoo", "Un aeropuerto"], answer: 0, exp: "Merkezi ('el centro') gezmiştir." }
         ]
       },
       {
         id: "u11-salud",
         unit: "Unidad 11",
-        title: "En la consulta del médico y el tiempo en invierno",
+        title: "En el médico",
         lines: [
-          { speaker: "Doctora", text: "Buenos días, pase y siéntese. ¿Qué le ocurre?" },
-          { speaker: "Paciente", text: "Buenos días, doctora. Me encuentro muy mal desde ayer. Me duele mucho la garganta y la cabeza, tengo tos y esta mañana he tenido treinta y ocho y medio de fiebre." },
-          { speaker: "Doctora", text: "A ver, abra la boca... Tiene la garganta muy roja. Además, estos días hace muchísimo frío y hay mucha niebla en la ciudad. Es una gripe fuerte." },
-          { speaker: "Paciente", text: "¿Qué tengo que tomar?" },
-          { speaker: "Doctora", text: "Le voy a hacer una receta. Tiene que tomar estas pastillas cada ocho horas y un jarabe para la tos después de comer. También debe quedarse en cama tres días y beber mucha agua." }
+          { speaker: "Doctor", text: "Hola, ¿qué te pasa?" },
+          { speaker: "Nuria", text: "Doctor, me duele la garganta y tengo tos." },
+          { speaker: "Doctor", text: "¿Tienes fiebre?" },
+          { speaker: "Nuria", text: "No, no tengo fiebre. Hoy hace frío en la calle." },
+          { speaker: "Doctor", text: "Tienes un resfriado. Toma este jarabe y descansa en casa." }
         ],
         questions: [
-          { q: "¿Qué síntomas tiene el paciente?", options: ["Le duele el estómago y el tobillo", "Le duele la garganta y la cabeza, tiene tos y fiebre", "Tiene dolor de espalda y mareos", "Tiene alergia al sol"], answer: 1, exp: "Hastanın boğazı ve başı ağrımakta, öksürüğü ve ateşi bulunmaktadır." },
-          { q: "¿Cuánta fiebre ha tenido el paciente esta mañana?", options: ["37.5 grados", "38.5 grados", "39.5 grados", "40 grados"], answer: 1, exp: "Bu sabah 38.5 derece ('treinta y ocho y medio') ateşi olmuştur." },
-          { q: "¿Qué tiempo hace estos días en la ciudad según la doctora?", options: ["Hace calor y sol", "Hace mucho frío y hay mucha niebla", "Hay tormenta eléctrica", "Hace viento cálido"], answer: 1, exp: "Doktor bu günlerde havanın çok soğuk ve sisli ('hace muchísimo frío y hay mucha niebla') olduğunu belirtmektedir." },
-          { q: "¿Cada cuántas horas tiene que tomar las pastillas?", options: ["Cada cuatro horas", "Cada seis horas", "Cada ocho horas", "Cada doce horas"], answer: 2, exp: "Hapları her sekiz saatte bir ('cada ocho horas') alması gerekmektedir." },
-          { q: "¿Qué consejo adicional le da la doctora?", options: ["Hacer deporte al aire libre", "Quedarse en cama tres días y beber mucha agua", "Ir a la oficina por la tarde", "No comer nada durante dos días"], answer: 1, exp: "Üç gün yatakta kalması ve bol su içmesi ('quedarse en cama tres días y beber mucha agua') tavsiye edilmektedir." }
+          { q: "¿Qué le duele a Nuria?", options: ["La cabeza", "El estómago", "La garganta", "La pierna"], answer: 2, exp: "Nuria'nın boğazı ağrımaktadır ('me duele la garganta')." },
+          { q: "¿Tiene fiebre Nuria?", options: ["Sí, mucha", "No, no tiene fiebre", "Solo por la noche", "Un poco"], answer: 1, exp: "Ateşi yoktur ('No, no tengo fiebre')." },
+          { q: "¿Qué tiempo hace hoy en la calle?", options: ["Hace calor", "Hace frío", "Hace viento", "Hay sol"], answer: 1, exp: "Dışarıda hava soğuktur ('Hoy hace frío')." },
+          { q: "¿Qué tiene Nuria según el doctor?", options: ["Un resfriado", "Alergia", "Dolor de muelas", "Rotura"], answer: 0, exp: "Doktor soğuk algınlığı ('un resfriado') olduğunu söyler." },
+          { q: "¿Qué le recomienda el doctor?", options: ["Correr en el parque", "Tomar este jarabe y descansar en casa", "Beber café frío", "Ir a trabajar"], answer: 1, exp: "Bu şurubu içmesini ve evde dinlenmesini tavsiye eder." }
         ]
       },
       {
-        id: "u12-biografia",
+        id: "u12-experiencias",
         unit: "Unidad 12",
-        title: "Recuerdos de infancia, cambios de vida y experiencias",
+        title: "Experiencias de este año",
         lines: [
-          { speaker: "Entrevistadora", text: "Hoy está con nosotros el escritor Javier Mendoza. Javier, ¿dónde naciste y cómo fue tu infancia?" },
-          { speaker: "Javier", text: "Nací en Córdoba en mil novecientos ochenta y cinco. Tuve una infancia muy feliz; me encantaba leer novelas de aventuras en la biblioteca del barrio." },
-          { speaker: "Entrevistadora", text: "¿Cuándo te mudaste a Madrid?" },
-          { speaker: "Javier", text: "Me mudé en dos mil tres para estudiar Literatura en la universidad. Después de graduarme, trabajé unos años como periodista." },
-          { speaker: "Entrevistadora", text: "Y este año has tenido un gran éxito con tu última novela. ¿Qué premios has ganado?" },
-          { speaker: "Javier", text: "Sí, ha sido una gran sorpresa. Este mes he ganado el Premio Nacional de Narrativa y ya he escrito los primeros capítulos de mi próximo libro." }
+          { speaker: "Leo", text: "Este año he aprendido muchas cosas nuevas." },
+          { speaker: "Nora", text: "¿Has viajado a España?" },
+          { speaker: "Leo", text: "Todavía no he viajado a España, pero he estudiado español." },
+          { speaker: "Nora", text: "¡Qué bien! ¿Y qué hiciste el año pasado?" },
+          { speaker: "Leo", text: "El año pasado empecé la universidad y conocí a buenos amigos." }
         ],
         questions: [
-          { q: "¿Dónde y en qué año nació Javier Mendoza?", options: ["En Madrid en 1983", "En Córdoba en 1985", "En Sevilla en 1988", "En Valencia en 1985"], answer: 1, exp: "Javier 1985 yılında Córdoba'da doğmuştur ('Nací en Córdoba en mil novecientos ochenta y cinco')." },
-          { q: "¿Qué le encantaba hacer en su infancia?", options: ["Jugar al fútbol en la calle", "Leer novelas de aventuras en la biblioteca", "Pintar cuadros", "Viajar en tren"], answer: 1, exp: "Çocukluğunda mahalle kütüphanesinde macera romanları okumaya bayılırdı." },
-          { q: "¿Por qué se mudó Javier a Madrid en 2003?", options: ["Para trabajar en un banco", "Para estudiar Literatura en la universidad", "Para casarse", "Para abrir una librería"], answer: 1, exp: "Üniversitede Edebiyat okumak için ('para estudiar Literatura en la universidad') Madrid'e taşınmıştır." },
-          { q: "¿En qué trabajó después de graduarse?", options: ["Como profesor de historia", "Como periodista", "Como abogado", "Como actor"], answer: 1, exp: "Mezun olduktan sonra birkaç yıl gazeteci ('periodista') olarak çalışmıştır." },
-          { q: "¿Qué ha hecho Javier este mes?", options: ["Se ha jubilado", "Ha ganado el Premio Nacional de Narrativa", "Se ha mudado a México", "Ha dejado de escribir"], answer: 1, exp: "Bu ay Ulusal Anlatı Ödülü'nü kazanmıştır ('he ganado el Premio Nacional de Narrativa')." }
+          { q: "¿Ha viajado Leo ya a España?", options: ["Sí, dos veces", "Todavía no", "El mes pasado", "Cada verano"], answer: 1, exp: "Henüz İspanya'ya gitmemiştir ('Todavía no he viajado')." },
+          { q: "¿Qué ha estudiado este año?", options: ["Francés", "Italiano", "Español", "Alemán"], answer: 2, exp: "Bu yıl İspanyolca çalışmıştır ('he estudiado español')." },
+          { q: "¿Cuándo empezó la universidad?", options: ["Este mes", "El año pasado", "Hoy", "Hace diez años"], answer: 1, exp: "Üniversiteye geçen yıl ('El año pasado') başlamıştır." },
+          { q: "¿Qué más hizo el año pasado?", options: ["Conoció a buenos amigos", "Compró una casa", "Se jubiló", "Vivió en Perú"], answer: 0, exp: "İyi arkadaşlar edindiğini söyler ('conocí a buenos amigos')." },
+          { q: "¿De qué habla Leo en general?", options: ["De sus comidas", "De sus estudios y experiencias", "De su coche", "De deportes"], answer: 1, exp: "Bu yılki öğreniminden ve geçen yılki deneyimlerinden bahseder." }
         ]
       }
     ];
@@ -816,12 +810,11 @@
 
     /**
      * =========================================================================
-     * 4. VOCABULARIO POOL: 120+ WORDS FROM "AMPLÍA TU VOCABULARIO" (U.1–U.12)
+     * 4. VOCABULARIO POOL: 80+ WORDS FROM "AMPLÍA TU VOCABULARIO" (U.1–U.12)
      *    Each exam selects 14 words (8 MCQ + 6 Dropdown Matching) x 0.5 = 7 pts
      * =========================================================================
      */
     const VOCAB_POOL = [
-      // U1-U2 Profesiones
       { es: "el albañil", unit: "U.2 • Profesiones", tr: "İnşaat / duvar ustası", d: ["Avukat", "Kuaför", "Muhasebeci"] },
       { es: "la azafata", unit: "U.2 • Profesiones", tr: "Hostes / Kabin memuru", d: ["Hemşire", "Gazeteci", "Aşçı"] },
       { es: "el locutor", unit: "U.1 • Profesiones", tr: "Radyo / TV spikeri", d: ["Garson", "Mimar", "Eczacı"] },
@@ -832,7 +825,6 @@
       { es: "el enfermero", unit: "U.2 • Profesiones", tr: "Hemşire / Hasta bakıcı", d: ["Diş hekimi", "Veteriner", "Mühendis"] },
       { es: "el alcalde", unit: "U.2 • Profesiones", tr: "Belediye başkanı", d: ["Büyükelçi", "Sekreter", "Gazeteci"] },
       { es: "el periodista", unit: "U.1 • Profesiones", tr: "Gazeteci", d: ["Yazar", "Oyuncu", "Rehber"] },
-      // U3 La casa y muebles
       { es: "el recibidor", unit: "U.3 • La casa", tr: "Antre / Giriş holü", d: ["Çatı katı", "Bodrum", "Balkon"] },
       { es: "la estantería", unit: "U.3 • Muebles", tr: "Kitaplık / Raf", d: ["Halı", "Koltuk", "Perde"] },
       { es: "la alfombra", unit: "U.3 • Objetos de casa", tr: "Halı / Kilim", d: ["Ayna", "Tablo", "Yastık"] },
@@ -843,7 +835,6 @@
       { es: "la lavadora", unit: "U.3 • Electrodomésticos", tr: "Çamaşır makinesi", d: ["Bulaşık makinesi", "Fırın", "Buzdolabı"] },
       { es: "el cuadro", unit: "U.3 • Decoración", tr: "Tablo / Resim çerçevesi", d: ["Kitaplık", "Sandalye", "Sehpa"] },
       { es: "el armario", unit: "U.3 • Muebles", tr: "Gardırop / Dolap", d: ["Koltuk", "Yatak", "Merdiven"] },
-      // U4 La ciudad y transporte
       { es: "el estanco", unit: "U.4 • Tiendas", tr: "Tütün ve posta pulu bayii", d: ["Karakol", "Benzin istasyonu", "Postane"] },
       { es: "la comisaría", unit: "U.4 • La ciudad", tr: "Polis karakolu", d: ["Belediye binası", "Adliye", "İtfaiye"] },
       { es: "el quiosco de prensa", unit: "U.4 • Tiendas", tr: "Gazete ve dergi bayii", d: ["Kırtasiye", "Kütüphane", "Kitapçı"] },
@@ -852,7 +843,6 @@
       { es: "la parada", unit: "U.4 • Transporte", tr: "Otobüs / Metro durağı", d: ["Havalimanı", "Liman", "Bilet gişesi"] },
       { es: "correos", unit: "U.4 • Servicios", tr: "Postane", d: ["Banka", "Hastane", "Eczane"] },
       { es: "la gasolinera", unit: "U.4 • Servicios", tr: "Benzin istasyonu", d: ["Otopark", "Tamirhane", "Otogar"] },
-      // U5 Alimentos y mesa
       { es: "la servilleta", unit: "U.5 • En la mesa", tr: "Peçete", d: ["Çatal", "Kaşık", "Tabak"] },
       { es: "la cuchara", unit: "U.5 • Cubiertos", tr: "Kaşık", d: ["Bıçak", "Çatal", "Bardak"] },
       { es: "el tenedor", unit: "U.5 • Cubiertos", tr: "Çatal", d: ["Kaşık", "Bıçak", "Sürahi"] },
@@ -865,14 +855,12 @@
       { es: "las fresas", unit: "U.5 • Frutas", tr: "Çilek", d: ["Üzüm", "Şeftali", "Karpuz"] },
       { es: "el melocotón", unit: "U.5 • Frutas", tr: "Şeftali", d: ["Elma", "Armut", "Portakal"] },
       { es: "la jarra", unit: "U.5 • En la mesa", tr: "Sürahi", d: ["Tencere", "Tava", "Çaydanlık"] },
-      // U6 Rutina y Familia
       { es: "la cuñada", unit: "U.6 • La familia", tr: "Görümce / Baldız / Yenge", d: ["Kayınvalide", "Kız yeğen", "Torun"] },
       { es: "los suegros", unit: "U.6 • La familia", tr: "Kayınvalide ve kayınpeder", d: ["Büyükanne ve büyükbaba", "Kuzenler", "Amcalar"] },
       { es: "la sobrina", unit: "U.6 • La familia", tr: "Kız yeğen", d: ["Kız torun", "Gelin", "Üvey kız kardeş"] },
       { es: "acostarse", unit: "U.6 • Rutina", tr: "Yatmak / Uyumaya gitmek", d: ["Uyanmak", "Duş almak", "Giyinmek"] },
       { es: "afeitarse", unit: "U.6 • Rutina", tr: "Tıraş olmak", d: ["Saç taramak", "Diş fırçalamak", "Dinlenmek"] },
       { es: "viudo / viuda", unit: "U.6 • Estado civil", tr: "Dul (eşi vefat etmiş)", d: ["Bekâr", "Evli", "Boşanmış"] },
-      // U7 Ropa, Materiales y Envases
       { es: "los vaqueros", unit: "U.7 • La ropa", tr: "Kot pantolon", d: ["Kumaş pantolon", "Etek", "Şort"] },
       { es: "la cazadora", unit: "U.7 • La ropa", tr: "Mont / Kısa spor ceket", d: ["Kravat", "Gömlek", "Atkı"] },
       { es: "de rayas", unit: "U.7 • Estampados", tr: "Çizgili", d: ["Kareli / Ekose", "Düz (desensiz)", "Puantiyeli"] },
@@ -882,13 +870,11 @@
       { es: "la corbata", unit: "U.7 • Complementos", tr: "Kravat", d: ["Kemer", "Eldiven", "Şapka"] },
       { es: "una docena", unit: "U.7 • Medidas y envases", tr: "Bir düzine (12 adet)", d: ["Bir kutu", "Bir şişe", "Yarım kilo"] },
       { es: "un bote", unit: "U.7 • Envases", tr: "Kavanoz / Teneke kutu", d: ["Poşet", "Paket", "Karton kutu"] },
-      // U8 Ocio y Espectáculos
       { es: "la cartelera", unit: "U.8 • Ocio", tr: "Sinema / Tiyatro gösterim programı", d: ["Bilet gişesi", "Sahne", "Sergi salonu"] },
       { es: "la taquilla", unit: "U.8 • Espectáculos", tr: "Bilet gişesi", d: ["Koltuk sırası", "Perde", "Afiş"] },
       { es: "el ajedrez", unit: "U.8 • Juegos", tr: "Satranç", d: ["Tavla", "İskambil", "Bulmaca"] },
       { es: "la exposición", unit: "U.8 • Cultura", tr: "Sergi", d: ["Konser", "Maç", "Tiyatro oyunu"] },
       { es: "echar la siesta", unit: "U.8 • Costumbres", tr: "Öğle uykusu uyumak", d: ["Gece geç yatmak", "Erken uyanmak", "Yürüyüş yapmak"] },
-      // U9-U10 Naturaleza y Geografía
       { es: "el bosque", unit: "U.9 • Naturaleza", tr: "Orman", d: ["Çöl", "Ada", "Okyanus"] },
       { es: "el albergue", unit: "U.9 • Alojamiento", tr: "Hostel / Gençlik konukevi", d: ["Havalimanı", "Tren garı", "Müze"] },
       { es: "el equipaje", unit: "U.9 • Viajes", tr: "Bagaj / Bavullar", d: ["Pasaport", "Bilet", "Harita"] },
@@ -897,7 +883,6 @@
       { es: "la cumbre", unit: "U.10 • Geografía", tr: "Dağ zirvesi / Doruk", d: ["Nehir ağzı", "Kıyı", "Mağara"] },
       { es: "la selva", unit: "U.10 • Geografía", tr: "Balta girmemiş tropik orman", d: ["Bozkır", "Buzul", "Ada"] },
       { es: "el paisaje", unit: "U.10 • Naturaleza", tr: "Manzara", d: ["Hava durumu", "İklim", "Nüfus"] },
-      // U11 Salud y El Tiempo
       { es: "la garganta", unit: "U.11 • El cuerpo", tr: "Boğaz", d: ["Mide", "Sırt", "Ayak bileği"] },
       { es: "el tobillo", unit: "U.11 • El cuerpo", tr: "Ayak bileği", d: ["Dirsek", "Omuz", "Diz"] },
       { es: "el estómago", unit: "U.11 • El cuerpo", tr: "Mide", d: ["Akciğer", "Kalp", "Beyin"] },
@@ -907,7 +892,6 @@
       { es: "la niebla", unit: "U.11 • El tiempo", tr: "Sis", d: ["Fırtına", "Dolu", "Gökkuşağı"] },
       { es: "la tormenta", unit: "U.11 • El tiempo", tr: "Fırtına / Gök gürültülü sağanak", d: ["Esinti", "Sis", "Güneş"] },
       { es: "nublado", unit: "U.11 • El tiempo", tr: "Bulutlu", d: ["Güneşli", "Rüzgârlı", "Karlı"] },
-      // U12 Biografía y Emociones
       { es: "jubilarse", unit: "U.12 • Etapas de la vida", tr: "Emekli olmak", d: ["Mezun olmak", "Evlenmek", "Taşınmak"] },
       { es: "mudarse", unit: "U.12 • Cambios de vida", tr: "Taşınmak (ev/şehir değiştirmek)", d: ["İşe başlamak", "Doğmak", "Büyümek"] },
       { es: "graduarse", unit: "U.12 • Estudios", tr: "Mezun olmak", d: ["Sınıfta kalmak", "Kayıt olmak", "Emekli olmak"] },
@@ -918,7 +902,7 @@
 
     /**
      * =========================================================================
-     * 5. GRAMÁTICA POOL: 100+ QUESTIONS ACROSS THE 4 CORE TOPICS
+     * 5. GRAMÁTICA POOL: 40 QUESTIONS ACROSS THE 4 CORE TOPICS
      *    Each exam picks 20 questions (6 + 5 + 5 + 4) x 0.5 pt = 10 pts
      * =========================================================================
      */
@@ -978,7 +962,7 @@
      * 6. NON-REPEATING STATE & ANTI-REPETITION MEMORY ENGINE
      * =========================================================================
      */
-    const STORAGE_KEY = "nv1_exam_history_v2";
+    const STORAGE_KEY = "nv1_exam_history_a2_v1";
     let sessionCount = 0;
     let currentExam = null;
     let isGraded = false;
@@ -999,18 +983,12 @@
       } catch (e) {}
     }
 
-    /**
-     * Picks `count` items from `pool` prioritizing items whose ID/key has NOT been used recently.
-     * Automatically resets history bucket when pool is exhausted so every cycle is completely fresh.
-     */
     function pickNonRepeating(pool, count, historyBucket, keyFn) {
       let available = pool.filter(item => !historyBucket.includes(keyFn(item)));
       if (available.length < count) {
-        // Reset bucket because user went through the whole pool!
         historyBucket.length = 0;
         available = [...pool];
       }
-      // Fisher-Yates shuffle
       for (let i = available.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [available[i], available[j]] = [available[j], available[i]];
@@ -1053,7 +1031,7 @@
 
       const history = loadHistory();
 
-      // 1. Escucha: 3 distinct tracks from the 12-unit pool (3 x 5 = 15 pts)
+      // 1. Escucha: 3 distinct tracks from the 12-unit mid-A2 pool (3 x 5 = 15 pts)
       const selectedAudios = pickNonRepeating(ESCUCHA_POOL, 3, history.escucha, x => x.id);
 
       // 2. Expresión Escrita: 3 distinct tasks (6 + 7 + 7 = 20 pts)
@@ -1150,6 +1128,7 @@
       // --- 1. ESCUCHA (3 AUDIO BLOCKS) ---
       const unitsLabel = currentExam.audios.map(a => a.unit).join(" • ");
       document.getElementById("escucha-units-summary").textContent = `Seçilen Üniteler: ${unitsLabel}`;
+      audioSpeeds = [0.9, 0.9, 0.9];
 
       const escuchaContainer = document.getElementById("escucha-blocks-container");
       escuchaContainer.innerHTML = currentExam.audios
@@ -1166,12 +1145,13 @@
                     <span class="eq-bar w-1 h-full bg-white rounded-full"></span>
                   </div>
                   <div>
-                    <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-2 flex-wrap">
                       <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[11px] font-extrabold uppercase">Kayıt ${aIdx + 1} • ${audioObj.unit}</span>
+                      <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold">Nivel A2</span>
                       <span class="text-xs font-bold text-slate-400">5 Puan</span>
                     </div>
                     <h3 class="font-extrabold text-slate-900 text-base mt-0.5">${audioObj.title}</h3>
-                    <p id="audio-status-${aIdx}" class="text-xs text-slate-500 mt-0.5">İspanyolca diyaloğu dinlemek için <strong>Dinle</strong> butonuna basınız.</p>
+                    <p id="audio-status-${aIdx}" class="text-xs text-slate-500 mt-0.5">İspanyolca diyaloğu dinlemek için <strong>Dinle</strong> butonuna basınız (Varsayılan hız: 0.9x).</p>
                   </div>
                 </div>
 
@@ -1188,8 +1168,8 @@
                   </button>
                   <select id="speed-select-${aIdx}" onchange="changeAudioSpeed(${aIdx}, this.value)" class="bg-white border border-stone-300 text-slate-800 text-xs font-bold rounded-xl px-2.5 py-2 cursor-pointer" title="Konuşma Hızı">
                     <option value="0.8">0.8x Yavaş</option>
-                    <option value="1.0" selected>1.0x Normal</option>
-                    <option value="1.15">1.15x Hızlı</option>
+                    <option value="0.9" selected>0.9x A2 (Varsayılan)</option>
+                    <option value="1.0">1.0x Normal</option>
                   </select>
                 </div>
               </div>
@@ -1377,7 +1357,6 @@
 
     window.updateProgress = function() {
       if (isGraded) return;
-      // Total items: 15 listening + 3 writing + 8 reading + 14 vocab + 20 grammar = 60 items!
       let done = 0;
       for (let a = 0; a < 3; a++) {
         for (let q = 0; q < 5; q++) {
@@ -1404,11 +1383,11 @@
 
     /**
      * =========================================================================
-     * 10. MULTI-BLOCK WEB SPEECH API (SPANISH TTS ENGINE)
+     * 10. MULTI-BLOCK WEB SPEECH API (SPANISH TTS ENGINE • DEFAULT RATE 0.9)
      * =========================================================================
      */
     let activeAudioIdx = -1;
-    let audioSpeeds = [1.0, 1.0, 1.0];
+    let audioSpeeds = [0.9, 0.9, 0.9];
 
     function pickSpanishVoice() {
       if (!("speechSynthesis" in window)) return null;
@@ -1450,7 +1429,8 @@
       activeAudioIdx = idx;
 
       const audioObj = currentExam.audios[idx];
-      const fullText = audioObj.lines.map(l => l.text).join(" ... ");
+      // Natural pauses between lines using punctuation + brief pause markers
+      const fullText = audioObj.lines.map(l => l.text).join(". ");
       const utter = new SpeechSynthesisUtterance(fullText);
       const voice = pickSpanishVoice();
       if (voice) {
@@ -1459,7 +1439,7 @@
       } else {
         utter.lang = "es-ES";
       }
-      utter.rate = audioSpeeds[idx] || 1.0;
+      utter.rate = audioSpeeds[idx] || 0.9;
 
       utter.onstart = () => {
         setEqualizer(idx, true);
@@ -1586,7 +1566,6 @@
         if (wc === 0) {
           notes.push("Metin alanı boş bırakıldığı için 0 puan verildi.");
         } else {
-          // Length (50%)
           const lenMax = task.points * 0.5;
           if (wc >= task.minWords) {
             pts += lenMax;
@@ -1595,14 +1574,12 @@
             pts += lenMax * Math.max(0.2, wc / task.minWords);
             notes.push(`! Kelime sayısı hedefin altında (${wc} / ${task.minWords} kelime).`);
           }
-          // Target structures & keywords (35%)
           const kwMax = task.points * 0.35;
           const hits = task.keywords.filter(k => lower.includes(k));
           pts += kwMax * Math.min(1, hits.length / 4);
           notes.push(hits.length >= 3
             ? `✓ Ünite kelimeleri ve hedef zamanlar kullanılmış (${hits.slice(0, 4).join(", ")}).`
             : `! Üniteye ait hedef kelimeleri ve fiil çekimlerini daha fazla kullanabilirsiniz.`);
-          // Connectors & punctuation (15%)
           const connMax = task.points * 0.15;
           const hasConn = connectors.some(c => new RegExp(`\\b${c}\\b`, "i").test(lower));
           const hasPunct = /[.!?]/.test(text);
@@ -1669,7 +1646,6 @@
       const totalScore = Math.round((escuchaScore + writingScore + readingScore + vocabScore + grammarScore) * 10) / 10;
       const percentage = Math.round((totalScore / 60) * 100);
 
-      // Update Summary Banner
       document.getElementById("res-total").textContent = `${totalScore} / 60`;
       document.getElementById("res-pct").textContent = `%${percentage}`;
       document.getElementById("res-escucha").textContent = `${escuchaScore} / 15`;
