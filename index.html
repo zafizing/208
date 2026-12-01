@@ -1,1389 +1,290 @@
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-    <!-- Viewport and character encoding settings for mobile and desktop -->
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Los Tigres de 208</title>
-
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-
-    <script>
-        // Tailwind theme extensions for Los Tigres de 208
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Plus Jakarta Sans', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            50: '#eef2ff',
-                            100: '#e0e7ff',
-                            200: '#c7d2fe',
-                            500: '#6366f1',
-                            600: '#4f46e5',
-                            700: '#4338ca',
-                            900: '#1e1b4b',
-                        }
-                    }
-                }
-            }
-        };
-    </script>
-
-    <style>
-        /* Base page appearance and touch responsiveness */
-        body {
-            background-color: #f8fafc;
-            color: #0f172a;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        /* Clean custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
-        }
-
-        /* Smooth question card entry */
-        @keyframes fadeSlideUp {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        .question-card {
-            animation: fadeSlideUp 0.25s ease-out forwards;
-        }
-
-        /* Refresh icon spin animation */
-        .spin-once {
-            animation: spin360 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        @keyframes spin360 {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
-        /* Top-left Señor Ben Chang frame with hover scale(1.35) above adjacent items */
-        .chang-frame {
-            position: relative;
-            width: 100%;
-            overflow: visible;
-            border-radius: 1rem;
-            border: 1px solid rgba(15, 23, 42, 0.08);
-            box-shadow: 0 6px 18px -6px rgba(15, 23, 42, 0.14);
-            background-color: #1e293b;
-            z-index: 25;
-            transition: box-shadow 0.28s ease, border-color 0.28s ease, z-index 0.28s ease;
-        }
-        .chang-frame:hover {
-            z-index: 70;
-            box-shadow: 0 22px 38px -10px rgba(15, 23, 42, 0.36), 0 0 0 2px rgba(99, 102, 241, 0.45);
-            border-color: rgba(99, 102, 241, 0.55);
-        }
-        .chang-frame img {
-            display: block;
-            width: 100%;
-            height: 176px;
-            border-radius: 1rem;
-            object-fit: cover;
-            object-position: center 22%;
-            transform: scale(1);
-            transform-origin: center top;
-            transition: transform 0.28s ease;
-            will-change: transform;
-        }
-        .chang-frame:hover img {
-            transform: scale(1.35);
-        }
-    </style>
-</head>
-<body class="antialiased selection:bg-brand-100 selection:text-brand-900">
-
-    <!-- Mobile sidebar backdrop -->
-    <div id="mobile-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-30 hidden lg:hidden transition-opacity"></div>
-
-    <div class="min-h-screen flex flex-col lg:flex-row">
-
-        <!-- LEFT SIDEBAR (19 Topics Navigation) -->
-        <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-80 bg-white border-r border-slate-200/80 flex flex-col transition-transform duration-300 -translate-x-full lg:translate-x-0 shadow-xl lg:shadow-none">
-
-            <!-- Top-Left Sidebar: ONLY ./chang.jpg image with fallback SVG, zero extra text or badges -->
-            <div class="p-4 border-b border-slate-100 flex items-start justify-between gap-2 relative z-30">
-                <div class="chang-frame flex-1">
-                    <img
-                        id="senor-chang-img"
-                        src="./chang.jpg"
-                        alt="Señor Ben Chang"
-                        onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20640%20420%27%3E%3Crect%20width%3D%27640%27%20height%3D%27245%27%20fill%3D%27%231e362d%27/%3E%3Crect%20y%3D%27245%27%20width%3D%27640%27%20height%3D%27175%27%20fill%3D%27%23593723%27/%3E%3Ctext%20x%3D%27320%27%20y%3D%2792%27%20text-anchor%3D%27middle%27%20fill%3D%27%23f8fafc%27%20font-family%3D%27Georgia%2C%20serif%27%20font-style%3D%27italic%27%20font-weight%3D%27bold%27%20font-size%3D%2758%27%3E%C2%A1Silencio!%3C/text%3E%3Cellipse%20cx%3D%27320%27%20cy%3D%27205%27%20rx%3D%2734%27%20ry%3D%2740%27%20fill%3D%27%23f1c29b%27/%3E%3Cellipse%20cx%3D%27320%27%20cy%3D%27168%27%20rx%3D%27126%27%20ry%3D%2724%27%20fill%3D%27%23dc2626%27%20stroke%3D%27%23fef2f2%27%20stroke-width%3D%274%27/%3E%3Cpath%20d%3D%27M260%20162%20c10%20-44%20110%20-44%20120%200%20z%27%20fill%3D%27%23b91c1c%27%20stroke%3D%27%23fef2f2%27%20stroke-width%3D%273%27/%3E%3Cpath%20d%3D%27M270%20248%20h100%20v145%20h-100%20z%27%20fill%3D%27%23f8fafc%27/%3E%3Crect%20x%3D%27270%27%20y%3D%27248%27%20width%3D%2728%27%20height%3D%27145%27%20fill%3D%27%2315803d%27/%3E%3Crect%20x%3D%27342%27%20y%3D%27248%27%20width%3D%2728%20height%3D%27145%27%20fill%3D%27%2315803d%27/%3E%3C/svg%3E';"
-                    >
-                </div>
-                <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 shrink-0" aria-label="Menüyü Kapat">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-
-            <!-- Topic search input -->
-            <div class="p-3 border-b border-slate-100">
-                <div class="relative">
-                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-                    <input
-                        type="text"
-                        id="topic-search"
-                        oninput="filterTopics(this.value)"
-                        placeholder="Konu ara..."
-                        class="w-full pl-9 pr-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all"
-                    >
-                </div>
-            </div>
-
-            <!-- 19 Topics List -->
-            <nav id="topic-list" class="flex-1 overflow-y-auto p-3 space-y-5">
-                <!-- Populated dynamically via JS -->
-            </nav>
-
-            <!-- Sidebar Footer -->
-            <div class="p-4 border-t border-slate-100 bg-slate-50/70 text-xs text-slate-500 flex items-center justify-between">
-                <span>19 Konu • 950 Dinamik Soru</span>
-                <span class="px-2 py-0.5 rounded-full bg-brand-100 text-brand-700 font-semibold">A1–A2</span>
-            </div>
-        </aside>
-
-        <!-- MAIN CONTENT AREA -->
-        <main class="flex-1 flex flex-col min-w-0">
-
-            <!-- Sticky Header with Heading 'Los Tigres de 208', Scoreboard & Refresh Button -->
-            <header class="sticky top-0 z-20 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
-                <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3.5">
-                    <div class="flex items-center justify-between gap-3">
-                        <div class="flex items-center gap-3 min-w-0">
-                            <button onclick="toggleSidebar()" class="lg:hidden p-2.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 active:scale-95 transition-all shrink-0" aria-label="Menüyü Aç">
-                                <i data-lucide="menu" class="w-5 h-5"></i>
-                            </button>
-                            <div class="min-w-0">
-                                <div class="flex items-center gap-2 flex-wrap">
-                                    <span id="site-brand-label" class="text-[11px] font-bold uppercase tracking-wider text-brand-700">Los Tigres de 208</span>
-                                    <span id="current-level-badge" class="px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider rounded-md bg-brand-100 text-brand-700">A1</span>
-                                    <span id="question-counter-badge" class="text-xs text-slate-500 font-semibold">Soru 1 / 50</span>
-                                </div>
-                                <h1 id="current-topic-title" class="font-display font-bold text-slate-900 text-base sm:text-xl truncate mt-0.5">
-                                    Los Tigres de 208
-                                </h1>
-                            </div>
-                        </div>
-
-                        <!-- Refresh Button -->
-                        <button
-                            id="refresh-btn"
-                            onclick="refreshCurrentQuiz()"
-                            class="shrink-0 inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 active:scale-95 text-white font-semibold text-xs sm:text-sm shadow-sm shadow-brand-600/25 transition-all cursor-pointer"
-                        >
-                            <i id="refresh-icon" data-lucide="refresh-cw" class="w-4 h-4"></i>
-                            <span>Soruları Yenile</span>
-                        </button>
-                    </div>
-
-                    <!-- Score & Progress Bar -->
-                    <div class="mt-3 pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                        <div class="flex items-center gap-3 sm:gap-5 text-xs sm:text-sm font-medium">
-                            <div class="flex items-center gap-1.5 text-emerald-600">
-                                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                                <span>Doğru: <strong id="score-correct" class="font-bold">0</strong></span>
-                            </div>
-                            <div class="flex items-center gap-1.5 text-rose-600">
-                                <span class="w-2 h-2 rounded-full bg-rose-500"></span>
-                                <span>Yanlış: <strong id="score-wrong" class="font-bold">0</strong></span>
-                            </div>
-                            <div class="flex items-center gap-1.5 text-slate-500">
-                                <span class="w-2 h-2 rounded-full bg-slate-300"></span>
-                                <span>Kalan: <strong id="score-empty" class="font-bold text-slate-700">50</strong> / 50</span>
-                            </div>
-                        </div>
-
-                        <div class="flex items-center gap-2.5 flex-1 max-w-xs">
-                            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-                                <div id="progress-bar" class="h-full bg-gradient-to-r from-brand-500 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
-                            </div>
-                            <span id="progress-percent" class="text-xs font-bold text-slate-600 w-9 text-right">%0</span>
-                        </div>
-                    </div>
-                </div>
-            </header>
-
-            <!-- Topic Summary & 50-Question Container -->
-            <div class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
-
-                <!-- Topic Summary Box -->
-                <div id="topic-summary-box" class="mb-6 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-brand-50 via-indigo-50/60 to-amber-50/40 border border-brand-100/80 flex items-start gap-3.5">
-                    <div class="p-2 rounded-xl bg-white text-brand-600 shadow-xs shrink-0 mt-0.5">
-                        <i data-lucide="sparkles" class="w-5 h-5"></i>
-                    </div>
-                    <div>
-                        <h2 class="text-sm font-bold text-slate-800">Konu Özeti & İpucu</h2>
-                        <p id="topic-description" class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
-                            Konu açıklaması yükleniyor...
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Questions List -->
-                <div id="questions-container" class="space-y-5">
-                    <!-- Populated via JS -->
-                </div>
-
-                <!-- Bottom Actions -->
-                <div class="mt-10 p-6 sm:p-8 rounded-2xl bg-white border border-slate-200/80 text-center shadow-xs">
-                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mx-auto mb-3">
-                        <i data-lucide="award" class="w-6 h-6"></i>
-                    </div>
-                    <h3 class="font-display font-bold text-lg text-slate-900">Bu Konudaki 50 Soruyu Tamamladın mı?</h3>
-                    <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">
-                        "Soruları Yenile" butonuna tıklayarak tekrarlanmayan 50 yeni soru üretebilir veya bir sonraki konuya geçebilirsin.
-                    </p>
-                    <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
-                        <button onclick="refreshCurrentQuiz(); window.scrollTo({top: 0, behavior: 'smooth'});" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-sm transition-all cursor-pointer">
-                            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
-                            Yeni 50 Soru Üret
-                        </button>
-                        <button onclick="nextTopic()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition-all cursor-pointer">
-                            <span>Sonraki Konuya Geç</span>
-                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                        </button>
-                    </div>
-                </div>
-
-            </div>
-        </main>
-    </div>
-
-    <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
-        <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 text-sm font-medium">
-            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
-            <span id="toast-text">Sorular yenilendi!</span>
-        </div>
-    </div>
-
-    <script>
-        // ============================================================================
-        // 1. 19 KONU TANIMI (13 A1 + 6 A2, 19. KONU: KARMA ZAMANLAR ARENASI)
-        // ============================================================================
-        const TOPICS = [
-            { id: 'a1-1', number: 1, level: 'A1', title: 'Alfabe, Telaffuz ve Aksanlar', subtitle: 'ñ, ll, ch, g/j, c/z ve vurgu kuralları', desc: 'İspanyolcada "h" sessizdir; "ñ" (ny), "ll" (genellikle y) ve "g/j" ile "c/z" ses değişimlerine dikkat edin.' },
-            { id: 'a1-2', number: 2, level: 'A1', title: 'Selamlaşma, Tanışma ve Hal Hatır', subtitle: 'Hola, ¿qué tal?, ¿cómo te llamas?', desc: 'Günün saatine göre buenos días, buenas tardes ve buenas noches kullanımlarını ve tanışma kalıplarını pekiştirin.' },
-            { id: 'a1-3', number: 3, level: 'A1', title: 'Belirli ve Belirsiz Artikeller', subtitle: 'el, la, los, las / un, una, unos, unas', desc: 'İsimlerin cinsiyetine (eril/dişil) ve sayısına (tekil/çoğul) göre doğru artikeli seçin.' },
-            { id: 'a1-4', number: 4, level: 'A1', title: 'İsimlerde Cinsiyet ve Çoğul Yapımı', subtitle: '-s, -es, -ces ve istisnai isimler', desc: 'Ünlü ile biten isimlere -s, ünsüzlere -es ve -z ile bitenlere -ces eklenir; -ma sonlu bazı isimlerin eril olduğunu unutmayın.' },
-            { id: 'a1-5', number: 5, level: 'A1', title: 'Ser ve Estar Fiilleri', subtitle: 'Kimlik/özellik vs. konum/durum', desc: 'Sabit özellikler, köken, meslek ve etkinlik yeri için SER; fiziksel konum ve geçici durum/duygu için ESTAR kullanılır.' },
-            { id: 'a1-6', number: 6, level: 'A1', title: 'Presente de Indicativo (Düzenli Fiiller)', subtitle: '-ar, -er, -ir çekimleri', desc: 'Düzenli -ar, -er ve -ir fiillerinin şahıs eklerini cümle içindeki özne ile doğru eşleştirin.' },
-            { id: 'a1-7', number: 7, level: 'A1', title: 'Presente de Indicativo (Düzensiz Fiiller)', subtitle: 'tener, ir, hacer, querer, poder, venir', desc: 'Sık kullanılan düzensiz fiillerin birinci tekil (-go / -oy) ve kök değişimli çekimlerine odaklanın.' },
-            { id: 'a1-8', number: 8, level: 'A1', title: 'Sayılar, Saatler ve Günler', subtitle: 'y cuarto, y media, menos cuarto', desc: 'Saat 1 için "Es la una", diğer saatler için "Son las..." kalıbını ve temel sayıları/günleri uygulayın.' },
-            { id: 'a1-9', number: 9, level: 'A1', title: 'Temel Edatlar (a, en, de, con, por, para)', subtitle: 'Yönelme, konum, amaç ve araç', desc: 'Hareket yönü için "a", bulunma/ulaşım için "en", amaç/alıcı için "para" ve neden/araç için "por" edatlarını ayırt edin.' },
-            { id: 'a1-10', number: 10, level: 'A1', title: 'İşaret ve İyelik Sıfatları', subtitle: 'este/ese/aquel ve mi/tu/su/nuestro', desc: 'İsimle cinsiyet ve sayı uyumu gösteren işaret sıfatları ile sahiplik bildiren iyelik sıfatlarını kullanın.' },
-            { id: 'a1-11', number: 11, level: 'A1', title: 'Gustar ve Benzeri Fiiller', subtitle: 'me gusta / me gustan, encantar, doler', desc: 'Çekim öznenin değil, beğenilen veya ağrıyan nesnenin/mastarın tekil ya da çoğul olmasına göre belirlenir.' },
-            { id: 'a1-12', number: 12, level: 'A1', title: 'Soru Zamirleri ve Zarfları', subtitle: 'qué, quién, dónde, cuándo, cómo, cuánto', desc: 'Bağlama ve ismin cinsiyet/sayısına göre doğru soru sözcüğünü seçin.' },
-            { id: 'a1-13', number: 13, level: 'A1', title: 'Günlük Kelime Bilgisi ve Sıklık Zarfları', subtitle: 'siempre, a veces, nunca, mekân ve meslekler', desc: 'Günlük yaşamda sık geçen sıfat, isim ve sıklık zarflarının anlamlarını pekiştirin.' },
-            { id: 'a2-1', number: 14, level: 'A2', title: 'Ir + a + Mastar (Gelecek Planlar)', subtitle: 'voy a, vas a, va a + infinitivo', desc: 'Gelecek zaman zarflarıyla (mañana, esta noche, la próxima semana) aynı öznenin farklı zaman çekimleri arasında doğru seçimi yapın.' },
-            { id: 'a2-2', number: 15, level: 'A2', title: 'Acabar de + Mastar (Yakın Geçmiş)', subtitle: 'acabo de, acabas de, acaba de + infinitivo', desc: 'Az önce gerçekleşmiş eylemleri ifade ederken zaman zarfına göre doğru yapıyı seçin.' },
-            { id: 'a2-3', number: 16, level: 'A2', title: 'Pretérito Indefinido (Tamamlanmış Geçmiş)', subtitle: 'ayer, anoche, el año pasado', desc: 'Geçmişte kapanmış zaman dilimlerindeki eylemler için aynı öznenin farklı zamanlardaki çekimleri arasından Indefinido seçin.' },
-            { id: 'a2-4', number: 17, level: 'A2', title: 'Pretérito Perfecto (Yakın Geçmiş Zaman)', subtitle: 'haber + participio (hoy, esta semana)', desc: 'Henüz tamamlanmamış zaman dilimlerinde (hoy, esta semana, este mes) aynı özne çekimleri içinden Perfecto\'yu ayırt edin.' },
-            { id: 'a2-5', number: 18, level: 'A2', title: 'Belirsiz Zamirler ve Sıfatlar', subtitle: 'algo/nada, alguien/nadie, algún/ningún', desc: 'Olumlu/soru ve olumsuz cümle yapılarına göre algo, nada, alguien, nadie, algún ve ningún kullanımlarını uygulayın.' },
-            { id: 'a2-6', number: 19, level: 'A2', title: 'Karma Zamanlar (Zaman Zarfları Arenası)', subtitle: 'ayer, esta semana, mañana, todos los días', desc: 'Cümledeki zaman zarfına dayanarak aynı özneye çekilmiş Presente, Pretérito Perfecto, Pretérito Indefinido ve Ir + a seçeneklerini ayırt edin.' }
-        ];
-
-        // ============================================================================
-        // 2. DİNAMİK SORU ÜRETİM MOTORU (HER KONU İÇİN 50 TEKRARSIZ SORU)
-        // ============================================================================
-
-        function shuffleArray(arr) {
-            const copy = [...arr];
-            for (let i = copy.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [copy[i], copy[j]] = [copy[j], copy[i]];
-            }
-            return copy;
-        }
-
-        function normalizeQuestionKey(text) {
-            return String(text || '')
-                .toLowerCase()
-                .replace(/\s+/g, ' ')
-                .trim();
-        }
-
-        function createQ(questionText, correctAnswer, distractors, explanation) {
-            try {
-                const uniqueDistractors = [...new Set(distractors.filter((d) => d && d !== correctAnswer))];
-                const selectedDistractors = shuffleArray(uniqueDistractors).slice(0, 3);
-                while (selectedDistractors.length < 3) {
-                    const fallbackPool = ['ninguno de los anteriores', 'no es correcto', 'otra forma verbal'];
-                    const candidate = fallbackPool[selectedDistractors.length] || `Seçenek ${selectedDistractors.length + 1}`;
-                    if (candidate !== correctAnswer && !selectedDistractors.includes(candidate)) {
-                        selectedDistractors.push(candidate);
-                    }
-                }
-                const allOptions = shuffleArray([correctAnswer, ...selectedDistractors]);
-                const correctIndex = allOptions.indexOf(correctAnswer);
-                return {
-                    q: questionText,
-                    options: allOptions,
-                    answer: correctIndex,
-                    explanation: explanation
-                };
-            } catch (err) {
-                return {
-                    q: questionText,
-                    options: [correctAnswer, 'Seçenek B', 'Seçenek C', 'Seçenek D'],
-                    answer: 0,
-                    explanation: explanation
-                };
-            }
-        }
-
-        function collectUniqueQuestions(builders, targetCount = 50) {
-            const seen = new Set();
-            const result = [];
-            const shuffledBuilders = shuffleArray(builders);
-            let safetyCounter = 0;
-
-            while (result.length < targetCount && safetyCounter < 5000) {
-                const fn = shuffledBuilders[safetyCounter % shuffledBuilders.length];
-                safetyCounter++;
-                const qObj = fn(safetyCounter);
-                if (!qObj || !qObj.q) continue;
-                const key = normalizeQuestionKey(qObj.q);
-                if (!seen.has(key)) {
-                    seen.add(key);
-                    result.push(qObj);
-                }
-            }
-
-            return shuffleArray(result).slice(0, targetCount);
-        }
-
-        // Grammatical person index mapping: 0=yo, 1=tú, 2=él/ella/usted (3rd sg), 3=nosotros, 4=vosotros, 5=ellos/ellas/ustedes (3rd pl)
-        const SUBJECTS_ALL = [
-            { p: 'Yo', idx: 0 },
-            { p: 'Tú', idx: 1 },
-            { p: 'Él', idx: 2 },
-            { p: 'Ella', idx: 2 },
-            { p: 'Usted', idx: 2 },
-            { p: 'Carlos', idx: 2 },
-            { p: 'María', idx: 2 },
-            { p: 'Nosotros', idx: 3 },
-            { p: 'Mis amigos y yo', idx: 3 },
-            { p: 'Vosotros', idx: 4 },
-            { p: 'Ellos', idx: 5 },
-            { p: 'Ellas', idx: 5 },
-            { p: 'Ustedes', idx: 5 },
-            { p: 'Los estudiantes', idx: 5 }
-        ];
-
-        // Same-subject verb forms across 4 tenses: presente, perfecto, indefinido, ira
-        const TENSE_VERBS = [
-            {
-                inf: 'hablar',
-                presente: ['hablo', 'hablas', 'habla', 'hablamos', 'habláis', 'hablan'],
-                perfecto: ['he hablado', 'has hablado', 'ha hablado', 'hemos hablado', 'habéis hablado', 'han hablado'],
-                indefinido: ['hablé', 'hablaste', 'habló', 'hablamos', 'hablasteis', 'hablaron'],
-                ira: ['voy a hablar', 'vas a hablar', 'va a hablar', 'vamos a hablar', 'vais a hablar', 'van a hablar'],
-                ctxPast: 'con el director sobre el proyecto.',
-                ctxNow: 'español en clase de idiomas.',
-                ctxFuture: 'con la coordinadora del curso.'
-            },
-            {
-                inf: 'comer',
-                presente: ['como', 'comes', 'come', 'comemos', 'coméis', 'comen'],
-                perfecto: ['he comido', 'has comido', 'ha comido', 'hemos comido', 'habéis comido', 'han comido'],
-                indefinido: ['comí', 'comiste', 'comió', 'comimos', 'comisteis', 'comieron'],
-                ira: ['voy a comer', 'vas a comer', 'va a comer', 'vamos a comer', 'vais a comer', 'van a comer'],
-                ctxPast: 'paella en un restaurante del centro.',
-                ctxNow: 'fruta fresca por la mañana.',
-                ctxFuture: 'juntos en la cafetería.'
-            },
-            {
-                inf: 'vivir',
-                presente: ['vivo', 'vives', 'vive', 'vivimos', 'vivís', 'viven'],
-                perfecto: ['he vivido', 'has vivido', 'ha vivido', 'hemos vivido', 'habéis vivido', 'han vivido'],
-                indefinido: ['viví', 'viviste', 'vivió', 'vivimos', 'vivisteis', 'vivieron'],
-                ira: ['voy a vivir', 'vas a vivir', 'va a vivir', 'vamos a vivir', 'vais a vivir', 'van a vivir'],
-                ctxPast: 'en Valencia durante dos años.',
-                ctxNow: 'cerca de la estación central.',
-                ctxFuture: 'en un apartamento nuevo.'
-            },
-            {
-                inf: 'viajar',
-                presente: ['viajo', 'viajas', 'viaja', 'viajamos', 'viajáis', 'viajan'],
-                perfecto: ['he viajado', 'has viajado', 'ha viajado', 'hemos viajado', 'habéis viajado', 'han viajado'],
-                indefinido: ['viajé', 'viajaste', 'viajó', 'viajamos', 'viajasteis', 'viajaron'],
-                ira: ['voy a viajar', 'vas a viajar', 'va a viajar', 'vamos a viajar', 'vais a viajar', 'van a viajar'],
-                ctxPast: 'a Sevilla en tren rápido.',
-                ctxNow: 'por trabajo con frecuencia.',
-                ctxFuture: 'a Granada el domingo.'
-            },
-            {
-                inf: 'hacer',
-                presente: ['hago', 'haces', 'hace', 'hacemos', 'hacéis', 'hacen'],
-                perfecto: ['he hecho', 'has hecho', 'ha hecho', 'hemos hecho', 'habéis hecho', 'han hecho'],
-                indefinido: ['hice', 'hiciste', 'hizo', 'hicimos', 'hicisteis', 'hicieron'],
-                ira: ['voy a hacer', 'vas a hacer', 'va a hacer', 'vamos a hacer', 'vais a hacer', 'van a hacer'],
-                ctxPast: 'la compra antes de las ocho.',
-                ctxNow: 'los ejercicios de gramática.',
-                ctxFuture: 'una reserva para la cena.'
-            },
-            {
-                inf: 'escribir',
-                presente: ['escribo', 'escribes', 'escribe', 'escribimos', 'escribís', 'escriben'],
-                perfecto: ['he escrito', 'has escrito', 'ha escrito', 'hemos escrito', 'habéis escrito', 'han escrito'],
-                indefinido: ['escribí', 'escribiste', 'escribió', 'escribimos', 'escribisteis', 'escribieron'],
-                ira: ['voy a escribir', 'vas a escribir', 'va a escribir', 'vamos a escribir', 'vais a escribir', 'van a escribir'],
-                ctxPast: 'tres correos importantes.',
-                ctxNow: 'notas en el cuaderno.',
-                ctxFuture: 'un mensaje de confirmación.'
-            },
-            {
-                inf: 'ver',
-                presente: ['veo', 'ves', 've', 'vemos', 'véis', 'ven'],
-                perfecto: ['he visto', 'has visto', 'ha visto', 'hemos visto', 'habéis visto', 'han visto'],
-                indefinido: ['vi', 'viste', 'vio', 'vimos', 'visteis', 'vieron'],
-                ira: ['voy a ver', 'vas a ver', 'va a ver', 'vamos a ver', 'vais a ver', 'van a ver'],
-                ctxPast: 'esa exposición en el museo.',
-                ctxNow: 'las noticias cada noche.',
-                ctxFuture: 'la película esta noche.'
-            },
-            {
-                inf: 'preparar',
-                presente: ['preparo', 'preparas', 'prepara', 'preparamos', 'preparáis', 'preparan'],
-                perfecto: ['he preparado', 'has preparado', 'ha preparado', 'hemos preparado', 'habéis preparado', 'han preparado'],
-                indefinido: ['preparé', 'preparaste', 'preparó', 'preparamos', 'preparasteis', 'prepararon'],
-                ira: ['voy a preparar', 'vas a preparar', 'va a preparar', 'vamos a preparar', 'vais a preparar', 'van a preparar'],
-                ctxPast: 'la presentación ayer por la tarde.',
-                ctxNow: 'el café de la mañana.',
-                ctxFuture: 'la cena para los invitados.'
-            }
-        ];
-
-        /**
-         * Helper for tense questions: builds 4 choices all conjugated for the SAME subject `subj.idx`
-         * across the 4 tenses (presente, perfecto, indefinido, ira).
-         */
-        function buildSameSubjectTenseQuestion(promptText, subj, verb, targetTense, explanation) {
-            const idx = subj.idx;
-            const tenseMap = {
-                presente: verb.presente[idx],
-                perfecto: verb.perfecto[idx],
-                indefinido: verb.indefinido[idx],
-                ira: verb.ira[idx]
-            };
-            const correct = tenseMap[targetTense];
-            const distractors = [
-                tenseMap.presente,
-                tenseMap.perfecto,
-                tenseMap.indefinido,
-                tenseMap.ira
-            ].filter((form) => form !== correct);
-            return createQ(promptText, correct, distractors, explanation);
-        }
-
-        const GENERATORS = {
-            'a1-1': () => {
-                const items = [
-                    ['"Hora" (saat) kelimesindeki "H" harfi nasıl okunur?', 'Sessizdir; "ora" diye okunur', ['Sert H sesi verir', 'J sesi verir', 'Y sesi verir'], '"H" harfi İspanyolcada sessizdir; "hora" "ora" şeklinde telaffuz edilir.'],
-                    ['"Ñ" harfi içeren "mañana" kelimesi nasıl okunur?', 'Manyana', ['Manana', 'Mangana', 'Mayana'], '"Ñ" harfi "ny" sesi verir; "mañana" "manyana" olarak okunur.'],
-                    ['Standart telaffuzda "calle" (sokak) nasıl okunur?', 'Kaye', ['Kale', 'Kalye', 'Kalle'], '"C" kalın ünlü önünde "k", "ll" ise standart telaffuzda "y" sesi verir.'],
-                    ['"Muchacho" kelimesindeki "ch" nasıl telaffuz edilir?', 'Ç sesiyle (Muçaço)', ['Ş sesiyle (Muşaşo)', 'K sesiyle (Mukako)', 'H sesiyle (Muhaho)'], '"Ch" daima "ç" sesi üretir.'],
-                    ['"General" kelimesindeki "G" harfi nasıl okunur?', 'Hırıltılı H (Heneral)', ['Türkçe G sesiyle', 'C sesiyle', 'K sesiyle'], '"G", "e" ve "i" harflerinin önünde hırıltılı "h" sesi verir.'],
-                    ['"Gato" (kedi) kelimesindeki "G" harfi nasıl okunur?', 'G sesiyle (Gato)', ['H sesiyle (Hato)', 'Ç sesiyle (Çato)', 'Z sesiyle (Zato)'], '"G", "a, o, u" önünde "g" sesi verir.'],
-                    ['"Ciudad" (şehir) kelimesinin başındaki "C" nasıl okunur?', 'S / Th sesiyle', ['K sesiyle', 'Ç sesiyle', 'H sesiyle'], '"C", "e" ve "i" önünde "s" (İspanya\'da peltek s/th) olarak okunur.'],
-                    ['"Queso" (peynir) kelimesinde "Qu" nasıl telaffuz edilir?', 'Keso', ['Kueso', 'Seso', 'Çeso'], '"que / qui" yapılarında "u" sessizdir ve ses "k" olur.'],
-                    ['"Pingüino" kelimesindeki iki nokta ("ü") ne sağlar?', '"u" harfinin sesli okunmasını sağlar', ['Kelimeyi çoğul yapar', 'Vurguyu ilk heceye çeker', '"g" harfini "h" yapar'], '"güe / güi" hecelerinde "u" harfinin okunması için "ü" kullanılır.'],
-                    ['"Zapato" kelimesinin başındaki "Z" nasıl okunur?', 'S / Th sesiyle', ['Türkçe ötümlü Z ile', 'D sesiyle', 'J sesiyle'], 'İspanyolcada "Z" hiçbir zaman Türkçe ötümlü "z" gibi okunmaz.'],
-                    ['Soru cümlesinin başında neden "¿" işareti bulunur?', 'Soru tonunu cümlenin başında belirtmek için', ['Geçmiş zamanı göstermek için', 'Vurguyu kaldırmak için', 'Resmi yazım kuralı için'], 'İspanyolcada soru cümleleri "¿" ile açılır ve "?" ile kapanır.'],
-                    ['"Tú" (sen) ile "tu" (senin) arasındaki aksan farkı nedir?', 'Anlam ayrımı (tilde diacrítica) sağlar', ['Çoğul eki görevindedir', 'İnce ünlü okutur', 'Fiili mastar yapar'], 'Tek heceli bazı kelimelerde anlam farkını göstermek için aksan kullanılır.']
-                ];
-                const templates = [
-                    (it) => it[0],
-                    (it) => `Telaffuz & yazım sorusu: ${it[0]}`,
-                    (it) => `A1 imla kontrolü — ${it[0]}`
-                ];
-                const builders = [];
-                items.forEach((it) => {
-                    templates.forEach((tpl) => {
-                        builders.push(() => createQ(tpl(it), it[1], it[2], it[3]));
-                    });
-                });
-                return collectUniqueQuestions(builders, 50);
-            },
-
-            'a1-2': () => {
-                const items = [
-                    ['Saat 09:00\'da derse girerken hangi selamlama uygundur?', 'Buenos días', ['Buenas tardes', 'Buenas noches', 'Hasta pronto'], 'Sabah saatlerinde "Buenos días" kullanılır.'],
-                    ['Saat 16:00\'da bir arkadaşı selamlarken hangisi söylenir?', 'Buenas tardes', ['Buenos días', 'Buenas noches', 'Buen viaje'], 'Öğleden sonra "Buenas tardes" tercih edilir.'],
-                    ['Saat 22:45\'te vedalaşırken veya yatarken hangisi denir?', 'Buenas noches', ['Buenos días', 'Buenas tardes', 'Hola qué tal'], 'Gece ve geç akşam saatlerinde "Buenas noches" kullanılır.'],
-                    ['"¿Cómo te llamas?" sorusuna uygun yanıt hangisidir?', 'Me llamo Sofía.', ['Tengo diecinueve años.', 'Soy de Perú.', 'Vivo en el centro.'], '"¿Cómo te llamas?" adını sorar; "Me llamo..." ile cevaplanır.'],
-                    ['"¿De dónde eres?" sorusu neyi öğrenmek ister?', 'Köken veya memleketi', ['Yaşı', 'Telefon numarasını', 'Saati'], '"¿De dónde eres?" nereli olduğunuzu sorar.'],
-                    ['"Muchas gracias" ifadesine karşılık ne denir?', 'De nada', ['Por favor', 'Perdón', 'Hasta luego'], 'Teşekküre karşılık "De nada" (Bir şey değil) denir.'],
-                    ['Kısa süre sonra görüşmek üzere ayrılırken hangisi kullanılır?', 'Hasta luego', ['Buenos días', 'Muchas gracias', 'Mucho gusto'], '"Hasta luego" sonra görüşürüz anlamına gelir.'],
-                    ['Yarın buluşmak üzere vedalaşırken hangisi söylenir?', 'Hasta mañana', ['Hasta ayer', 'Buenas noches', 'Perdón'], '"Hasta mañana" yarın görüşürüz demektir.'],
-                    ['Tanışma sırasında "Memnun oldum" demek için hangisi seçilir?', 'Mucho gusto', ['De nada', 'Hasta pronto', 'Lo siento'], '"Mucho gusto" tanışmada memnuniyet bildirir.'],
-                    ['Birinden yol tarif ederken veya soru sorarken nazikçe ne dersiniz?', 'Disculpa / Perdón', ['De nada', 'Salud', 'Buen provecho'], 'Dikkat çekmek veya ufak kusur için "Disculpa / Perdón" kullanılır.'],
-                    ['Yemeğe başlayan birine "Afiyet olsun" demek için hangisi söylenir?', '¡Buen provecho!', ['¡Hasta luego!', '¡De nada!', '¡Qué tal!'], 'Yemek dileği için "¡Buen provecho!" denir.'],
-                    ['Yolculuğa çıkan birine "İyi yolculuklar" nasıl denir?', '¡Buen viaje!', ['¡Buenas noches!', '¡Mucho gusto!', '¡Perdón!'], '"Viaje" yolculuk demektir; "¡Buen viaje!" iyi yolculuklar anlamındadır.']
-                ];
-                const templates = [
-                    (it) => it[0],
-                    (it) => `Günlük diyalog: ${it[0]}`,
-                    (it) => `İletişim durumu — ${it[0]}`
-                ];
-                const builders = [];
-                items.forEach((it) => {
-                    templates.forEach((tpl) => {
-                        builders.push(() => createQ(tpl(it), it[1], it[2], it[3]));
-                    });
-                });
-                return collectUniqueQuestions(builders, 50);
-            },
-
-            'a1-3': () => {
-                const nouns = [
-                    { w: 'mesa', g: 'f', pl: false, tr: 'masa' },
-                    { w: 'coche', g: 'm', pl: false, tr: 'araba' },
-                    { w: 'manzanas', g: 'f', pl: true, tr: 'elmalar' },
-                    { w: 'perros', g: 'm', pl: true, tr: 'köpekler' },
-                    { w: 'universidad', g: 'f', pl: false, tr: 'üniversite' },
-                    { w: 'cuadernos', g: 'm', pl: true, tr: 'defterler' },
-                    { w: 'sillas', g: 'f', pl: true, tr: 'sandalyeler' },
-                    { w: 'ventana', g: 'f', pl: false, tr: 'pencere' },
-                    { w: 'reloj', g: 'm', pl: false, tr: 'saat' },
-                    { w: 'flores', g: 'f', pl: true, tr: 'çiçekler' },
-                    { w: 'amigos', g: 'm', pl: true, tr: 'arkadaşlar' },
-                    { w: 'ciudad', g: 'f', pl: false, tr: 'şehir' },
-                    { w: 'bolígrafo', g: 'm', pl: false, tr: 'tükenmez kalem' },
-                    { w: 'revistas', g: 'f', pl: true, tr: 'dergiler' },
-                    { w: 'hotel', g: 'm', pl: false, tr: 'otel' },
-                    { w: 'camisa', g: 'f', pl: false, tr: 'gömlek' },
-                    { w: 'zapatos', g: 'm', pl: true, tr: 'ayakkabılar' },
-                    { w: 'lámpara', g: 'f', pl: false, tr: 'lamba' },
-                    { w: 'ordenador', g: 'm', pl: false, tr: 'bilgisayar' },
-                    { w: 'cartas', g: 'f', pl: true, tr: 'mektuplar' },
-                    { w: 'mochila', g: 'f', pl: false, tr: 'sırt çantası' },
-                    { w: 'autobús', g: 'm', pl: false, tr: 'otobüs' },
-                    { w: 'profesoras', g: 'f', pl: true, tr: 'kadın öğretmenler' },
-                    { w: 'trenes', g: 'm', pl: true, tr: 'trenler' },
-                    { w: 'puerta', g: 'f', pl: false, tr: 'kapı' }
-                ];
-                const builders = [];
-                nouns.forEach((n) => {
-                    const defAns = n.g === 'm' ? (n.pl ? 'los' : 'el') : (n.pl ? 'las' : 'la');
-                    const indefAns = n.g === 'm' ? (n.pl ? 'unos' : 'un') : (n.pl ? 'unas' : 'una');
-                    builders.push(() => createQ(
-                        `Belirli artikeli seçiniz: _____ ${n.w} (${n.tr}).`,
-                        defAns,
-                        ['el', 'la', 'los', 'las'],
-                        `"${n.w}" (${n.tr}) ${n.g === 'm' ? 'eril' : 'dişil'} ve ${n.pl ? 'çoğul' : 'tekil'} olduğundan belirli artikel "${defAns}" olur.`
-                    ));
-                    builders.push(() => createQ(
-                        `Belirsiz artikeli seçiniz: Traigo _____ ${n.w} (${n.tr}).`,
-                        indefAns,
-                        ['un', 'una', 'unos', 'unas'],
-                        `"${n.w}" (${n.tr}) ${n.g === 'm' ? 'eril' : 'dişil'} ve ${n.pl ? 'çoğul' : 'tekil'} olduğundan belirsiz artikel "${indefAns}" olur.`
-                    ));
-                });
-                return collectUniqueQuestions(builders, 50);
-            },
-
-            'a1-4': () => {
-                const items = [
-                    ['"El libro" isminin çoğul hali hangisidir?', 'Los libros', ['Los libroes', 'Las libros', 'El libros'], 'Ünlü ile biten isimlere -s eklenir; "el" çoğulda "los" olur.'],
-                    ['"La ciudad" isminin çoğul hali nedir?', 'Las ciudades', ['Las ciudads', 'Los ciudades', 'La ciudades'], 'Ünsüz (-d) ile biten isimlere -es eklenir; "la" çoğulda "las" olur.'],
-                    ['"El lápiz" kelimesinin çoğul biçimi nasıldır?', 'Los lápices', ['Los lápizes', 'Los lápizs', 'Las lápices'], '-z ile biten isimlerde "-z" "-c" olur ve "-es" alır.'],
-                    ['"La luz" kelimesinin doğru çoğulu hangisidir?', 'Las luces', ['Las luzes', 'Las luzs', 'Los luces'], '"Luz" dişil isimdir; çoğulu "las luces" olur.'],
-                    ['"-a" ile bitmesine rağmen ERİL olan isim hangisidir?', 'El problema', ['La casa', 'La mesa', 'La ventana'], '"El problema" eril bir isimdir ve "el" ile kullanılır.'],
-                    ['"-ma" son ekli olup ERİL kullanılan sözcük hangisidir?', 'El tema', ['La cama', 'La rama', 'La dama'], '"El tema" (konu) eril bir isimdir.'],
-                    ['"El día" isminin çoğulu nedir?', 'Los días', ['Las días', 'Los díaes', 'El días'], '"Día" erildir; çoğulu "los días" şeklindedir.'],
-                    ['"La mano" kelimesinin çoğul hali hangisidir?', 'Las manos', ['Los manos', 'Las manoes', 'El manos'], '"Mano" dişil isimdir ve çoğulu "las manos" olur.'],
-                    ['"El actor" kelimesinin dişil karşılığı hangisidir?', 'La actriz', ['La actora', 'La actriza', 'El actriz'], '"Actor" kelimesinin dişil şekli "la actriz"dir.'],
-                    ['"El pez" kelimesinin çoğulu nedir?', 'Los peces', ['Los pezes', 'Los pezs', 'Las peces'], 'Sonu -z ile biten isimler çoğulda -ces alır.'],
-                    ['"La foto" kelimesinin çoğul biçimi hangisidir?', 'Las fotos', ['Los fotos', 'Las fotoes', 'El fotos'], '"La foto" dişildir; çoğulu "las fotos" olur.'],
-                    ['"El mapa" hangi artikelle kullanılır?', 'El mapa', ['La mapa', 'Los mapa', 'Las mapa'], '"Mapa" -a ile bitse de eril bir isimdir.']
-                ];
-                const templates = [
-                    (it) => it[0],
-                    (it) => `İsim bilgisi sorusu: ${it[0]}`,
-                    (it) => `Cinsiyet & çoğul kuralı — ${it[0]}`
-                ];
-                const builders = [];
-                items.forEach((it) => {
-                    templates.forEach((tpl) => {
-                        builders.push(() => createQ(tpl(it), it[1], it[2], it[3]));
-                    });
-                });
-                return collectUniqueQuestions(builders, 50);
-            },
-
-            'a1-5': () => {
-                const serConj = ['soy', 'eres', 'es', 'somos', 'sois', 'son'];
-                const estarConj = ['estoy', 'estás', 'está', 'estamos', 'estáis', 'están'];
-                const builders = [];
-                const serContexts = [
-                    'de Estambul y estudio español.',
-                    'médica en el hospital central.',
-                    'amigos desde la infancia.',
-                    'muy puntuales en clase.'
-                ];
-                const estarContexts = [
-                    'muy cansado después del viaje.',
-                    'en la biblioteca ahora mismo.',
-                    'contentos con el resultado.',
-                    'en casa preparando la cena.'
-                ];
-                SUBJECTS_ALL.forEach((subj) => {
-                    serContexts.forEach((ctx, cIdx) => {
-                        const ans = serConj[subj.idx];
-                        builders.push(() => createQ(
-                            `SER çekimi (${cIdx + 1}): ${subj.p} _____ ${ctx}`,
-                            ans,
-                            serConj,
-                            `"${subj.p}" öznesine göre SER fiilinin çekimi "${ans}" olur; kimlik, köken veya meslek bildirir.`
-                        ));
-                    });
-                    estarContexts.forEach((ctx, cIdx) => {
-                        const ans = estarConj[subj.idx];
-                        builders.push(() => createQ(
-                            `ESTAR çekimi (${cIdx + 1}): ${subj.p} _____ ${ctx}`,
-                            ans,
-                            estarConj,
-                            `"${subj.p}" öznesine göre ESTAR fiilinin çekimi "${ans}" olur; konum veya geçici durum bildirir.`
-                        ));
-                    });
-                });
-                return collectUniqueQuestions(builders, 50);
-            },
-
-            'a1-6': () => {
-                const verbs = [
-                    { inf: 'hablar', forms: ['hablo', 'hablas', 'habla', 'hablamos', 'habláis', 'hablan'], end: 'español todos los días.' },
-                    { inf: 'trabajar', forms: ['trabajo', 'trabajas', 'trabaja', 'trabajamos', 'trabajáis', 'trabajan'], end: 'en una oficina.' },
-                    { inf: 'comer', forms: ['como', 'comes', 'come', 'comemos', 'coméis', 'comen'], end: 'paella los domingos.' },
-                    { inf: 'beber', forms: ['bebo', 'bebes', 'bebe', 'bebemos', 'bebéis', 'beben'], end: 'mucha agua.' },
-                    { inf: 'vivir', forms: ['vivo', 'vives', 'vive', 'vivimos', 'vivís', 'viven'], end: 'cerca del parque.' },
-                    { inf: 'escribir', forms: ['escribo', 'escribes', 'escribe', 'escribimos', 'escribís', 'escriben'], end: 'correos en español.' }
-                ];
-                const builders = [];
-                verbs.forEach((v) => {
-                    SUBJECTS_ALL.forEach((subj) => {
-                        const ans = v.forms[subj.idx];
-                        builders.push(() => createQ(
-                            `${subj.p} _____ (${v.inf}) ${v.end}`,
-                            ans,
-                            v.forms,
-                            `Düzenli "${v.inf}" fiili "${subj.p}" öznesine göre geniş zamanda "${ans}" olarak çekilir.`
-                        ));
-                    });
-                });
-                return collectUniqueQuestions(builders, 50);
-            },
-
-            'a1-7': () => {
-                const irregVerbs = [
-                    { inf: 'tener', forms: ['tengo', 'tienes', 'tiene', 'tenemos', 'tenéis', 'tienen'], end: 'veinticinco años.' },
-                    { inf: 'ir', forms: ['voy', 'vas', 'va', 'vamos', 'vais', 'van'], end: 'al supermercado.' },
-                    { inf: 'hacer', forms: ['hago', 'haces', 'hace', 'hacemos', 'hacéis', 'hacen'], end: 'los deberes por la tarde.' },
-                    { inf: 'querer', forms: ['quiero', 'quieres', 'quiere', 'queremos', 'queréis', 'quieren'], end: 'aprender español.' },
-                    { inf: 'poder', forms: ['puedo', 'puedes', 'puede', 'podemos', 'podéis', 'pueden'], end: 'ayudarte hoy.' },
-                    { inf: 'venir', forms: ['vengo', 'vienes', 'viene', 'venimos', 'venís', 'vienen'], end: 'a la fiesta.' }
-                ];
-                const builders = [];
-                irregVerbs.forEach((v) => {
-                    SUBJECTS_ALL.forEach((subj) => {
-                        const ans = v.forms[subj.idx];
-                        builders.push(() => createQ(
-                            `${subj.p} _____ (${v.inf}) ${v.end}`,
-                            ans,
-                            v.forms,
-                            `Düzensiz "${v.inf}" fiili "${subj.p}" öznesine göre geniş zamanda "${ans}" olur.`
-                        ));
-                    });
-                });
-                return collectUniqueQuestions(builders, 50);
-            },
-
-            'a1-8': () => {
-                const items = [
-                    ['Saat 01:00\'i İspanyolcada nasıl söylersiniz?', 'Es la una', ['Son las una', 'Es las una', 'Son la una'], 'Saat 1 tekil olduğu için "Es la una" denir.'],
-                    ['Saat 03:15\'i nasıl ifade edersiniz?', 'Son las tres y cuarto', ['Es las tres y cuarto', 'Son las tres y cuatro', 'Son las tres menos cuarto'], 'Çeyrek geçe için "y cuarto" kullanılır.'],
-                    ['Saat 05:30\'u nasıl söylersiniz?', 'Son las cinco y media', ['Son las cinco y medio', 'Es las cinco y media', 'Son las cinco menos media'], 'Saatlerde buçuk için "y media" kullanılır.'],
-                    ['Saat 07:45\'i nasıl ifade edersiniz?', 'Son las ocho menos cuarto', ['Son las siete menos cuarto', 'Son las ocho y cuarto', 'Es las ocho menos cuarto'], 'Sekize çeyrek var: "Son las ocho menos cuarto".'],
-                    ['15 sayısının doğru yazılışı hangisidir?', 'Quince', ['Catorce', 'Dieciséis', 'Cincuenta'], '15 "quince" olarak yazılır.'],
-                    ['21 sayısının bitişik doğru yazılışı hangisidir?', 'Veintiuno', ['Veinte y uno', 'Ventiuno', 'Veintidos'], '21-29 arası sayılar bitişik yazılır: "veintiuno".'],
-                    ['Haftanın ilk günü (Pazartesi) İspanyolcada nedir?', 'Lunes', ['Martes', 'Domingo', 'Viernes'], 'Pazartesi "lunes", Pazar "domingo"dur.'],
-                    ['Çarşamba günü İspanyolcada nasıl yazılır?', 'Miércoles', ['Miercoles', 'Martes', 'Jueves'], '"Miércoles" ikinci hecesinde aksan taşır.'],
-                    ['Cuma günü hangisidir?', 'Viernes', ['Jueves', 'Sábado', 'Domingo'], 'Cuma "viernes", Cumartesi "sábado"dur.'],
-                    ['100 sayısının tek başına doğru yazılışı hangisidir?', 'Cien', ['Ciento', 'Mil', 'Diez'], 'Tam 100 tek başına "cien" olarak yazılır.'],
-                    ['Öğle 12:00\'yi ifade eden kalıp hangisidir?', 'Es mediodía', ['Son las doce y media', 'Es medianoche', 'Son las uno'], 'Öğle 12 için "Es mediodía" denir.'],
-                    ['Gece yarısı 00:00\'ı ifade eden kalıp hangisidir?', 'Es medianoche', ['Es mediodía', 'Son las doce menos cuarto', 'Es la una'], 'Gece yarısı için "Es medianoche" kullanılır.']
-                ];
-                const templates = [
-                    (it) => it[0],
-                    (it) => `Sayı & saat pratiği: ${it[0]}`,
-                    (it) => `Zaman ifadeleri — ${it[0]}`
-                ];
-                const builders = [];
-                items.forEach((it) => {
-                    templates.forEach((tpl) => {
-                        builders.push(() => createQ(tpl(it), it[1], it[2], it[3]));
-                    });
-                });
-                return collectUniqueQuestions(builders, 50);
-            },
-
-            'a1-9': () => {
-                const items = [
-                    ['Voy _____ la biblioteca a estudiar.', 'a', ['en', 'de', 'con'], 'Bir yere yönelirken "ir a" kullanılır.'],
-                    ['Trabajo _____ una empresa tecnológica.', 'en', ['a', 'de', 'para'], 'Bulunulan/çalışılan yeri göstermek için "en" kullanılır.'],
-                    ['Este regalo es _____ mi madre.', 'para', ['por', 'en', 'de'], 'Alıcıyı veya amacı göstermek için "para" kullanılır.'],
-                    ['Salgo de casa _____ mi amigo.', 'con', ['sin', 'en', 'a'], 'Birliktelik için "con" (ile) edatı kullanılır.'],
-                    ['Vengo _____ Turquía.', 'de', ['a', 'en', 'por'], 'Çıkış/köken yerini belirtmek için "de" kullanılır.'],
-                    ['Pasamos _____ el parque todos los días.', 'por', ['para', 'a', 'con'], 'Bir yerden geçerken veya güzergahta "por" kullanılır.'],
-                    ['Estudio español _____ trabajar en Madrid.', 'para', ['por', 'en', 'de'], 'Hedef/amaç bildirdiğinde "para" seçilir.'],
-                    ['Gracias _____ venir tan rápido.', 'por', ['para', 'en', 'de'], 'Teşekkür sebebini belirtirken "gracias por" kalıbı kullanılır.'],
-                    ['El libro está _____ la mochila.', 'en', ['a', 'para', 'con'], 'İçinde/üzerinde konum için "en" kullanılır.'],
-                    ['Voy a la universidad _____ autobús.', 'en', ['a', 'para', 'de'], 'Taşıtla ulaşım için "en autobús / en metro" kullanılır.'],
-                    ['Caminamos _____ pie hasta la plaza.', 'a', ['en', 'de', 'por'], 'Yürüyerek gitmek için "a pie" kalıbı kullanılır.'],
-                    ['Hablo _____ teléfono con mi primo.', 'por', ['en', 'a', 'de'], 'İletişim kanalı için "por teléfono" kullanılır.']
-                ];
-                const templates = [
-                    (it) => it[0],
-                    (it) => `Edat seçimi: ${it[0]}`,
-                    (it) => `A1 edat alıştırması — ${it[0]}`
-                ];
-                const builders = [];
-                items.forEach((it) => {
-                    templates.forEach((tpl) => {
-                        builders.push(() => createQ(tpl(it), it[1], it[2], it[3]));
-                    });
-                });
-                return collectUniqueQuestions(builders, 50);
-            },
-
-            'a1-10': () => {
-                const items = [
-                    ['Yo tengo un perro. _____ perro es juguetón.', 'Mi', ['Mis', 'Tu', 'Su'], 'Tekil isim önünde 1. tekil iyelik sıfatı "Mi" olur.'],
-                    ['Yo tengo dos gatos. _____ gatos duermen mucho.', 'Mis', ['Mi', 'Tus', 'Sus'], 'Çoğul isim önünde "Mis" kullanılır.'],
-                    ['Nosotros vivimos aquí. _____ casa es blanca.', 'Nuestra', ['Nuestro', 'Nuestros', 'Vuestra'], '"Casa" dişil tekil olduğu için "Nuestra" seçilir.'],
-                    ['Nosotros tenemos muchos libros. _____ libros son nuevos.', 'Nuestros', ['Nuestra', 'Nuestras', 'Vuestro'], '"Libros" eril çoğul olduğundan "Nuestros" kullanılır.'],
-                    ['_____ libro que tengo aquí es nuevo.', 'Este', ['Esta', 'Ese', 'Aquel'], 'Konuşana yakın eril tekil nesne için "Este" kullanılır.'],
-                    ['_____ silla que está a tu lado es cómoda.', 'Esa', ['Este', 'Aquel', 'Esos'], 'Dinleyiciye yakın dişil tekil nesne için "Esa" kullanılır.'],
-                    ['Mira _____ montañas allí lejos.', 'aquellas', ['estas', 'esas', 'aquellos'], 'Uzaktaki dişil çoğul isim için "aquellas" kullanılır.'],
-                    ['¿Cuánto cuesta _____ abrigo aquí?', 'este', ['esta', 'ese', 'aquel'], 'Yakındaki eril tekil nesne için "este" kullanılır.'],
-                    ['Tú tienes dos hermanas. ¿Cómo se llaman _____ hermanas?', 'tus', ['tu', 'mis', 'sus'], '"Hermanas" çoğul olduğu için 2. tekil iyelik "tus" olur.'],
-                    ['María lee _____ novela favorita.', 'su', ['sus', 'tu', 'mi'], '"Novela" tekil olduğundan "su" kullanılır.'],
-                    ['_____ chicos de ahí son de mi clase.', 'Esos', ['Estos', 'Aquella', 'Esa'], 'Orta mesafedeki eril çoğul isim için "Esos" seçilir.'],
-                    ['_____ edificio allá a lo lejos es el museo.', 'Aquel', ['Este', 'Ese', 'Aquella'], 'Uzaktaki eril tekil isim için "Aquel" kullanılır.']
-                ];
-                const templates = [
-                    (it) => it[0],
-                    (it) => `Sıfat uyumu: ${it[0]}`,
-                    (it) => `İşaret & iyelik — ${it[0]}`
-                ];
-                const builders = [];
-                items.forEach((it) => {
-                    templates.forEach((tpl) => {
-                        builders.push(() => createQ(tpl(it), it[1], it[2], it[3]));
-                    });
-                });
-                return collectUniqueQuestions(builders, 50);
-            },
-
-            'a1-11': () => {
-                const items = [
-                    ['A mí _____ mucho el chocolate negro.', 'me gusta', ['me gustan', 'te gusta', 'le gusta'], '"El chocolate" tekil olduğu için "me gusta" kullanılır.'],
-                    ['A mí _____ los deportes acuáticos.', 'me gustan', ['me gusta', 'nos gustan', 'se gustan'], '"Los deportes" çoğul olduğu için "me gustan" kullanılır.'],
-                    ['¿A ti _____ viajar en tren?', 'te gusta', ['te gustan', 'me gusta', 'le gusta'], 'Mastar fiillerle (viajar) tekil "te gusta" kullanılır.'],
-                    ['A ella _____ las películas de ciencia ficción.', 'le encantan', ['le encanta', 'la encantan', 'les encantan'], '"A ella" -> "le", "las películas" çoğul -> "encantan".'],
-                    ['A mí me _____ mucho la cabeza.', 'duele', ['duelen', 'gusta', 'gustan'], '"La cabeza" tekil olduğu için "duele" kullanılır.'],
-                    ['A Pedro le _____ los pies después de correr.', 'duelen', ['duele', 'gusta', 'encanta'], '"Los pies" çoğul olduğu için "duelen" kullanılır.'],
-                    ['A nosotros nos _____ escuchar música clásica.', 'gusta', ['gustan', 'encantan', 'duele'], 'Mastar fiil (escuchar) tekil "gusta" ile çekilir.'],
-                    ['A ustedes les _____ las fresas.', 'encantan', ['encanta', 'gusta', 'duele'], '"Las fresas" çoğul olduğundan "les encantan" doğrudur.'],
-                    ['A mí me _____ el café sin azúcar.', 'gusta', ['gustan', 'duele', 'duelen'], '"El café" tekil olduğu için "me gusta" kullanılır.'],
-                    ['A ellos les _____ mucho los videojuegos.', 'gustan', ['gusta', 'encanta', 'duele'], '"Los videojuegos" çoğul olduğundan "les gustan" seçilir.'],
-                    ['A ti te _____ los lunes por la mañana.', 'gustan', ['gusta', 'duele', 'encanta'], '"Los lunes" çoğul isim olduğu için "gustan" seçilir.'],
-                    ['A nosotros nos _____ mucho la comida picante.', 'gusta', ['gustan', 'duelen', 'encantan'], '"La comida" tekil olduğundan "gusta" kullanılır.']
-                ];
-                const templates = [
-                    (it) => it[0],
-                    (it) => `Gustar yapısı: ${it[0]}`,
-                    (it) => `Beğeni & ağrı fiilleri — ${it[0]}`
-                ];
-                const builders = [];
-                items.forEach((it) => {
-                    templates.forEach((tpl) => {
-                        builders.push(() => createQ(tpl(it), it[1], it[2], it[3]));
-                    });
-                });
-                return collectUniqueQuestions(builders, 50);
-            },
-
-            'a1-12': () => {
-                const items = [
-                    ['¿_____ vives ahora? — Vivo en Madrid.', 'Dónde', ['Cuándo', 'Quién', 'Cuánto'], 'Yer sormak için "¿Dónde?" kullanılır.'],
-                    ['¿_____ es tu cumpleaños? — El 15 de mayo.', 'Cuándo', ['Dónde', 'Cómo', 'Qué'], 'Zaman sormak için "¿Cuándo?" kullanılır.'],
-                    ['¿_____ es esa chica? — Es mi hermana.', 'Quién', ['Qué', 'Dónde', 'Cuál'], 'Kişi sormak için "¿Quién?" kullanılır.'],
-                    ['¿_____ cuesta este jersey? — Treinta euros.', 'Cuánto', ['Cuántos', 'Cómo', 'Qué'], 'Fiyat sormak için "¿Cuánto cuesta?" kullanılır.'],
-                    ['¿_____ vas al trabajo? — En metro.', 'Cómo', ['Qué', 'Quién', 'Dónde'], 'Nasıl/ulaşım şeklini sormak için "¿Cómo?" kullanılır.'],
-                    ['¿_____ estudias en la biblioteca? — Porque hay silencio.', 'Por qué', ['Qué', 'Dónde', 'Quién'], 'Neden sormak için "¿Por qué?" kullanılır.'],
-                    ['¿_____ libros tienes en tu mochila?', 'Cuántos', ['Cuánto', 'Cuántas', 'Cómo'], '"Libros" eril çoğul olduğu için "¿Cuántos?" kullanılır.'],
-                    ['¿_____ horas duermes al día?', 'Cuántas', ['Cuántos', 'Cuánto', 'Cuándo'], '"Horas" dişil çoğul olduğu için "¿Cuántas?" kullanılır.'],
-                    ['¿_____ haces los sábados por la tarde?', 'Qué', ['Quién', 'Dónde', 'Cuánto'], 'Eylemi/nesneyi sormak için "¿Qué?" kullanılır.'],
-                    ['¿_____ de estas dos camisetas prefieres?', 'Cuál', ['Quién', 'Dónde', 'Por qué'], 'Seçenekler arasında tercih sormak için "¿Cuál?" kullanılır.'],
-                    ['¿_____ está la estación de tren?', 'Dónde', ['Cuándo', 'Quién', 'Cuánto'], 'Konum sormak için "¿Dónde?" seçilir.'],
-                    ['¿_____ llega el autobús?', 'Cuándo', ['Dónde', 'Quién', 'Cuánto'], 'Zaman sormak için "¿Cuándo?" seçilir.']
-                ];
-                const templates = [
-                    (it) => it[0],
-                    (it) => `Soru sözcüğü seçimi: ${it[0]}`,
-                    (it) => `Soru cümlesi — ${it[0]}`
-                ];
-                const builders = [];
-                items.forEach((it) => {
-                    templates.forEach((tpl) => {
-                        builders.push(() => createQ(tpl(it), it[1], it[2], it[3]));
-                    });
-                });
-                return collectUniqueQuestions(builders, 50);
-            },
-
-            'a1-13': () => {
-                const items = [
-                    ['"El desayuno" kelimesinin Türkçe karşılığı nedir?', 'Kahvaltı', ['Öğle yemeği', 'Akşam yemeği', 'Tatlı'], '"Desayuno" sabah kahvaltısı demektir.'],
-                    ['"La biblioteca" nedir?', 'Kütüphane', ['Eczane', 'Hastane', 'Fırın'], '"Biblioteca" kütüphane anlamına gelir.'],
-                    ['"Temprano" zarfının zıt anlamlısı hangisidir?', 'Tarde', ['Pronto', 'Hoy', 'Siempre'], '"Temprano" erken, "tarde" geç demektir.'],
-                    ['"El panadero" hangi mesleği yapar?', 'Fırıncı / Ekmekçi', ['Öğretmen', 'Doktor', 'Mimar'], '"Pan" ekmek, "panadero" fırıncı demektir.'],
-                    ['"Barato" sıfatının zıt anlamı nedir?', 'Caro', ['Pequeño', 'Limpio', 'Fácil'], '"Barato" ucuz, "caro" pahalı demektir.'],
-                    ['"La farmacia" ne işe yarar?', 'İlaç ve sağlık ürünleri alınır', ['Bilet satılır', 'Kitap basılır', 'Araba tamir edilir'], '"Farmacia" eczane anlamına gelir.'],
-                    ['"A veces" sıklık zarfı ne demektir?', 'Bazen', ['Hiçbir zaman', 'Her zaman', 'Asla'], '"A veces" bazen anlamına gelir.'],
-                    ['"Siempre" zarfının karşılığı nedir?', 'Her zaman', ['Bazen', 'Nadiren', 'Dün'], '"Siempre" her zaman demektir.'],
-                    ['"Nunca" zarfının Türkçe karşılığı nedir?', 'Hiçbir zaman / Asla', ['Her gün', 'Yarın', 'Sık sık'], '"Nunca" hiçbir zaman anlamındadır.'],
-                    ['"El vecino" kelimesinin anlamı nedir?', 'Komşu', ['Yolcu', 'Misafir', 'Garson'], '"Vecino / vecina" komşu demektir.'],
-                    ['"A menudo" sıklık zarfı ne demektir?', 'Sık sık', ['Asla', 'Dün', 'Yarın'], '"A menudo" sık sık anlamına gelir.'],
-                    ['"Cerca" zarfının zıt anlamlısı hangisidir?', 'Lejos', ['Dentro', 'Arriba', 'Aquí'], '"Cerca" yakın, "lejos" uzak demektir.']
-                ];
-                const templates = [
-                    (it) => it[0],
-                    (it) => `Kelime & sıklık zarfı: ${it[0]}`,
-                    (it) => `Günlük İspanyolca — ${it[0]}`
-                ];
-                const builders = [];
-                items.forEach((it) => {
-                    templates.forEach((tpl) => {
-                        builders.push(() => createQ(tpl(it), it[1], it[2], it[3]));
-                    });
-                });
-                return collectUniqueQuestions(builders, 50);
-            },
-
-            // A2-1: IR + A + INFINITIVO (Same-subject tense distractors)
-            'a2-1': () => {
-                const futureMarkers = ['Mañana', 'Esta noche', 'La próxima semana', 'El próximo fin de semana', 'El mes que viene'];
-                const builders = [];
-                SUBJECTS_ALL.forEach((subj) => {
-                    TENSE_VERBS.forEach((verb) => {
-                        futureMarkers.forEach((marker) => {
-                            builders.push(() => buildSameSubjectTenseQuestion(
-                                `${marker} ${subj.p.toLowerCase()} _____ (${verb.inf}) ${verb.ctxFuture}`,
-                                subj,
-                                verb,
-                                'ira',
-                                `"${marker}" gelecek zaman planını gösterir; "${subj.p}" öznesine göre aynı zamanlar içinden Ir + a yapısı (${verb.ira[subj.idx]}) seçilir.`
-                            ));
-                        });
-                    });
-                });
-                return collectUniqueQuestions(builders, 50);
-            },
-
-            // A2-2: ACABAR DE + INFINITIVO (Same-subject tense/periphrasis distractors)
-            'a2-2': () => {
-                const recentMarkers = ['Hace dos minutos', 'Hace un momento', 'Hace cinco minutos', 'Apenas hace un instante'];
-                const builders = [];
-                SUBJECTS_ALL.forEach((subj) => {
-                    TENSE_VERBS.forEach((verb) => {
-                        const acabarForms = [
-                            `acabo de ${verb.inf}`,
-                            `acabas de ${verb.inf}`,
-                            `acaba de ${verb.inf}`,
-                            `acabamos de ${verb.inf}`,
-                            `acabáis de ${verb.inf}`,
-                            `acaban de ${verb.inf}`
-                        ];
-                        recentMarkers.forEach((marker) => {
-                            const correct = acabarForms[subj.idx];
-                            const distractors = [
-                                verb.presente[subj.idx],
-                                verb.perfecto[subj.idx],
-                                verb.indefinido[subj.idx],
-                                verb.ira[subj.idx]
-                            ];
-                            builders.push(() => createQ(
-                                `${marker} ${subj.p.toLowerCase()} _____ ${verb.ctxPast}`,
-                                correct,
-                                distractors,
-                                `"${marker}" ile az önce tamamlanan eylemler için "${subj.p}" öznesine göre "${correct}" kullanılır.`
-                            ));
-                        });
-                    });
-                });
-                return collectUniqueQuestions(builders, 50);
-            },
-
-            // A2-3: PRETÉRITO INDEFINIDO (Same-subject tense distractors)
-            'a2-3': () => {
-                const pastMarkers = ['Ayer', 'Anoche', 'El año pasado', 'La semana pasada', 'El mes pasado'];
-                const builders = [];
-                SUBJECTS_ALL.forEach((subj) => {
-                    TENSE_VERBS.forEach((verb) => {
-                        pastMarkers.forEach((marker) => {
-                            builders.push(() => buildSameSubjectTenseQuestion(
-                                `${marker} ${subj.p.toLowerCase()} _____ (${verb.inf}) ${verb.ctxPast}`,
-                                subj,
-                                verb,
-                                'indefinido',
-                                `"${marker}" geçmişte tamamlanmış bir zaman dilimidir; "${subj.p}" öznesinin farklı zamanları arasından Indefinido çekimi (${verb.indefinido[subj.idx]}) doğrudur.`
-                            ));
-                        });
-                    });
-                });
-                return collectUniqueQuestions(builders, 50);
-            },
-
-            // A2-4: PRETÉRITO PERFECTO (Same-subject tense distractors)
-            'a2-4': () => {
-                const openMarkers = ['Esta semana', 'Hoy', 'Este mes', 'Esta mañana', 'Este año'];
-                const builders = [];
-                SUBJECTS_ALL.forEach((subj) => {
-                    TENSE_VERBS.forEach((verb) => {
-                        openMarkers.forEach((marker) => {
-                            builders.push(() => buildSameSubjectTenseQuestion(
-                                `${marker} ${subj.p.toLowerCase()} _____ (${verb.inf}) ${verb.ctxPast}`,
-                                subj,
-                                verb,
-                                'perfecto',
-                                `"${marker}" henüz kapanmamış zaman dilimidir; "${subj.p}" öznesine göre Pretérito Perfecto (${verb.perfecto[subj.idx]}) seçilir.`
-                            ));
-                        });
-                    });
-                });
-                return collectUniqueQuestions(builders, 50);
-            },
-
-            // A2-5: ALGO / NADA / ALGUIEN / NADIE / ALGÚN / NINGÚN
-            'a2-5': () => {
-                const items = [
-                    ['¿Hay _____ en la oficina ahora mismo?', 'alguien', ['nadie', 'algo', 'algún'], 'Olumlu/soru cümlesinde kişi sorarken "alguien" kullanılır.'],
-                    ['No conozco a _____ en este barrio.', 'nadie', ['alguien', 'ningún', 'nada'], 'Olumsuz cümlede kişi için "nadie" (hiç kimse) kullanılır.'],
-                    ['¿Quieres tomar _____ caliente antes de salir?', 'algo', ['nada', 'alguien', 'algún'], 'Teklif/soru cümlesinde bir şey için "algo" kullanılır.'],
-                    ['Hoy no tengo _____ pendiente en la agenda.', 'nada', ['algo', 'nadie', 'ningún'], 'Olumsuz cümlede nesne için "nada" (hiçbir şey) kullanılır.'],
-                    ['¿Tienes _____ diccionario de español en casa?', 'algún', ['alguno', 'alguna', 'ningún'], 'Eril tekil isim önünde "alguno" kısalarak "algún" olur.'],
-                    ['Aquí no queda _____ asiento libre.', 'ningún', ['ninguno', 'ninguna', 'algún'], 'Olumsuz eril tekil isim önünde "ninguno" kısalarak "ningún" olur.'],
-                    ['No hay _____ duda sobre esa regla.', 'ninguna', ['ningún', 'alguien', 'nada'], '"Duda" dişil tekil isim olduğundan olumsuz sıfat "ninguna" olur.'],
-                    ['¿Conoces a _____ que hable portugués?', 'alguien', ['algo', 'ningún', 'nada'], 'Kişi sorarken "alguien" seçilir.'],
-                    ['En la nevera no queda _____ de leche.', 'nada', ['algo', 'alguien', 'alguna'], 'Olumsuz cümlede "no ... nada" yapısı kullanılır.'],
-                    ['¿Necesitas _____ carpeta nueva para clase?', 'alguna', ['algún', 'alguien', 'nada'], '"Carpeta" dişil tekil olduğu için "alguna" kullanılır.'],
-                    ['No ha venido _____ a la reunión de hoy.', 'nadie', ['alguien', 'algo', 'ningún'], 'Olumsuz özne/nesne konumunda kişi için "nadie" doğrudur.'],
-                    ['No veo _____ problema en cambiar de horario.', 'ningún', ['ninguno', 'ninguna', 'algo'], '"Problema" eril tekil isimdir; önünde "ningún" kullanılır.']
-                ];
-                const templates = [
-                    (it) => it[0],
-                    (it) => `Belirsiz sözcükler: ${it[0]}`,
-                    (it) => `Olumlu / olumsuz uyum — ${it[0]}`
-                ];
-                const builders = [];
-                items.forEach((it) => {
-                    templates.forEach((tpl) => {
-                        builders.push(() => createQ(tpl(it), it[1], it[2], it[3]));
-                    });
-                });
-                return collectUniqueQuestions(builders, 50);
-            },
-
-            // A2-6 (Topic 19): KARMA ZAMANLAR (ZAMAN ZARFLARI ARENASI)
-            'a2-6': () => {
-                const scenarios = [
-                    { marker: 'Ayer', tense: 'indefinido', ctxKey: 'ctxPast', reason: '"Ayer" tamamlanmış geçmiş zamandır; aynı öznenin çekimleri arasından Indefinido seçilir.' },
-                    { marker: 'El año pasado', tense: 'indefinido', ctxKey: 'ctxPast', reason: '"El año pasado" bitmiş geçmiş dönemdir; Indefinido çekimi kullanılır.' },
-                    { marker: 'Esta semana', tense: 'perfecto', ctxKey: 'ctxPast', reason: '"Esta semana" devam eden bir haftayı gösterir; Pretérito Perfecto seçilir.' },
-                    { marker: 'Hoy', tense: 'perfecto', ctxKey: 'ctxPast', reason: '"Hoy" henüz bitmemiş bir günde yaşanan durumu ifade eder; Pretérito Perfecto doğrudur.' },
-                    { marker: 'Todos los días', tense: 'presente', ctxKey: 'ctxNow', reason: '"Todos los días" düzenli alışkanlığı gösterir; Presente de Indicativo kullanılır.' },
-                    { marker: 'Mañana', tense: 'ira', ctxKey: 'ctxFuture', reason: '"Mañana" gelecek zamandır; plan/niyet için Ir + a yapısı seçilir.' },
-                    { marker: 'La próxima semana', tense: 'ira', ctxKey: 'ctxFuture', reason: '"La próxima semana" gelecek dönemi gösterir; Ir + a çekimi doğrudur.' }
-                ];
-                const builders = [];
-                SUBJECTS_ALL.forEach((subj) => {
-                    TENSE_VERBS.forEach((verb) => {
-                        scenarios.forEach((sc) => {
-                            const tail = verb[sc.ctxKey];
-                            const tenseLabel = {
-                                presente: verb.presente[subj.idx],
-                                perfecto: verb.perfecto[subj.idx],
-                                indefinido: verb.indefinido[subj.idx],
-                                ira: verb.ira[subj.idx]
-                            }[sc.tense];
-                            builders.push(() => buildSameSubjectTenseQuestion(
-                                `${sc.marker} ${subj.p.toLowerCase()} _____ (${verb.inf}) ${tail}`,
-                                subj,
-                                verb,
-                                sc.tense,
-                                `${sc.reason} Doğru çekim: "${tenseLabel}".`
-                            ));
-                        });
-                    });
-                });
-                return collectUniqueQuestions(builders, 50);
-            }
-        };
-
-        // ============================================================================
-        // 3. STATE, RENDERING & INTERACTION
-        // ============================================================================
-        let currentTopicId = 'a1-1';
-        let currentQuestions = [];
-        let userState = [];
-
-        document.addEventListener('DOMContentLoaded', () => {
-            renderSidebar();
-            selectTopic('a1-1');
-            lucide.createIcons();
-        });
-
-        function renderSidebar(filterText = '') {
-            const listEl = document.getElementById('topic-list');
-            const query = filterText.toLowerCase().trim();
-
-            const a1Topics = TOPICS.filter((t) => t.level === 'A1' && (t.title.toLowerCase().includes(query) || t.subtitle.toLowerCase().includes(query)));
-            const a2Topics = TOPICS.filter((t) => t.level === 'A2' && (t.title.toLowerCase().includes(query) || t.subtitle.toLowerCase().includes(query)));
-
-            let html = '';
-
-            if (a1Topics.length > 0) {
-                html += `
-                    <div>
-                        <div class="px-3 mb-2 flex items-center justify-between">
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">A1 Temel Konular</span>
-                            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-brand-50 text-brand-600">${a1Topics.length}</span>
-                        </div>
-                        <div class="space-y-1">
-                            ${a1Topics.map((t) => renderTopicButton(t)).join('')}
-                        </div>
-                    </div>
-                `;
-            }
-
-            if (a2Topics.length > 0) {
-                html += `
-                    <div>
-                        <div class="px-3 mb-2 flex items-center justify-between">
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">A2 & Zaman Arenası</span>
-                            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-50 text-amber-700">${a2Topics.length}</span>
-                        </div>
-                        <div class="space-y-1">
-                            ${a2Topics.map((t) => renderTopicButton(t)).join('')}
-                        </div>
-                    </div>
-                `;
-            }
-
-            if (!html) {
-                html = '<div class="text-center py-8 text-sm text-slate-400">Aramanızla eşleşen konu bulunamadı.</div>';
-            }
-
-            listEl.innerHTML = html;
-        }
-
-        function renderTopicButton(topic) {
-            const isActive = topic.id === currentTopicId;
-            return `
-                <button onclick="selectTopic('${topic.id}')" class="w-full text-left px-3 py-2.5 rounded-xl transition-all flex items-start gap-2.5 group cursor-pointer ${
-                    isActive
-                        ? 'bg-brand-600 text-white shadow-sm shadow-brand-600/20'
-                        : 'text-slate-700 hover:bg-slate-100/80'
-                }">
-                    <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ${
-                        isActive
-                            ? 'bg-white/20 text-white'
-                            : 'bg-slate-100 text-slate-500 group-hover:bg-white group-hover:text-brand-600'
-                    }">
-                        ${topic.number}
-                    </span>
-                    <div class="min-w-0 flex-1">
-                        <div class="text-xs sm:text-[13px] font-semibold leading-snug truncate">${topic.title}</div>
-                        <div class="text-[11px] truncate mt-0.5 ${isActive ? 'text-brand-100' : 'text-slate-400'}">${topic.subtitle}</div>
-                    </div>
-                </button>
-            `;
-        }
-
-        function filterTopics(val) {
-            renderSidebar(val);
-        }
-
-        function selectTopic(topicId) {
-            currentTopicId = topicId;
-            const topic = TOPICS.find((t) => t.id === topicId);
-            if (!topic) return;
-
-            const badge = document.getElementById('current-level-badge');
-            badge.textContent = topic.level;
-            badge.className = topic.level === 'A1'
-                ? 'px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider rounded-md bg-brand-100 text-brand-700'
-                : 'px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider rounded-md bg-amber-100 text-amber-800';
-
-            document.getElementById('current-topic-title').textContent = `${topic.number}. ${topic.title}`;
-            document.getElementById('topic-description').textContent = topic.desc;
-
-            renderSidebar(document.getElementById('topic-search').value);
-
-            const sidebar = document.getElementById('sidebar');
-            if (!sidebar.classList.contains('-translate-x-full') && window.innerWidth < 1024) {
-                toggleSidebar();
-            }
-
-            generateAndRenderQuestions();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function refreshCurrentQuiz() {
-            const icon = document.getElementById('refresh-icon');
-            icon.classList.remove('spin-once');
-            void icon.offsetWidth;
-            icon.classList.add('spin-once');
-
-            generateAndRenderQuestions();
-            showToast('50 yeni soru üretildi ve karıştırıldı!');
-        }
-
-        function generateAndRenderQuestions() {
-            const generator = GENERATORS[currentTopicId];
-            const rawQuestions = generator ? generator() : [];
-            currentQuestions = rawQuestions.slice(0, 50);
-            userState = currentQuestions.map(() => ({ selected: null, revealed: false }));
-
-            updateScoreBoard();
-            renderQuestions();
-        }
-
-        function renderQuestions() {
-            const container = document.getElementById('questions-container');
-            const letters = ['A', 'B', 'C', 'D'];
-
-            container.innerHTML = currentQuestions.map((qObj, qIdx) => {
-                const state = userState[qIdx];
-                const isAnswered = state.selected !== null || state.revealed;
-
-                return `
-                    <article id="q-card-${qIdx}" onclick="updateActiveQuestionCounter(${qIdx})" class="question-card bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-xs transition-all hover:border-slate-300/90" style="animation-delay: ${Math.min(qIdx * 12, 240)}ms">
-                        <div class="flex items-start justify-between gap-3 mb-4">
-                            <div class="flex items-start gap-3">
-                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-display font-bold text-xs shrink-0 mt-0.5">
-                                    Soru ${qIdx + 1}
-                                </span>
-                                <h3 class="text-base sm:text-[17px] font-semibold text-slate-900 leading-snug">
-                                    ${qObj.q}
-                                </h3>
-                            </div>
-
-                            <button
-                                onclick="event.stopPropagation(); revealAnswer(${qIdx})"
-                                id="reveal-btn-${qIdx}"
-                                class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                                    isAnswered
-                                        ? 'bg-slate-100 text-slate-400 cursor-default'
-                                        : 'bg-amber-50 text-amber-700 hover:bg-amber-100 border border-amber-200/70 active:scale-95'
-                                }"
-                                ${isAnswered ? 'disabled' : ''}
-                            >
-                                <i data-lucide="eye" class="w-3.5 h-3.5"></i>
-                                <span>Cevabı Gör</span>
-                            </button>
-                        </div>
-
-                        <div id="options-${qIdx}" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                            ${qObj.options.map((optText, optIdx) => `
-                                <button
-                                    onclick="event.stopPropagation(); selectOption(${qIdx}, ${optIdx})"
-                                    id="opt-${qIdx}-${optIdx}"
-                                    class="option-btn w-full text-left p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-brand-50/50 hover:border-brand-300 transition-all flex items-center gap-3 cursor-pointer group"
-                                >
-                                    <span class="opt-letter w-7 h-7 rounded-lg bg-white border border-slate-200 text-slate-600 font-bold text-xs flex items-center justify-center shrink-0 group-hover:border-brand-400 group-hover:text-brand-600 transition-colors">
-                                        ${letters[optIdx]}
-                                    </span>
-                                    <span class="text-sm font-medium text-slate-800">${optText}</span>
-                                </button>
-                            `).join('')}
-                        </div>
-
-                        <div id="exp-${qIdx}" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed flex items-start gap-2.5">
-                            <i data-lucide="info" class="w-4 h-4 shrink-0 mt-0.5"></i>
-                            <div>
-                                <span class="font-bold block mb-0.5" id="exp-title-${qIdx}">Açıklama</span>
-                                <span id="exp-text-${qIdx}">${qObj.explanation}</span>
-                            </div>
-                        </div>
-                    </article>
-                `;
-            }).join('');
-
-            lucide.createIcons();
-        }
-
-        function updateActiveQuestionCounter(qIdx) {
-            const badge = document.getElementById('question-counter-badge');
-            if (badge) {
-                badge.textContent = `Soru ${qIdx + 1} / 50`;
-            }
-        }
-
-        function selectOption(qIdx, optIdx) {
-            const state = userState[qIdx];
-            if (!state || state.selected !== null || state.revealed) return;
-            state.selected = optIdx;
-            updateActiveQuestionCounter(qIdx);
-            applyQuestionFeedback(qIdx);
-            updateScoreBoard();
-        }
-
-        function revealAnswer(qIdx) {
-            const state = userState[qIdx];
-            if (!state || state.selected !== null || state.revealed) return;
-            state.revealed = true;
-            updateActiveQuestionCounter(qIdx);
-            applyQuestionFeedback(qIdx);
-            updateScoreBoard();
-        }
-
-        function applyQuestionFeedback(qIdx) {
-            const qObj = currentQuestions[qIdx];
-            const state = userState[qIdx];
-            const correctIdx = qObj.answer;
-
-            for (let i = 0; i < 4; i++) {
-                const btn = document.getElementById(`opt-${qIdx}-${i}`);
-                const letterSpan = btn.querySelector('.opt-letter');
-                btn.disabled = true;
-                btn.classList.remove('hover:bg-brand-50/50', 'hover:border-brand-300', 'cursor-pointer', 'bg-slate-50/50');
-                btn.classList.add('cursor-default');
-
-                if (i === correctIdx) {
-                    btn.classList.add('bg-emerald-50', 'border-emerald-500', 'ring-1', 'ring-emerald-500');
-                    letterSpan.classList.remove('bg-white', 'border-slate-200', 'text-slate-600');
-                    letterSpan.classList.add('bg-emerald-600', 'border-emerald-600', 'text-white');
-                } else if (state.selected === i && i !== correctIdx) {
-                    btn.classList.add('bg-rose-50', 'border-rose-500', 'ring-1', 'ring-rose-500');
-                    letterSpan.classList.remove('bg-white', 'border-slate-200', 'text-slate-600');
-                    letterSpan.classList.add('bg-rose-600', 'border-rose-600', 'text-white');
-                } else {
-                    btn.classList.add('opacity-55', 'bg-slate-50');
-                }
-            }
-
-            const revealBtn = document.getElementById(`reveal-btn-${qIdx}`);
-            revealBtn.disabled = true;
-            revealBtn.className = 'shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-400 cursor-default';
-
-            const expBox = document.getElementById(`exp-${qIdx}`);
-            const expTitle = document.getElementById(`exp-title-${qIdx}`);
-            expBox.classList.remove('hidden');
-
-            if (state.revealed) {
-                expBox.classList.add('bg-amber-50/90', 'text-amber-900', 'border', 'border-amber-200');
-                expTitle.textContent = `Doğru Cevap: ${['A', 'B', 'C', 'D'][correctIdx]} (${qObj.options[correctIdx]})`;
-            } else if (state.selected === correctIdx) {
-                expBox.classList.add('bg-emerald-50/90', 'text-emerald-900', 'border', 'border-emerald-200');
-                expTitle.textContent = 'Doğru Cevap';
-            } else {
-                expBox.classList.add('bg-rose-50/90', 'text-rose-900', 'border', 'border-rose-200');
-                expTitle.textContent = `Yanlış Cevap — Doğrusu: ${['A', 'B', 'C', 'D'][correctIdx]} (${qObj.options[correctIdx]})`;
-            }
-        }
-
-        function updateScoreBoard() {
-            let correctCount = 0;
-            let wrongCount = 0;
-            let answeredOrRevealed = 0;
-
-            userState.forEach((st, idx) => {
-                if (st.selected !== null) {
-                    answeredOrRevealed++;
-                    if (st.selected === currentQuestions[idx].answer) {
-                        correctCount++;
-                    } else {
-                        wrongCount++;
-                    }
-                } else if (st.revealed) {
-                    answeredOrRevealed++;
-                }
-            });
-
-            const emptyCount = 50 - answeredOrRevealed;
-            const percent = Math.round((answeredOrRevealed / 50) * 100);
-            const nextQuestionNumber = Math.min(answeredOrRevealed + 1, 50);
-
-            document.getElementById('question-counter-badge').textContent = `Soru ${nextQuestionNumber} / 50`;
-            document.getElementById('score-correct').textContent = correctCount;
-            document.getElementById('score-wrong').textContent = wrongCount;
-            document.getElementById('score-empty').textContent = emptyCount;
-            document.getElementById('progress-bar').style.width = `${percent}%`;
-            document.getElementById('progress-percent').textContent = `%${percent}`;
-        }
-
-        function nextTopic() {
-            const idx = TOPICS.findIndex((t) => t.id === currentTopicId);
-            const nextIdx = (idx + 1) % TOPICS.length;
-            selectTopic(TOPICS[nextIdx].id);
-        }
-
-        function toggleSidebar() {
-            const sidebar = document.getElementById('sidebar');
-            const backdrop = document.getElementById('mobile-backdrop');
-            sidebar.classList.toggle('-translate-x-full');
-            backdrop.classList.toggle('hidden');
-        }
-
-        let toastTimer;
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-text').textContent = msg;
-            toast.classList.remove('translate-y-20', 'opacity-0');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                toast.classList.add('translate-y-20', 'opacity-0');
-            }, 2600);
-        }
-    </script>
-</body>
-</html>
-```
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>İspanyolca A1–A2 Testleri</title>
+<style>
+:root{--bg:#fdfcf9;--card:#ffffff;--tx:#232733;--mu:#6b7080;--bd:#ebe7de;--ac:#d2492e;--ok:#1f8f4e;--okb:#e8f7ee;--no:#c0392b;--nob:#fdecea;--exb:#fff6e8;--op:#faf8f3;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:25;display:flex;align-items:center;gap:12px;padding:12px 20px;background:var(--bg);border-bottom:1px solid var(--bd)}
+header b{flex:1;font-size:18px;letter-spacing:-.01em}
+button{font:inherit;color:inherit;cursor:pointer}
+.ib{border:1px solid var(--bd);background:var(--card);border-radius:10px;padding:7px 14px;display:flex;gap:6px;align-items:center}
+.ib:hover{border-color:var(--ac)}
+.ib span{display:inline-block}.sp{animation:r .5s}@keyframes r{to{transform:rotate(360deg)}}
+#mb{display:none}
+.wrap{display:flex;gap:28px;max-width:1080px;margin:0 auto;padding:20px}
+nav{width:250px;flex:none;position:sticky;top:calc(76px + env(safe-area-inset-top,0px));align-self:flex-start;max-height:calc(100vh - 100px);overflow:auto}
+nav h3{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mu);margin:14px 12px 6px}
+nav h3:first-child{margin-top:0}
+nav button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 12px;border-radius:8px;color:var(--mu);font-size:15px}
+nav button:hover{color:var(--tx)}
+nav button.on{background:var(--card);color:var(--tx);font-weight:600;box-shadow:0 0 0 1px var(--bd)}
+main{flex:1;min-width:0;max-width:720px}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:var(--ac);border:1px solid var(--ac);border-radius:99px;padding:1px 10px}
+h1{margin:8px 0 4px;font-size:28px;letter-spacing:-.02em;line-height:1.2}
+.d{margin:0 0 14px;color:var(--mu)}
+.sc{font-size:14px;color:var(--mu);margin-bottom:18px;padding:10px 14px;background:var(--card);border:1px solid var(--bd);border-radius:10px}
+.sc b.ok{color:var(--ok)}.sc b.no{color:var(--no)}
+.q{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px 18px;margin-bottom:12px;box-shadow:0 1px 2px rgba(60,50,30,.05)}
+.t{font-size:17px;margin-bottom:8px}.n{color:var(--mu);font-size:13px;margin-right:8px}
+small{color:var(--mu)}
+.op{display:block;width:100%;text-align:left;padding:10px 14px;margin:6px 0;border:1px solid var(--bd);background:var(--op);border-radius:10px}
+.op:hover:not(:disabled){border-color:var(--ac)}
+.op.ok{border-color:var(--ok);background:var(--okb)}
+.op.no{border-color:var(--no);background:var(--nob)}
+.op:disabled{cursor:default;color:var(--tx)}
+.fb{font-size:14px;margin-top:8px}
+.ex{margin-top:10px;padding:10px 14px;background:var(--exb);border-left:3px solid var(--ac);border-radius:8px;font-size:14px}
+.ex p{margin:6px 0 0}.ex .rl{color:var(--mu)}
+.sh{border:0;background:none;color:var(--mu);font-size:14px;padding:4px 0;text-decoration:underline}
+.stk{position:sticky;top:calc(64px + env(safe-area-inset-top,0px));z-index:20;background:var(--bg);padding:8px 0 10px;margin-bottom:6px;box-shadow:0 8px 12px -8px rgba(60,50,30,.2)}.stk .sc{margin-bottom:0}
+@media(max-width:820px){.stk h1{font-size:20px;margin:4px 0 2px}.stk .d{font-size:13px;margin:0 0 8px}.stk .tabs{margin-bottom:8px}}
+html{scroll-padding-top:calc(300px + env(safe-area-inset-top,0px))}
+.sec{font-size:12px;color:var(--mu);margin-left:8px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.tb{border:1px solid var(--bd);background:var(--card);border-radius:99px;padding:6px 14px;font-size:14px}
+.tb.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.sr{display:flex;gap:4px 14px;flex-wrap:wrap;align-items:center}.sr .pc{margin-left:auto;font-weight:700;color:var(--tx)}
+.sr .ok{color:var(--ok)}.sr .no{color:var(--no)}
+.bar{display:flex;height:6px;background:var(--bd);border-radius:9px;overflow:hidden;margin-top:8px}.bar i{background:var(--ok);display:block}.bar i.r{background:var(--no)}
+.ac{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.ab{border:1px solid var(--bd);background:var(--op);border-radius:8px;min-width:34px;padding:3px 8px}
+.in{flex:1;min-width:0;font:inherit;padding:9px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--op);color:var(--tx)}
+.in:focus{outline:2px solid var(--ac);outline-offset:-1px}.in.ok{border-color:var(--ok);background:var(--okb)}.in.no{border-color:var(--no);background:var(--nob)}.in.am{border-color:#d9a21b;background:#fff7dc}
+.wr{display:flex;gap:8px;align-items:center;margin:6px 0}.wr label{width:100px;flex:none;font-size:14px;color:var(--mu)}
+.ans{font-size:13px;color:var(--ok);white-space:nowrap}
+.ck{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 16px;margin-top:6px}
+nav h4{font-size:13px;font-weight:700;margin:14px 12px 4px}nav button.sub{padding-left:22px;font-size:14px}
+@media(max-width:820px){#mb{display:flex}.wrap{padding:14px}h1{font-size:23px}
+nav{position:fixed;z-index:40;left:0;top:0;bottom:0;max-height:none;height:100dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;width:274px;background:var(--card);padding:calc(16px + env(safe-area-inset-top,0px)) 12px calc(32px + env(safe-area-inset-bottom,0px));transform:translateX(-105%);transition:transform .2s;box-shadow:4px 0 24px rgba(0,0,0,.14)}
+body.open nav{transform:none}body.open{overflow:hidden}}
+</style></head>
+<body>
+<header><button id="mb" class="ib" aria-label="Menü">☰</button><b>¡Hola! Español A1–A2</b><button id="rf" class="ib"><span>↻</span> Yenile</button></header>
+<div class="wrap"><nav id="nav"></nav><main id="main"></main></div>
+<script>
+const $=s=>document.querySelector(s),R=n=>Math.floor(Math.random()*n),P=a=>a[R(a.length)],U=a=>[...new Set(a)],
+S=a=>{a=[...a];for(let i=a.length;i>1;){const j=R(i--);[a[i],a[j]]=[a[j],a[i]]}return a},
+cap=s=>s[0].toUpperCase()+s.slice(1),
+mk=(t,c,d,e)=>{const o=S([c,...S(U(d).filter(x=>x!=c)).slice(0,3)]);return{t,o,a:o.indexOf(c),e}},
+pz=s=>Object.fromEntries(s.split(";").map(x=>{const[a,b]=x.split(":");return[a,b.split(",")]})),
+kv=s=>Object.fromEntries(s.split(",").map(x=>x.split("=")));
+const SJ=[["Yo"],["Tú"],["Él","Ella","Ana","Carlos","Mi madre","El profesor","Mi amigo"],["Nosotros","Mi familia y yo","Ana y yo","Mis amigos y yo"],["Vosotros","Vosotras","Pedro y tú","Tú y Ana"],["Ellos","Ellas","Los niños","Mis amigos","Ana y Luis","Los profesores"]];
+const PR=new Proxy(SJ,{get:(t,k)=>typeof k=="string"&&/^\d$/.test(k)?P(t[k]):t[k]});
+const M=kv("hablar=konuşmak,comer=yemek,vivir=yaşamak,trabajar=çalışmak,estudiar=ders çalışmak,beber=içmek,escribir=yazmak,abrir=açmak,cantar=şarkı söylemek,bailar=dans etmek,comprar=satın almak,vender=satmak,aprender=öğrenmek,correr=koşmak,viajar=seyahat etmek,escuchar=dinlemek,mirar=bakmak,llamar=aramak,cocinar=yemek pişirmek,necesitar=ihtiyaç duymak,esperar=beklemek,usar=kullanmak,limpiar=temizlemek,subir=çıkmak,buscar=aramak,llegar=varmak,empezar=başlamak,sacar=çıkarmak,pagar=ödemek,tocar=çalmak,almorzar=öğle yemeği yemek,practicar=pratik yapmak,ser=olmak,estar=bulunmak,ir=gitmek,tener=sahip olmak,hacer=yapmak,querer=istemek,poder=-ebilmek,dormir=uyumak,pedir=istemek,venir=gelmek,decir=söylemek,salir=çıkmak,poner=koymak,ver=görmek,saber=bilmek,dar=vermek,jugar=oynamak,pensar=düşünmek,volver=dönmek,seguir=devam etmek,leer=okumak,traer=getirmek,romper=kırmak,morir=ölmek,cubrir=örtmek,descubrir=keşfetmek,resolver=çözmek,creer=inanmak,oír=duymak,levantarse=kalkmak,ducharse=duş almak,llamarse=adı olmak,acostarse=yatmak,despertarse=uyanmak,vestirse=giyinmek,sentarse=oturmak,lavarse=yıkanmak,afeitarse=tıraş olmak,acabar=bitirmek,caminar=yürümek,cenar=akşam yemeği yemek,desayunar=kahvaltı etmek,ayudar=yardım etmek,cambiar=değiştirmek,contestar=cevap vermek,dibujar=çizmek,entrar=girmek,explicar=açıklamak,lavar=yıkamak,llevar=götürmek,mandar=göndermek,nadar=yüzmek,olvidar=unutmak,preguntar=sormak,preparar=hazırlamak,terminar=bitirmek,tomar=almak / içmek,visitar=ziyaret etmek,ganar=kazanmak,pasar=geçmek,compartir=paylaşmak,decidir=karar vermek,recibir=almak (teslim),meter=sokmak,prometer=söz vermek,responder=cevaplamak,sufrir=acı çekmek,permitir=izin vermek,discutir=tartışmak,asistir=katılmak");
+const mn=v=>M[v]?" – "+M[v]:"";
+const NO="libro m,casa f,mesa f,coche m,perro m,gato m,ciudad f,problema m,idea f,pregunta f,día m,mapa m,lápiz m,tren m,flor f,silla f,ventana f,ordenador m,mujer f,hombre m,niño m,profesor m,clase f,escuela f,calle f,parque m,tienda f,amigo m,mes m,papel m,animal m,color m,árbol m,bolígrafo m,cuaderno m,playa f".split(",").map(x=>x.split(" "));
+NO.push(..."puerta f,cama f,cocina f,baño m,camisa f,zapato m,falda f,sombrero m,bolsa f,reloj m,llave f,teléfono m,radio f,cámara f,foto f,moto f,bicicleta f,barco m,plaza f,museo m,hospital m,banco m,biblioteca f,restaurante m,hotel m,cine m,piso m,cuarto m,pared f,techo m,suelo m,cosa f,persona f,trabajo m,empresa f,oficina f,jefe m,vecino m,hermano m,hermana f,hijo m,hija f,padre m,madre f,tío m,tía f,primo m,fiesta f,regalo m,viaje m,maleta f,película f,música f,deporte m,partido m,equipo m,juego m,revista f,periódico m,carta f,palabra f,nombre m,número m,hora f,minuto m,semana f,año m,noche f,tarde f,verano m,invierno m,otoño m,primavera f,lluvia f,sol m,luna f,cielo m,mar m,río m,montaña f,isla f,campo m,pueblo m,mundo m,lengua f,idioma m,tema m,respuesta f,error m,dinero m,precio m,cuenta f,tarjeta f,comida f,cena f,desayuno m,almuerzo m,leche f,fruta f,verdura f,carne f,pescado m,huevo m,queso m,sopa f,ensalada f,postre m,helado m".split(",").map(x=>x.split(" ")));
+const plr=w=>/[aeiou]$/.test(w)?w+"s":w.endsWith("z")?w.slice(0,-1)+"ces":w+"es";
+/* conjugation engine */
+const EN={pr:{ar:"o,as,a,amos,áis,an",er:"o,es,e,emos,éis,en",ir:"o,es,e,imos,ís,en"},in:{ar:"é,aste,ó,amos,asteis,aron",er:"í,iste,ió,imos,isteis,ieron"},im:{ar:"aba,abas,aba,ábamos,abais,aban",er:"ía,ías,ía,íamos,íais,ían"}};
+function reg(v,t){v=v.replace(/se$/,"");const y=v.slice(-2),s=v.slice(0,-2),k=y=="ar"?"ar":y=="ir"&&t=="pr"?"ir":"er",f=EN[t][k].split(",").map(e=>s+e);if(t=="in"&&k=="ar"){const l=s.slice(-1);f[0]=s.slice(0,-1)+({c:"qu",g:"gu",z:"c"}[l]||l)+"é"}return f}
+const st6=(s,j)=>[s+"e",s+"iste",s+"o",s+"imos",s+"isteis",s+(j?"eron":"ieron")];
+const IN=pz("ser:fui,fuiste,fue,fuimos,fuisteis,fueron;dar:di,diste,dio,dimos,disteis,dieron;ver:vi,viste,vio,vimos,visteis,vieron;hacer:hice,hiciste,hizo,hicimos,hicisteis,hicieron;pedir:pedí,pediste,pidió,pedimos,pedisteis,pidieron;dormir:dormí,dormiste,durmió,dormimos,dormisteis,durmieron;leer:leí,leíste,leyó,leímos,leísteis,leyeron;seguir:seguí,seguiste,siguió,seguimos,seguisteis,siguieron");
+IN.ir=IN.ser;
+"estar:estuv,tener:tuv,poder:pud,poner:pus,venir:vin,querer:quis,saber:sup".split(",").forEach(x=>{const[a,b]=x.split(":");IN[a]=st6(b)});
+"decir:dij,traer:traj".split(",").forEach(x=>{const[a,b]=x.split(":");IN[a]=st6(b,1)});
+const IR={in:IN,im:pz("ser:era,eras,era,éramos,erais,eran;ir:iba,ibas,iba,íbamos,ibais,iban;ver:veía,veías,veía,veíamos,veíais,veían"),
+pr:pz("ser:soy,eres,es,somos,sois,son;estar:estoy,estás,está,estamos,estáis,están;ir:voy,vas,va,vamos,vais,van;tener:tengo,tienes,tiene,tenemos,tenéis,tienen;hacer:hago,haces,hace,hacemos,hacéis,hacen;querer:quiero,quieres,quiere,queremos,queréis,quieren;poder:puedo,puedes,puede,podemos,podéis,pueden;dormir:duermo,duermes,duerme,dormimos,dormís,duermen;pedir:pido,pides,pide,pedimos,pedís,piden;venir:vengo,vienes,viene,venimos,venís,vienen;decir:digo,dices,dice,decimos,decís,dicen;salir:salgo,sales,sale,salimos,salís,salen;poner:pongo,pones,pone,ponemos,ponéis,ponen;ver:veo,ves,ve,vemos,veis,ven;saber:sé,sabes,sabe,sabemos,sabéis,saben;dar:doy,das,da,damos,dais,dan;jugar:juego,juegas,juega,jugamos,jugáis,juegan;pensar:pienso,piensas,piensa,pensamos,pensáis,piensan;volver:vuelvo,vuelves,vuelve,volvemos,volvéis,vuelven;empezar:empiezo,empiezas,empieza,empezamos,empezáis,empiezan;despertarse:despierto,despiertas,despierta,despertamos,despertáis,despiertan;acostarse:acuesto,acuestas,acuesta,acostamos,acostáis,acuestan;vestirse:visto,vistes,viste,vestimos,vestís,visten;sentarse:siento,sientas,sienta,sentamos,sentáis,sientan")};
+const C=(v,t)=>IR[t][v]||reg(v,t);
+const RA="hablar comer vivir trabajar estudiar beber escribir abrir cantar bailar comprar vender aprender correr viajar escuchar mirar llamar cocinar necesitar esperar usar limpiar subir caminar cenar desayunar ayudar cambiar contestar dibujar entrar explicar lavar llevar mandar nadar olvidar preguntar preparar terminar tomar visitar ganar pasar compartir decidir recibir meter prometer responder sufrir permitir discutir asistir".split(" "),
+SP="buscar llegar empezar sacar pagar tocar almorzar practicar jugar".split(" "),
+RFL="levantarse ducharse llamarse acostarse despertarse vestirse sentarse lavarse afeitarse".split(" "),
+PI=kv("hacer=hecho,decir=dicho,ver=visto,poner=puesto,escribir=escrito,abrir=abierto,volver=vuelto,romper=roto,morir=muerto,cubrir=cubierto,descubrir=descubierto,resolver=resuelto"),
+GE=kv("ir=yendo,pedir=pidiendo,decir=diciendo,seguir=siguiendo,venir=viniendo,dormir=durmiendo,morir=muriendo,ver=viendo");
+const g=v=>{const s=v.slice(0,-2);return GE[v]||(v.endsWith("ar")?s+"ando":/[aeo]$/.test(s)?s+"yendo":s+"iendo")},
+pp=v=>{const s=v.slice(0,-2);return PI[v]||(v.endsWith("ar")?s+"ado":/[aeo]$/.test(s)?s+"ído":s+"ido")},
+wp=v=>{const s=v.slice(0,-2),a=v.endsWith("ar");return PI[v]?s+(a?"ado":"ido"):s+(a?"ido":"ado")};
+const PV=RA.concat(Object.keys(PI),["leer","traer","creer","oír"]),
+GV=RA.concat("leer,creer,traer,oír,ir,pedir,decir,seguir,dormir,venir,ver,morir".split(",")),
+IA=RA.concat("hacer,salir,venir,ver,dormir,ir".split(",")),
+IRPV=Object.keys(IR.pr).filter(v=>!/se$/.test(v));
+/* question generators (e = açıklama) */
+const TZ={pr:"Presente",in:"Indefinido",im:"Imperfecto"};
+const cjE=(v,t,p,f)=>{const b=v.replace(/se$/,""),s=b.slice(0,-2);return `${PR[p]} öznesi için <b>${b}</b> fiilinin ${TZ[t]} çekimi <b>${f[p]}</b> olur. `+(IR[t][v]?"Bu fiil bu zamanda düzensizdir, çekimi ezberlenmelidir.":f[p].startsWith(s)?`Düzenli fiil: kök <b>${s}-</b> + ek <b>-${f[p].slice(s.length)}</b>.`:"Düzenli fiil; yazım kuralı gereği kökte ses korunur (c→qu, g→gu, z→c).")};
+const cj=(L,t)=>()=>{const v=PU(L),p=R(6),f=C(v,t);return mk(`${PR[p]} <b>____</b> (${v}${mn(v)})`,f[p],f.filter((_,i)=>i!=p),cjE(v,t,p,f))};
+const H=["he","has","ha","hemos","habéis","han"];
+const pf=()=>{const v=PU(PV),p=R(6),s=pp(v);return mk(`${PR[p]} <b>____</b> (${v}${mn(v)})`,H[p]+" "+s,[H[(p+1)%6]+" "+s,H[(p+3)%6]+" "+s,H[p]+" "+wp(v)],`Pretérito perfecto = haber (${PR[p]} için <b>${H[p]}</b>) + participio. ${v} fiilinin participio hali <b>${s}</b>${PI[v]?" (düzensiz)":v.endsWith("ar")?" (-ar → -ado)":" (-er/-ir → -ido)"}.`)};
+const ia=()=>{const v=PU(IA),p=R(6),f=C("ir","pr");return mk(`${PR[p]} <b>____</b> (${v}${mn(v)})`,`${f[p]} a ${v}`,[`${f[(p+1)%6]} a ${v}`,`${f[(p+3)%6]} a ${v}`,`${f[p]} ${v}`,`${f[p]} a ${g(v)}`],`Yakın gelecek: ir çekilir (${PR[p]} için <b>${f[p]}</b>) + <b>a</b> + mastar (<b>${v}</b>). “a” unutulmamalı ve fiil çekilmemelidir.`)};
+const ab=()=>{const v=PU(IA),p=R(6),f=C("acabar","pr");return mk(`${PR[p]} <b>____</b> (${v}${mn(v)}) <small>[az önce]</small>`,`${f[p]} de ${v}`,[`${f[(p+1)%6]} de ${v}`,`${f[(p+3)%6]} de ${v}`,`${f[p]} ${v}`,`${f[p]} a ${v}`],`Yakın geçmiş: acabar çekilir (${PR[p]} için <b>${f[p]}</b>) + <b>de</b> + mastar. “a” değil “de” kullanılır (ir a ile karıştırma).`)};
+const ge=()=>{const v=PU(GV),p=R(6),E=C("estar","pr"),s=v.slice(0,-2),w=v.endsWith("ar")?s+"iendo":(GE[v]||/[aeo]$/.test(s)?s+"iendo":s+"ando");return mk(`${PR[p]} <b>____</b> (${v}${mn(v)}) <small>[şu an]</small>`,`${E[p]} ${g(v)}`,[`${E[(p+1)%6]} ${g(v)}`,`${E[(p+4)%6]} ${g(v)}`,`${E[p]} ${w}`],`Şu an yapılan eylem: estar çekilir (${PR[p]} için <b>${E[p]}</b>) + gerundio. ${v} → <b>${g(v)}</b> (${GE[v]?"düzensiz":v.endsWith("ar")?"-ar → -ando":/[aeo]$/.test(s)?"ünlüden sonra -iendo → -yendo":"-er/-ir → -iendo"}).`)};
+const RF=["me","te","se","nos","os","se"];
+const rq=()=>{const v=PU(RFL),p=R(6),b=C(v,"pr"),f=b.map((x,i)=>RF[i]+" "+x);return mk(`${PR[p]} <b>____</b> (${v}${mn(v)})`,f[p],[f[(p+1)%6],f[(p+3)%6],RF[(p+1)%6]+" "+b[p],f[(p+4)%6]],`Dönüşlü fiilde zamir özneye uyar (${PR[p]} → <b>${RF[p]}</b>) ve çekimli fiilin önüne gelir: <b>${f[p]}</b>.${IR.pr[v]?" Bu fiilde ayrıca kök değişimi vardır.":""}`)};
+const SER="estudiante,de Turquía,de España,amable,joven,inteligente,fuerte,responsable,importante,turista,optimista,grande,de Italia,de Alemania,de México,de Colombia,de Argentina,de Perú".split(","),
+EST="en casa,en el parque,en clase,en Madrid,en la playa,aquí,allí,bien,mal,de vacaciones,en el trabajo,en la oficina,en la cocina,en el baño,en el cine,en la escuela,en la biblioteca,en el banco,en la calle,en el hospital,en la tienda,en la estación,en el aeropuerto,en el restaurante".split(","),
+TEN="hambre,sed,sueño,frío,calor,miedo,prisa,razón,un perro,dos hermanos,veinte años,un coche,mucha hambre,mucho frío,mucho calor,mucho sueño,treinta años,una casa,tres hijos,un hermano,una hermana,mucho trabajo,tiempo,dinero".split(",");
+const SR={ser:"Ser; kimlik, meslek, uyruk, köken ve kalıcı özellikler için kullanılır.",estar:"Estar; yer ve geçici durum/duygu için kullanılır.",tener:"Tener; sahip olma, yaş ve hambre, sed, frío, calor gibi durumlar için kullanılır (Türkçede “aç olmak”, İspanyolca’da “açlığa sahip olmak”)."};
+const sv=(L,v,o)=>()=>{const p=R(6),f=C(v,"pr"),x=C(o,"pr"),it=PU(L);return mk(`${PR[p]} <b>____</b> ${it}.`,f[p],[x[p],f[(p+1)%6],x[(p+2)%6],f[(p+3)%6]],`${PR[p]} öznesiyle ${v} fiili <b>${f[p]}</b> olur. ${SR[v]}`)};
+const sve=()=>R(2)?sv(SER,"ser","estar")():sv(EST,"estar","ser")();
+const PL=["en la casa","en mi clase","en el parque","en la ciudad","en el centro","en la oficina"];
+const hy=()=>{const[w,g]=PU(NO),pl=R(2),a=R(2),m=g=="m",ar=a?(pl?(m?"unos":"unas"):(m?"un":"una")):(pl?(m?"los":"las"):(m?"el":"la")),n=pl?plr(w):w,pc=P(PL);return mk(a?`${cap(pc)} <b>____</b> ${ar} ${n}.`:`${cap(ar)} ${n} <b>____</b> ${pc}.`,a?"hay":pl?"están":"está",["hay","está","están","es"],a?`Belirsiz tanımlık (${ar}) ile bir şeyin <b>varlığı</b> bildirilir: <b>hay</b> (tekil ve çoğulda aynıdır).`:`Belirli tanımlık (${ar}) ile bilinen bir şeyin <b>yeri</b> söylenir: estar kullanılır, ${pl?"çoğul → <b>están</b>":"tekil → <b>está</b>"}.`)};
+const ART=[["el","la","los","las"],["un","una","unos","unas"]],LB=["belirli","belirsiz"];
+const ar=()=>{const[w,g]=PU(NO),d=R(2),pl=R(2),an=ART[d][pl*2+(g=="f"?1:0)];return mk(`<b>____</b> ${pl?plr(w):w} <small>(${LB[d]}, ${pl?"çoğul":"tekil"})</small>`,an,ART[d],`<b>${w}</b> ${g=="m"?"eril (m)":"dişil (f)"} bir isimdir. ${LB[d]} ${pl?"çoğul":"tekil"} tanımlık: <b>${an}</b>.`)};
+const pqE=(w,p)=>`<b>${w}</b> → <b>${p}</b>. `+(w.endsWith("z")?"-z ile biten isimlerde z → c olur ve -es eklenir (lápiz → lápices).":/[aeiou]$/.test(w)?"Ünlüyle biten isimlere -s eklenir.":"Ünsüzle biten isimlere -es eklenir.");
+const pq=()=>{const[w]=PU(NO),p=plr(w);return R(2)?mk(`Çoğul hali: <b>${w}</b>`,p,[w+"s",w+"es",w,w.slice(0,-1)+"s",w.slice(0,-1)+"es",w+"as"],pqE(w,p)):mk(`Tekil hali: <b>${p}</b>`,w,[p.slice(0,-2),p.slice(0,-1)+"e",w+"e",w+"es",w+"s"],pqE(w,p))};
+const PO=(p,g,pl)=>["mi","tu","su","nuestr","vuestr","su"][p]+(p==3||p==4?(g=="m"?"o":"a"):"")+(pl?"s":"");
+const ps=()=>{const[w,g]=PU(NO),p=R(6),pl=R(2);return mk(`(${["yo","tú","él / ella","nosotros","vosotros","ellos"][p]}) <b>____</b> ${pl?plr(w):w}`,PO(p,g,pl),[0,1,2,3,4,5].map(i=>PO(i,g,pl)).concat(PO(p,g,!pl),PO(p,g=="m"?"f":"m",pl)),`Sahip “${["yo","tú","él / ella","nosotros","vosotros","ellos"][p]}” olduğu için <b>${PO(p,g,pl)}</b>. İyelik sıfatı sahibe değil, sahip olunan isme uyar: ${pl?"isim çoğul olduğu için -s alır":"isim tekil"}${p==3||p==4?`; nuestro/vuestro ayrıca ismin cinsiyetine uyar (${g=="m"?"eril → -o":"dişil → -a"})`:""}.`)};
+const DM=[["este","esta","estos","estas"],["ese","esa","esos","esas"],["aquel","aquella","aquellos","aquellas"]],DL=["bu – yakın","şu – orta","o – uzak"];
+const dq=()=>{const[w,g]=PU(NO),d=R(3),pl=R(2),an=DM[d][pl*2+(g=="f"?1:0)];return mk(`<b>____</b> ${pl?plr(w):w} <small>(${DL[d]})</small>`,an,DM[d],`<b>${w}</b> ${g=="m"?"eril":"dişil"} ve ${pl?"çoğul":"tekil"} olduğu için <b>${an}</b>. Uzaklık: ${DL[d]}.`)};
+const IO=["me","te","le","nos","os","les"],AI=["A mí","A ti","A él","A nosotros","A vosotros","A ellos"],
+GS="el café,la música,el fútbol,bailar,el chocolate,la playa,leer,cantar,el cine".split(","),
+GP="los gatos,las películas,los libros,las frutas,los deportes,los idiomas,las fiestas,los viajes".split(",");
+const gu=()=>{const pl=R(2),it=PU(pl?GP:GS),p=R(6),v=pl?"gustan":"gusta",w=pl?"gusta":"gustan";return mk(`${AI[p]} <b>____</b> ${it}.`,`${IO[p]} ${v}`,[`${IO[p]} ${w}`,`${IO[(p+1)%6]} ${v}`,`${IO[(p+3)%6]} ${v}`],`Gustar’da zamir kişiyi gösterir (${AI[p].toLowerCase()} → <b>${IO[p]}</b>); fiil ise sevilen şeye uyar: “${it}” ${pl?"çoğul → <b>gustan</b>":"tekil (veya mastar) → <b>gusta</b>"}.`)};
+const U0="cero,uno,dos,tres,cuatro,cinco,seis,siete,ocho,nueve,diez,once,doce,trece,catorce,quince,dieciséis,diecisiete,dieciocho,diecinueve,veinte,veintiuno,veintidós,veintitrés,veinticuatro,veinticinco,veintiséis,veintisiete,veintiocho,veintinueve".split(","),TN="treinta,cuarenta,cincuenta,sesenta,setenta,ochenta,noventa".split(",");
+const n2=n=>n<30?U0[n]:n==100?"cien":TN[Math.floor(n/10)-3]+(n%10?" y "+U0[n%10]:"");
+const nE=n=>`<b>${n}</b> = <b>${n2(n)}</b>. `+(n<16?"0–15 arası sayılar ayrı kelimelerdir, ezberlenir.":n<30?"16–29 arası sayılar tek kelime yazılır (dieci-, veinti-).":n==100?"100 tek başına “cien” olur.":"30’dan sonra: onluk + y + birlik (treinta y cinco).");
+const nq=()=>{const n=R(101),x=U([n+1,n-1,n+10,n-10,n+2,+String(n).split("").reverse().join("")]).filter(v=>v>=0&&v<=100&&v!=n);return R(2)?mk(`<b>${n}</b> İspanyolca’da?`,n2(n),x.map(n2),nE(n)):mk(`<b>${n2(n)}</b> kaç eder?`,String(n),x.map(String),nE(n))};
+const VG="lunes=Pazartesi,martes=Salı,miércoles=Çarşamba,jueves=Perşembe,viernes=Cuma,sábado=Cumartesi,domingo=Pazar|enero=Ocak,febrero=Şubat,marzo=Mart,abril=Nisan,mayo=Mayıs,junio=Haziran,julio=Temmuz,agosto=Ağustos,septiembre=Eylül,octubre=Ekim,noviembre=Kasım,diciembre=Aralık|rojo=kırmızı,azul=mavi,verde=yeşil,amarillo=sarı,negro=siyah,blanco=beyaz,naranja=turuncu,rosa=pembe,gris=gri,marrón=kahverengi|madre=anne,padre=baba,hermano=erkek kardeş,hermana=kız kardeş,abuelo=büyükbaba,abuela=büyükanne,hijo=oğul,hija=kız evlat,primo=kuzen,tío=amca / dayı,tía=teyze / hala,esposa=eş (kadın)|casa=ev,agua=su,pan=ekmek,leche=süt,ciudad=şehir,escuela=okul,trabajo=iş,amigo=arkadaş,ventana=pencere,puerta=kapı".split("|").map(g=>g.split(",").map(x=>x.split("=")));
+const vq=()=>{const G=P(VG),[e,t]=PU(G),x=`<b>${e}</b> = ${t}. Kelimeyi bir cümle içinde kullanarak tekrar etmek kalıcı öğrenmeye yardımcı olur.`;return R(2)?mk(`<b>${t}</b> İspanyolca’da nasıl denir?`,e,G.map(x=>x[0]),x):mk(`<b>${e}</b> ne demek?`,t,G.map(x=>x[1]),x)};
+const IQ="¿___ quieres beber?=qué|¿___ haces los domingos?=qué|¿___ es esto?=qué|¿___ comes hoy?=qué|¿___ significa esta palabra?=qué|¿___ necesitas?=qué|¿___ hora es?=qué|¿Con ___ vives?=quién|¿___ vive aquí?=quién|¿___ viene a la fiesta?=quién|¿___ habla español?=quién|¿___ llama por teléfono?=quién|¿___ abrió la puerta?=quién|¿De ___ es este libro?=quién|¿___ es tu cumpleaños?=cuándo|¿___ llegas a casa?=cuándo|¿___ empieza la clase?=cuándo|¿___ viajas a Madrid?=cuándo|¿___ es la fiesta?=cuándo|¿___ vuelves?=cuándo|¿___ cenamos?=cuándo|¿___ está el baño?=dónde|¿En ___ vives?=dónde|¿De ___ eres?=dónde|¿___ está mi libro?=dónde|¿___ queda la estación?=dónde|¿___ están las llaves?=dónde|¿___ está el supermercado?=dónde|¿___ te llamas?=cómo|¿___ estás?=cómo|¿___ se dice eso en español?=cómo|¿___ funciona esto?=cómo|¿___ se escribe tu nombre?=cómo|¿___ vas a la escuela?=cómo|¿___ cocinas el arroz?=cómo|¿___ cuesta el pan?=cuánto|¿___ dinero tienes?=cuánto|¿___ agua bebes?=cuánta|¿___ hermanos tienes?=cuántos|¿___ personas hay?=cuántas|¿___ libros hay en la mesa?=cuántos|¿___ tiempo necesitas?=cuánto|¿___ amigas tienes?=cuántas|¿___ leche quieres?=cuánta|¿___ estudias español?=por qué|¿___ estás triste?=por qué|¿___ no vienes?=por qué|¿___ llegas tarde?=por qué|¿___ lloras?=por qué|¿___ trabajas tanto?=por qué|¿___ no comes?=por qué|¿___ es tu número?=cuál|¿___ prefieres, el rojo o el azul?=cuál|¿___ es tu color favorito?=cuál|¿___ es tu dirección?=cuál|¿___ es tu teléfono?=cuál|¿___ de los dos quieres?=cuál|¿___ es tu comida favorita?=cuál".split("|").map(x=>x.split("="));
+const TRQ={"qué":"ne","quién":"kim","cuándo":"ne zaman","dónde":"nerede","cómo":"nasıl","por qué":"neden","cuál":"hangisi"},WH=["qué","quién","cuándo","dónde","cómo","por qué","cuál","cuánto"],CU=["cuánto","cuánta","cuántos","cuántas"];
+const iq=()=>{const[t,a]=PU(IQ),c=a.startsWith("cuánt"),L=c?CU:WH,f=t.startsWith("¿___")?cap:x=>x;return mk(t.replace("___","<b>____</b>")+` <small>(${c?"ne kadar / kaç":TRQ[a]})</small>`,f(a),L.map(f),c?`<b>${a}</b> ne kadar / kaç demektir ve ardından gelen isimle cinsiyet ve sayıda uyuşur: cuánto (eril tekil), cuánta (dişil tekil), cuántos (eril çoğul), cuántas (dişil çoğul).`:`<b>${a}</b> = “${TRQ[a]}”.`+(a=="cuál"?" Seçenek içinden seçim veya numara, adres, renk gibi bilgi sorarken cuál; “nedir/ne” diye tanım sorarken qué kullanılır.":a=="por qué"?" Soru olarak “por qué” (ayrı, aksanlı) yazılır; cevap verirken “porque” (birleşik) kullanılır.":""))};
+const AL="¿Hay ____ en casa? (evde biri var mı?)=alguien|No hay ____ en casa. (evde kimse yok)=nadie|¿Quieres ____ de beber? (içecek bir şey)=algo|No quiero ____. (hiçbir şey istemiyorum)=nada|____ llama a la puerta. (biri kapıyı çalıyor)=alguien|No veo a ____. (kimseyi görmüyorum)=nadie|Necesito ____ para mañana. (yarın için bir şey)=algo|No tengo ____ que decir. (söyleyecek bir şeyim yok)=nada|____ vive aquí. (kimse burada yaşamıyor)=nadie|¿Conoces a ____ en Madrid? (Madrid’de tanıdığın biri)=alguien|No hay ____ en la mesa. (masada hiçbir şey yok)=nada|Quiero decirte ____. (sana bir şey söylemek istiyorum)=algo".split("|").map(x=>x.split("="));
+const al=()=>{if(R(10)<7){const[w,g]=PU(NO),n=R(2),an=g=="f"?(n?"ninguna":"alguna"):(n?"ningún":"algún");return mk(n?`No tengo <b>____</b> ${w}.`:`¿Tienes <b>____</b> ${w}?`,an,["algún","alguna","ningún","ninguna"],`<b>${w}</b> ${g=="f"?"dişil":"eril"} olduğu için <b>${an}</b>. Alguno/ninguno eril tekil bir isimden önce algún/ningún olur (kısalır); dişilde alguna/ninguna kalır. ${n?"Olumsuz (ninguno): “hiç”.":"Olumlu (alguno): “herhangi bir / bir”."}`)}const[t,a]=PU(AL),f=t.startsWith("____")?cap:x=>x;return mk(t.replace("____","<b>____</b>"),f(a),["alguien","nadie","algo","nada"].map(f),`<b>${a}</b>: ${{alguien:"biri (kişi, olumlu)",nadie:"hiç kimse (kişi, olumsuz)",algo:"bir şey (nesne, olumlu)",nada:"hiçbir şey (nesne, olumsuz)"}[a]}. Kişi için alguien/nadie, nesne için algo/nada kullanılır. Olumsuz sözcük fiilden sonra gelirse fiilden önce “no” da gerekir (No veo a nadie); fiilden önce gelirse “no” kullanılmaz.`)};
+const MXD=[["Presente","Alışkanlık veya genel durum → presente",["normalmente","todos los días","los lunes"]],["Indefinido","Bitmiş, tamamlanmış geçmiş zaman ifadesi → indefinido",["ayer","anoche","la semana pasada","el año pasado"]],["Pretérito perfecto","Henüz bitmemiş zaman dilimi (bu hafta, bu yıl) → pretérito perfecto",["esta semana","este mes","este año","esta mañana"]],["Ir a + infinitivo","Yakın gelecek ifadesi → ir a + mastar",["mañana","la próxima semana","el próximo año"]],["Estar + gerundio","Şu an devam eden eylem → estar + gerundio",["ahora mismo","en este momento"]]];
+const mx=()=>{const k=R(5),p=R(6),pn=["yo","tú","él / ella","nosotros","vosotros","ellos / ellas"][p],m=P(MXD[k][2]),v=PU(RA),f=[C(v,"pr")[p],C(v,"in")[p],H[p]+" "+pp(v),C("ir","pr")[p]+" a "+v,C("estar","pr")[p]+" "+g(v)];return mk(`${cap(m)}, ${pn} <b>____</b> (${v}${mn(v)}).`,f[k],f.filter((_,i)=>i!=k),`<b>${m}</b> ifadesi: ${MXD[k][1]}. ${PR[p]} için doğru biçim: <b>${f[k]}</b>.`)};
+const T0=[
+{g:"A1",n:"Temel kelimeler",d:"Günler, aylar, renkler, aile ve günlük kelimeler.",f:vq},
+{g:"A1",n:"Artículos (el, la, un, una)",d:"Belirli / belirsiz tanımlıklar: cinsiyet ve çoğul.",f:ar},
+{g:"A1",n:"Çoğul ve tekil isimler",d:"-s, -es, -ces kuralları.",f:pq},
+{g:"A1",n:"Ser",d:"Kimlik, köken ve özellik: soy, eres, es…",f:sv(SER,"ser","estar")},
+{g:"A1",n:"Estar",d:"Yer ve geçici durumlar: estoy, estás, está…",f:sv(EST,"estar","ser")},
+{g:"A1",n:"Ser vs Estar",d:"Hangisini kullanmalı?",f:sve},
+{g:"A1",n:"Tener",d:"Sahip olma, yaş ve deyimler: tengo hambre…",f:sv(TEN,"tener","estar")},
+{g:"A1",n:"Hay vs Está / Están",d:"“Var” ve “bulunuyor” farkı.",f:hy},
+{g:"A1",n:"Presente: düzenli fiiller",d:"-ar, -er, -ir fiillerinin şimdiki zaman çekimi.",f:cj(RA,"pr")},
+{g:"A1",n:"Presente: düzensiz fiiller",d:"ir, tener, hacer, querer, dormir, pedir, salir…",f:cj(IRPV,"pr")},
+{g:"A1",n:"Verbos reflexivos",d:"me levanto, te duchas, se llama…",f:rq},
+{g:"A1",n:"Ir a + infinitivo",d:"Yakın gelecek: voy a estudiar.",f:ia},
+{g:"A1",n:"Gustar",d:"me gusta / me gustan.",f:gu},
+{g:"A1",n:"Posesivos",d:"mi, tu, su, nuestro, vuestro: sayı ve cinsiyet uyumu.",f:ps},
+{g:"A1",n:"Demostrativos",d:"este, ese, aquel ve çoğul / dişil halleri.",f:dq},
+{g:"A1",n:"Soru kelimeleri",d:"qué, quién, cuándo, dónde, cómo, cuánto, por qué, cuál.",f:iq},
+{g:"A1",n:"Sayılar (0–100)",d:"Rakamdan yazıya, yazıdan rakama.",f:nq},
+{g:"A2",n:"Indefinido: düzenli + yazım",d:"hablé, comiste, vivió… ve busqué, llegué, empecé.",f:cj(RA.concat(SP),"in")},
+{g:"A2",n:"Indefinido: düzensiz",d:"fui, estuve, tuve, hice, dijeron, pidió, leyó…",f:cj(Object.keys(IN),"in")},
+{g:"A2",n:"Pretérito perfecto",d:"he / has / ha + participio (hecho, dicho, escrito…).",f:pf},
+{g:"A2",n:"Pretérito imperfecto",d:"hablaba, comía, era, iba, veía.",f:cj(RA.concat(["ser","ir","ver"]),"im")},
+{g:"A2",n:"Estar + gerundio",d:"estoy comiendo, está leyendo, están durmiendo.",f:ge},
+{g:"A2",n:"Acabar de + infinitivo",d:"Yakın geçmiş: acabo de comer.",f:ab},
+{g:"A2",n:"Alguno, ninguno, alguien, nadie…",d:"algún, ningún, alguien, nadie, algo, nada.",f:al},
+{g:"A2",n:"Karışık zaman çekimleri",d:"Presente, indefinido, perfecto, ir a ve estar + gerundio bir arada.",f:mx}];
+/* konu başına kural özeti */
+const RL=["Yeni kelimeleri cümle içinde tekrar ederek öğren. İsimleri cinsiyetiyle (el / la) birlikte ezberle.",
+"el / la / los / las belirli (bilinen), un / una / unos / unas belirsiz (ilk kez söz edilen) içindir. Eril: el, un. Dişil: la, una. Çoğul: los, las, unos, unas.",
+"Ünlüyle biten isimler +s (casa → casas), ünsüzle biten +es (ciudad → ciudades), -z ile biten z→c + es (lápiz → lápices).",
+"SER: soy, eres, es, somos, sois, son. Kimlik, meslek, uyruk, köken, kalıcı özellik, saat ve tarih için.",
+"ESTAR: estoy, estás, está, estamos, estáis, están. Yer ve geçici durum / duygu için.",
+"Ser = ne / kim olduğu (kalıcı), estar = nerede / nasıl olduğu (geçici). Yer bildirirken genelde estar kullanılır.",
+"TENER: tengo, tienes, tiene, tenemos, tenéis, tienen. Sahip olma, yaş (tengo 20 años) ve hambre, sed, frío, calor, sueño, miedo, prisa gibi durumlar için.",
+"Hay = var (tekil ve çoğul için aynı, belirsiz isimle). Está / están = belirli, bilinen bir şeyin yeri.",
+"Kökü al, eki ekle. -ar: o, as, a, amos, áis, an. -er: o, es, e, emos, éis, en. -ir: o, es, e, imos, ís, en.",
+"Düzensiz fiillerde kök değişimi (e→ie, o→ue, e→i), yo biçiminde -go (tengo, hago, salgo) ya da tamamen özel çekim olur; ezberlemek gerekir.",
+"Zamirler: me, te, se, nos, os, se. Zamir çekimli fiilin önüne gelir ve özneyle uyumludur.",
+"Ir (voy, vas, va, vamos, vais, van) + a + mastar = yakın gelecek.",
+"Gustar sevilen şeye uyar: tekil / mastar → gusta, çoğul → gustan. A mí me, a ti te, a él le, a nosotros nos, a vosotros os, a ellos les.",
+"mi, tu, su tek biçimlidir; nuestro/a, vuestro/a ismin cinsiyetine uyar. Hepsi sahip olunan isim çoğulsa -s alır.",
+"este (yakın), ese (orta), aquel (uzak). Dişil: esta, esa, aquella. Çoğul: estos / estas, esos / esas, aquellos / aquellas.",
+"qué (ne), quién (kim), cuándo (ne zaman), dónde (nerede), cómo (nasıl), por qué (neden), cuál (hangisi), cuánto / a / os / as (ne kadar, kaç; isimle uyumlu).",
+"16–29 arası tek kelime (dieciséis, veintiuno). 30’dan sonra onluk + y + birlik (treinta y dos). 100 tek başına cien.",
+"Düzenli: -ar → é, aste, ó, amos, asteis, aron; -er / -ir → í, iste, ió, imos, isteis, ieron. -car, -gar, -zar fiillerinde yo biçiminde yazım değişir: c→qu, g→gu, z→c.",
+"Düzensiz kökler vurgusuz ek alır: -e, -iste, -o, -imos, -isteis, -ieron (decir / traer: -eron). Ser ve ir aynıdır: fui, fuiste, fue…",
+"he, has, ha, hemos, habéis, han + participio. -ar → -ado, -er / -ir → -ido. Düzensiz: hecho, dicho, visto, puesto, escrito, abierto, vuelto, roto.",
+"-ar: aba, abas, aba, ábamos, abais, aban. -er / -ir: ía, ías, ía, íamos, íais, ían. Düzensiz yalnızca ser (era), ir (iba), ver (veía). Alışkanlık ve geçmişteki durum için.",
+"Estar çekilir + gerundio. -ar → -ando, -er / -ir → -iendo. Ünlüden sonra -iendo → -yendo (leer → leyendo).",
+"Acabar çekilir + de + mastar = az önce yaptı.",
+"alguien / nadie kişi, algo / nada nesne için. Alguno / ninguno eril tekil isimden önce algún / ningún olur. İspanyolcada çift olumsuz doğrudur: No veo a nadie.",
+"Zaman ifadesine bak: ayer / la semana pasada → indefinido; antes / de niño → imperfecto; esta semana / este año → perfecto; mañana → ir a + mastar; ahora mismo → estar + gerundio; todos los días → presente."];
+T0.forEach((t,i)=>t.r=RL[i]);
+/* ---- yeni veri ve üreticiler ---- */
+T0[8].w={t:"pr",L:RA};T0[9].w={t:"pr",L:IRPV};T0[10].w={t:"rf",L:RFL};T0[17].w={t:"in",L:RA.concat(SP)};T0[18].w={t:"in",L:Object.keys(IN)};T0[19].w={t:"pf",L:PV};T0[20].w={t:"im",L:RA.concat(["ser","ir","ver"])};T0[21].w={t:"ge",L:GV};
+const USED=new Set(),PU=a=>{let x;for(let i=0;i<8;i++){x=P(a);if(!USED.has(x))break}USED.add(x);return x};
+const pc_=s=>s.split(";").map(c=>{const[k,n,p]=c.split("|");return{k,n,w:p.split(",").map(x=>x.split("="))}});
+const VD=pc_("aile|Aile|madre=anne,padre=baba,hermano=erkek kardeş,hermana=kız kardeş,abuelo=büyükbaba,abuela=büyükanne,hijo=oğul,hija=kız evlat,primo=kuzen,tío=amca / dayı,tía=teyze / hala,esposo=koca,esposa=eş (kadın),sobrino=yeğen,nieto=torun,padres=ebeveynler;mevsim|Mevsimler|primavera=ilkbahar,verano=yaz,otoño=sonbahar,invierno=kış,estación=mevsim,vacaciones=tatil,calor=sıcaklık,frío=soğuk,nieve=kar,lluvia=yağmur,sol=güneş,viento=rüzgâr;gun|Günler|lunes=Pazartesi,martes=Salı,miércoles=Çarşamba,jueves=Perşembe,viernes=Cuma,sábado=Cumartesi,domingo=Pazar,hoy=bugün,mañana=yarın,ayer=dün,semana=hafta,fin de semana=hafta sonu;ay|Aylar|enero=Ocak,febrero=Şubat,marzo=Mart,abril=Nisan,mayo=Mayıs,junio=Haziran,julio=Temmuz,agosto=Ağustos,septiembre=Eylül,octubre=Ekim,noviembre=Kasım,diciembre=Aralık,mes=ay,año=yıl;hayvan|Hayvanlar|perro=köpek,gato=kedi,pájaro=kuş,pez=balık,caballo=at,vaca=inek,cerdo=domuz,oveja=koyun,conejo=tavşan,ratón=fare,pollo=tavuk,elefante=fil,león=aslan,mono=maymun,tortuga=kaplumbağa,oso=ayı;mutfak|Mutfak eşyaları|cuchara=kaşık,tenedor=çatal,cuchillo=bıçak,plato=tabak,vaso=bardak,taza=fincan,olla=tencere,sartén=tava,botella=şişe,nevera=buzdolabı,horno=fırın,silla=sandalye,servilleta=peçete,jarra=sürahi;kiyafet|Kıyafetler|camisa=gömlek,pantalón=pantolon,falda=etek,vestido=elbise,zapatos=ayakkabı,calcetines=çorap,chaqueta=ceket,abrigo=palto,sombrero=şapka,camiseta=tişört,jersey=kazak,bufanda=atkı,guantes=eldiven,gafas=gözlük,cinturón=kemer,bolso=çanta;renk|Renkler|rojo=kırmızı,azul=mavi,verde=yeşil,amarillo=sarı,negro=siyah,blanco=beyaz,naranja=turuncu,rosa=pembe,gris=gri,marrón=kahverengi,morado=mor,claro=açık,oscuro=koyu;meslek|Meslekler|médico=doktor,profesor=öğretmen,enfermero=hemşire,abogado=avukat,ingeniero=mühendis,cocinero=aşçı,camarero=garson,policía=polis,bombero=itfaiyeci,conductor=şoför,panadero=fırıncı,peluquero=kuaför,secretario=sekreter,cantante=şarkıcı,estudiante=öğrenci,dentista=diş hekimi;yiyecek|Yiyecekler|pan=ekmek,arroz=pilav,carne=et,pescado=balık eti,huevo=yumurta,queso=peynir,sopa=çorba,ensalada=salata,manzana=elma,naranja=portakal,plátano=muz,tomate=domates,patata=patates,fresa=çilek,uva=üzüm,pasta=makarna,azúcar=şeker;icecek|İçecekler|agua=su,leche=süt,café=kahve,té=çay,zumo=meyve suyu,vino=şarap,cerveza=bira,refresco=gazlı içecek,limonada=limonata,agua mineral=maden suyu,chocolate caliente=sıcak çikolata,batido=milkshake;vucut|Vücut|cabeza=baş,mano=el,pie=ayak,brazo=kol,pierna=bacak,ojo=göz,nariz=burun,boca=ağız,oreja=kulak,pelo=saç,cara=yüz,espalda=sırt,dedo=parmak,diente=diş,corazón=kalp,estómago=mide;ev|Ev ve odalar|cocina=mutfak,baño=banyo,dormitorio=yatak odası,salón=oturma odası,jardín=bahçe,puerta=kapı,ventana=pencere,cama=yatak,sofá=koltuk,escalera=merdiven,techo=tavan,suelo=zemin,pared=duvar,garaje=garaj,terraza=teras,llave=anahtar;okul|Okul|libro=kitap,cuaderno=defter,bolígrafo=tükenmez kalem,lápiz=kurşun kalem,goma=silgi,mochila=sırt çantası,pizarra=tahta,clase=sınıf,examen=sınav,deberes=ödev,regla=cetvel,tijeras=makas,mapa=harita,diccionario=sözlük,biblioteca=kütüphane;sehir|Şehir ve yerler|calle=sokak,plaza=meydan,banco=banka,hospital=hastane,farmacia=eczane,supermercado=market,restaurante=restoran,museo=müze,estación de tren=tren istasyonu,aeropuerto=havalimanı,iglesia=kilise,parque=park,cine=sinema,correos=postane,panadería=fırın,tienda=dükkan;ulasim|Ulaşım|coche=araba,autobús=otobüs,tren=tren,avión=uçak,barco=gemi,bicicleta=bisiklet,metro=metro,taxi=taksi,moto=motosiklet,billete=bilet,parada=durak,carretera=karayolu,semáforo=trafik ışığı,puerto=liman,viaje=yolculuk,maleta=bavul;hava|Hava durumu|hace sol=hava güneşli,hace calor=hava sıcak,hace frío=hava soğuk,hace viento=hava rüzgârlı,llueve=yağmur yağıyor,nieva=kar yağıyor,nublado=bulutlu,tormenta=fırtına,nube=bulut,temperatura=sıcaklık derecesi,cielo=gökyüzü,niebla=sis,hielo=buz,luna=ay (gök cismi),estrella=yıldız;selam|Selamlaşma ve nezaket|hola=merhaba,adiós=hoşça kal,buenos días=günaydın,buenas tardes=iyi günler,buenas noches=iyi geceler,gracias=teşekkürler,por favor=lütfen,perdón=pardon,de nada=rica ederim,lo siento=üzgünüm,hasta luego=sonra görüşürüz,mucho gusto=memnun oldum,bienvenido=hoş geldin,hasta mañana=yarın görüşürüz");
+const VA=pc_("duygu|Duygu ve durum|feliz=mutlu,triste=üzgün,cansado=yorgun,contento=memnun,enfadado=kızgın,nervioso=gergin,tranquilo=sakin,aburrido=sıkılmış,ocupado=meşgul,preocupado=endişeli,sorprendido=şaşırmış,enfermo=hasta,sano=sağlıklı,libre=serbest;gorunus|Dış görünüş|alto=uzun boylu,bajo=kısa boylu,delgado=zayıf,gordo=şişman,guapo=yakışıklı,feo=çirkin,joven=genç,viejo=yaşlı,rubio=sarışın,moreno=esmer,pequeño=küçük,grande=büyük,bonito=güzel,fuerte=güçlü;karakter|Karakter|simpático=sempatik,antipático=itici,amable=nazik,inteligente=zeki,divertido=eğlenceli,serio=ciddi,trabajador=çalışkan,perezoso=tembel,generoso=cömert,tímido=utangaç,valiente=cesur,paciente=sabırlı,honesto=dürüst,educado=terbiyeli");
+const XT="aile|hermanos=kardeşler,abuelos=büyükanne ve büyükbaba,nieta=torun (kız),sobrina=yeğen (kız),suegro=kayınpeder,suegra=kayınvalide,cuñado=eniste,novio=erkek arkadaş,novia=kız arkadaş,gemelos=ikizler,familia=aile,pareja=partner,bebé=bebek,niño=çocuk,niña=kız çocuk,adulto=yetişkin,vecino=komşu;mevsim|tiempo=hava,fresco=serin,templado=ılık,seco=kuru,húmedo=nemli,hoja=yaprak,flor=çiçek,árbol=ağaç,playa=plaj,montaña=dağ,mar=deniz,río=nehir;gun|noche=gece,día=gün,hora=saat (süre),minuto=dakika,segundo=saniye,mediodía=öğle,medianoche=gece yarısı,anteayer=evvelsi gün,pasado mañana=öbür gün,fecha=tarih,calendario=takvim,cumpleaños=doğum günü,reloj=saat (alet);ay|navidad=Noel,Año Nuevo=Yılbaşı,siglo=yüzyıl,década=on yıl,temporada=sezon,quincena=on beş gün;hayvan|pato=ördek,gallina=tavuk (dişi),burro=eşek,tigre=kaplan,lobo=kurt,zorro=tilki,jirafa=zürafa,serpiente=yılan,mariposa=kelebek,abeja=arı,araña=örümcek,rana=kurbağa,delfín=yunus,ballena=balina,águila=kartal,paloma=güvercin;mutfak|mantel=masa örtüsü,lavaplatos=bulaşık makinesi,microondas=mikrodalga fırın,cafetera=kahve makinesi,tetera=çaydanlık,fregadero=evye,grifo=musluk,cubo=kova,basura=çöp,escoba=süpürge,toalla=havlu;kiyafet|botas=bot,zapatillas=terlik,sandalias=sandalet,traje=takım elbise,corbata=kravat,pijama=pijama,ropa=kıyafet,bañador=mayo,gorra=kasket,paraguas=şemsiye,pendientes=küpe,anillo=yüzük,collar=kolye;renk|dorado=altın rengi,plateado=gümüş rengi,beige=bej,turquesa=turkuaz,colorido=renkli,color=renk,pintura=boya,pálido=soluk;meslek|arquitecto=mimar,periodista=gazeteci,escritor=yazar,pintor=ressam,actor=aktör,músico=müzisyen,piloto=pilot,veterinario=veteriner,electricista=elektrikçi,mecánico=tamirci,jefe=patron,empleado=çalışan,dependiente=tezgâhtar,cajero=kasiyer,traductor=çevirmen,futbolista=futbolcu,farmacéutico=eczacı,juez=yargıç;yiyecek|jamón=jambon,salchicha=sosis,bocadillo=sandviç,hamburguesa=hamburger,patatas fritas=patates kızartması,galleta=bisküvi,helado=dondurma,postre=tatlı,desayuno=kahvaltı,almuerzo=öğle yemeği,cena=akşam yemeği,fruta=meyve,verdura=sebze,cebolla=soğan,zanahoria=havuç,limón=limon,pimiento=biber,ajo=sarımsak,aceite=yağ,sal=tuz,pimienta=karabiber,miel=bal,mermelada=reçel,lentejas=mercimek;icecek|agua con gas=gazlı su,zumo de naranja=portakal suyu,café con leche=sütlü kahve,cola=kola,infusión=bitki çayı,copa=kadeh,vino tinto=kırmızı şarap,vino blanco=beyaz şarap,sed=susuzluk,bebida=içecek;vucut|rodilla=diz,hombro=omuz,cuello=boyun,garganta=boğaz,piel=cilt,labio=dudak,lengua=dil,uña=tırnak,cuerpo=vücut,cadera=kalça,codo=dirsek,tobillo=ayak bileği,pulmón=akciğer,barba=sakal,mejilla=yanak;ev|habitación=oda,piso=daire,armario=dolap,alfombra=halı,lámpara=lamba,espejo=ayna,almohada=yastık,manta=battaniye,cortina=perde,mesa=masa,estante=raf,ascensor=asansör,calefacción=ısıtma,edificio=bina;okul|profesora=öğretmen (kadın),alumno=öğrenci,lección=ders,nota=not,pregunta=soru,respuesta=cevap,palabra=kelime,frase=cümle,texto=metin,ejercicio=alıştırma,papel=kâğıt,ordenador=bilgisayar,pantalla=ekran,horario=ders programı,recreo=teneffüs,universidad=üniversite,idioma=dil,español=İspanyolca,inglés=İngilizce;sehir|ayuntamiento=belediye,estadio=stadyum,piscina=yüzme havuzu,gimnasio=spor salonu,mercado=pazar,bar=bar,cafetería=kafeterya,hotel=otel,oficina=ofis,escuela=okul,esquina=köşe,puente=köprü,fuente=çeşme,acera=kaldırım,barrio=mahalle,centro=merkez,pueblo=köy,dirección=adres;ulasim|pasajero=yolcu,conductor=sürücü,pasaporte=pasaport,equipaje=bagaj,vuelo=uçuş,ida y vuelta=gidiş dönüş,tráfico=trafik,gasolina=benzin,aparcamiento=otopark,camino=yol,salida=çıkış,llegada=varış;hava|soleado=güneşli,lluvioso=yağmurlu,relámpago=şimşek,trueno=gök gürültüsü,arco iris=gökkuşağı,sombra=gölge,humedad=nem,grado=derece,pronóstico=hava tahmini;selam|buenas=selam (öğleden sonra),¿cómo estás?=nasılsın?,¿cómo te llamas?=adın ne?,me llamo=benim adım,encantado=memnun oldum,igualmente=aynı şekilde,con permiso=izninizle,disculpa=affedersin,felicidades=tebrikler,buen provecho=afiyet olsun,buena suerte=iyi şanslar,feliz cumpleaños=doğum günün kutlu olsun,hasta pronto=yakında görüşürüz,sí=evet,no=hayır,claro=tabii;duygu|alegre=neşeli,deprimido=depresif,emocionado=heyecanlı,asustado=korkmuş,avergonzado=utanmış,orgulloso=gururlu,celoso=kıskanç,solo=yalnız,relajado=rahat,estresado=stresli,agotado=bitkin,satisfecho=tatmin olmuş,decepcionado=hayal kırıklığına uğramış;gorunus|calvo=kel,castaño=kestane saçlı,pelirrojo=kızıl saçlı,atlético=atletik,musculoso=kaslı,elegante=şık,ancho=geniş,estrecho=dar,pesado=ağır,ligero=hafif,limpio=temiz,sucio=kirli;karakter|sincero=samimi,leal=sadık,egoísta=bencil,agradable=hoş,callado=sessiz,hablador=konuşkan,optimista=iyimser,pesimista=kötümser,creativo=yaratıcı,amistoso=dostane,maleducado=terbiyesiz,tonto=aptal,listo=akıllı,cariñoso=sevecen,organizado=düzenli";
+XT.split(";").forEach(c=>{const[k,p]=c.split("|"),t=VD.concat(VA).find(x=>x.k==k);t.w.push(...p.split(",").map(x=>x.split("=")))});
+VD.push(...pc_("zaman|Zaman ifadeleri|siempre=her zaman,nunca=asla,a veces=bazen,ahora=şimdi,antes=önce,después=sonra,pronto=yakında,tarde=geç,temprano=erken,todavía=hâlâ,ya=zaten,mientras=-iken,primero=önce,luego=sonra,por la mañana=sabahleyin,por la tarde=öğleden sonra,por la noche=geceleyin,todos los días=her gün,de repente=aniden;yer|Yer ve yön|aquí=burada,allí=orada,cerca=yakın,lejos=uzak,derecha=sağ,izquierda=sol,recto=düz,arriba=yukarı,abajo=aşağı,dentro=içeride,fuera=dışarıda,delante=önünde,detrás=arkasında,al lado=yanında,enfrente=karşısında,entre=arasında,debajo=altında,encima=üstünde;alisveris|Alışveriş ve para|dinero=para,precio=fiyat,barato=ucuz,caro=pahalı,euro=euro,tarjeta=kart,efectivo=nakit,cuenta=hesap,bolsa=poşet,descuento=indirim,oferta=kampanya,cliente=müşteri,vendedor=satıcı,cambio=bozuk para,talla=beden,rebajas=indirimler,recibo=makbuz;saglik|Sağlık|dolor=ağrı,fiebre=ateş,gripe=grip,resfriado=nezle,tos=öksürük,dolor de cabeza=baş ağrısı,medicina=ilaç,receta=reçete,doctor=doktor,enfermera=hemşire (kadın),cita=randevu,alergia=alerji,herida=yara,sangre=kan,salud=sağlık,ambulancia=ambulans,urgencias=acil servis,vitamina=vitamin;sik|Sık kullanılan sözcükler|y=ve,o=veya,pero=ama,porque=çünkü,también=da / de,muy=çok,mucho=fazla,poco=az,más=daha fazla,menos=daha az,todo=hepsi,algo=bir şey,solo=sadece,otro=başka,mismo=aynı,cada=her,bien=iyi,mal=kötü;hobi|Hobiler ve spor|fútbol=futbol,baloncesto=basketbol,tenis=tenis,natación=yüzme,ciclismo=bisiklet sürme,música=müzik,pintura=resim,fotografía=fotoğrafçılık,baile=dans,videojuegos=video oyunları,senderismo=doğa yürüyüşü,pesca=balıkçılık,teatro=tiyatro,concierto=konser,pasatiempo=hobi,deporte=spor,equipo=takım,partido=maç"));
+const AC=VD.concat(VA);
+const msp=w=>U([w.normalize("NFD").replace(/[\u0300-\u036f]/g,""),w.length>3?w[0]+w[2]+w[1]+w.slice(3):w+"s",w.slice(0,-1)+(/o$/.test(w)?"a":"o"),w.replace(/[aeiou]/,x=>"eiouea"["aeiou".indexOf(x)])]).filter(x=>x!=w);
+const vg=C_=>()=>{const c=P(C_),G=c.w,[e,t]=PU(G),k=R(7);
+if(k==1)return mk(`<b>${e}</b> ne demek?`,t,G.map(x=>x[1]));
+if(k==2){const o=P(AC.filter(x=>x!=c)),od=P(o.w)[0],r=S(G).slice(0,3).map(x=>x[0]);return mk(`Hangisi “${c.n}” grubuna <b>ait değil</b>? <small>(${S([od,...r]).join(" · ")})</small>`,od,r)}
+if(k==3)return mk(`Doğru yazılış hangisi? <small>(${t})</small>`,e,msp(e));
+if(k==5){const o=S(AC.filter(x=>x!=c&&!x.w.some(y=>y[0]==e))).slice(0,3).map(x=>x.n);return mk(`<b>${e}</b> hangi gruba ait?`,c.n,o)}
+if(k==6&&/^[a-zñ]{4,}$/.test(e)){const i=1+R(e.length-1),m=e[i];return mk(`Eksik harfi bul: <b>${e.slice(0,i)}_${e.slice(i+1)}</b> <small>(${t})</small>`,m,S("aeioulnrstcdm".split("").filter(x=>x!=m)).slice(0,3))}
+return mk(`<b>${t}</b> İspanyolca’da nasıl denir?`,e,G.map(x=>x[0]))};
+const fq=L=>()=>{const v=PU(L),k=R(5),L2=S(L).slice(0,6);
+if(k==4)return mk(`<b>${v}</b> fiili hangi gruba girer?`,"-"+v.slice(-2),["-ar","-er","-ir","-or"]);
+if(k==0)return mk(`<b>${v}</b> ne demek?`,M[v],L2.map(x=>M[x]));
+if(k==1)return mk(`<b>${M[v]}</b> İspanyolca’da?`,v,L2);
+if(k==2){const p=R(6),f=C(v,"pr");return mk(`${PR[p]} <b>____</b> (${v}${mn(v)})`,f[p],f.filter((_,i)=>i!=p))}
+const f=C(v,"pr"),r=reg(v,"pr");return mk(`<b>${v}</b> fiilinin <b>yo</b> çekimi hangisi?`,f[0],[r[0],f[1],f[2],r[1]])};
+const AJ="alto,bajo,bonito,feo,delgado,gordo,simpático,antipático,divertido,aburrido,cansado,contento,nuevo,viejo,rojo,pequeño,grande,inteligente,fácil,difícil,feliz,azul,verde,amable,fuerte,trabajador".split(",");
+const af=(a,g,pl)=>{let s=a;if(g=="f"){if(a.endsWith("o"))s=a.slice(0,-1)+"a";else if(a.endsWith("or"))s=a+"a"}return pl?plr(s):s};
+const ajq=()=>{const[w,g]=PU(NO),a=PU(AJ),pl=R(2),m=g=="m",art=pl?(m?"los":"las"):(m?"el":"la"),n=pl?plr(w):w,c=af(a,g,pl);return mk(`${cap(art)} ${n} ${pl?"son":"es"} <b>____</b> (${a})`,c,[af(a,g,!pl),af(a,m?"f":"m",pl),af(a,m?"f":"m",!pl),c.replace(/e(s?)$/,"a$1"),c.replace(/e(s?)$/,"o$1"),c+"a"])};
+const OP="grande=pequeño,alto=bajo,bueno=malo,nuevo=viejo,caro=barato,fácil=difícil,rápido=lento,limpio=sucio,caliente=frío,lleno=vacío,fuerte=débil,feliz=triste,largo=corto,abierto=cerrado,gordo=delgado".split(",").map(x=>x.split("=")),OA=OP.flat();
+const zq=()=>{const[a,b]=PU(OP);return R(2)?mk(`<b>${a}</b> sözcüğünün zıt anlamlısı?`,b,OA.filter(x=>x!=a)):mk(`<b>${b}</b> sözcüğünün zıt anlamlısı?`,a,OA.filter(x=>x!=b))};
+const CN=["","ciento","doscientos","trescientos","cuatrocientos","quinientos","seiscientos","setecientos","ochocientos","novecientos"];
+const n3=n=>n<100?n2(n):n==100?"cien":CN[Math.floor(n/100)]+(n%100?" "+n2(n%100):"");
+const n4=n=>n<1000?n3(n):(n<2000?"mil":U0[Math.floor(n/1000)]+" mil")+(n%1000?" "+n3(n%1000):"");
+const nm=(lo,hi)=>()=>{const r=()=>lo+R(hi-lo+1),n=r(),k=R(5),x=U([n+1,n-1,n+10,n-10,n+100,n-100,n+2,+String(n).split("").reverse().join("")]).filter(v=>v>=0&&v!=n);
+if(k==0)return mk(`<b>${n}</b> İspanyolca’da?`,n4(n),x.map(n4));
+if(k==1)return mk(`<b>${n4(n)}</b> kaç eder?`,String(n),x.map(String));
+if(k==2){const m=Math.min(n,hi-2);return mk(`Sıradaki sayı: ${n4(m)}, ${n4(m+1)}, <b>____</b>`,n4(m+2),[m+3,m+1,m+4,m-1,m+5].map(n4))}
+if(k==3){const a=lo+R(Math.floor((hi-lo)/2)+1),b=1+R(Math.max(1,hi-a)),s=a+b;return mk(`${n4(a)} + ${n4(b)} = <b>____</b>`,String(s),[s+1,s-1,s+10,s-10,s+100].filter(v=>v>=0).map(String))}
+const q=U([n,r(),r(),r()]);return mk(`En büyük sayı hangisi? <small>(${q.join(" · ")})</small>`,n4(Math.max(...q)),q.map(n4))};
+const T=[
+{g:"A1",s:"Temel kelimeler",n:"Karışık kelimeler",d:"Tüm temel kelime gruplarından karışık sorular.",f:vg(VD)},
+...VD.map(c=>({g:"A1",s:"Temel kelimeler",n:c.n,d:c.n+" ile ilgili kelimeler.",f:vg([c])})),
+{g:"A1",s:"Fiiller",n:"Düzenli fiiller",d:"-ar, -er, -ir fiilleri: anlamlar ve presente çekimi.",f:fq(RA),w:{t:"pr",L:RA}},
+{g:"A1",s:"Fiiller",n:"Düzensiz fiiller",d:"ser, estar, ir, tener, hacer… anlamlar ve çekimler.",f:fq(IRPV),w:{t:"pr",L:IRPV}},
+...VA.map(c=>({g:"A1",s:"Sıfatlar",n:c.n,d:c.n+" sıfatları.",f:vg([c])})),
+{g:"A1",s:"Sıfatlar",n:"Zıt anlamlılar",d:"grande ↔ pequeño gibi karşıt sıfatlar.",f:zq},
+{g:"A1",s:"Sıfatlar",n:"Sıfat uyumu",d:"Cinsiyet ve sayıya göre sıfat: alto, alta, altos, altas.",f:ajq},
+...T0.slice(1,16),
+{g:"A1",s:"Sayılar",n:"0–100",d:"Rakam ↔ yazı, sıradaki sayı, toplama, en büyük sayı.",f:nm(0,100)},
+{g:"A1",s:"Sayılar",n:"100–1000",d:"ciento, doscientos… novecientos, mil.",f:nm(100,1000)},
+{g:"A1",s:"Sayılar",n:"1000–10.000",d:"mil, dos mil… diez mil.",f:nm(1000,10000)},
+...T0.slice(17).filter(t=>t.n!="Pretérito imperfecto")];
+const TL={pr:"Presente",in:"Indefinido",im:"Imperfecto",pf:"Pretérito perfecto",ge:"Estar + gerundio",rf:"Presente (dönüşlü)"};
+const wf=(t,v)=>[0,1,2,3,4,5].map(i=>t=="pf"?H[i]+" "+pp(v):t=="ge"?C("estar","pr")[i]+" "+g(v):t=="rf"?RF[i]+" "+C(v,"pr")[i]:C(v,t)[i]);
+const PR0=["Yo","Tú","Él / Ella","Nosotros","Vosotros","Ellos / Ellas"];
+/* ---- arayüz ---- */
+let ti=0,md="t",qs=[],st={},lastInp=null;
+const gen=(f,n=50)=>{const seen=new Set,o=[];for(let k=0;o.length<n&&k<4000;k++){const q=f();if(!seen.has(q.t)){seen.add(q.t);o.push(q)}}return o};
+const nz=s=>s.toLowerCase().replace(/\(.*?\)/g,"").replace(/[¿¡?!.,]/g,"").replace(/\s+/g," ").trim(),
+na=s=>nz(s).normalize("NFD").replace(/[\u0300-\u036f]/g,""),
+chk=(v,a)=>{const x=nz(v);if(!x)return 0;const A=a.split(" / ");if(A.some(y=>nz(y)==x))return 2;const y=na(v);return A.some(z=>na(z)==y)?1:0},
+esc=s=>s.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+const mds=i=>{const t=T[i];if(!t.ms){t.bl=gen(t.f,8).every(q=>/____/.test(q.t));t.ms=["t","f"].concat(t.bl?["c"]:[],t.w?["w"]:[])}return t.ms};
+const ML=m=>m=="f"?(T[ti].bl?"Boşluk doldurma":"Yazarak cevapla"):({t:"Test",c:"Cümle seç",w:"Fiil çekimi"})[m];
+const toC=q=>({t:"Hangi cümle doğru?",o:q.o.map(x=>q.t.replace(/<b>____<\/b>/,"<b>"+x+"</b>")),a:q.a});
+const mkq=()=>{USED.clear();const t=T[ti];if(md=="w"){qs=S(t.w.L).slice(0,12).map(v=>({v,t:`<b>${v}</b>${mn(v)} <small>– ${TL[t.w.t]}</small>`,fm:wf(t.w.t,v)}))}else{qs=gen(t.f);if(md=="c")qs=qs.map(toC)}};
+const res=i=>{const s=st[i];if(!s)return 0;if(s.c!=null)return s.c<0?3:s.c==qs[i].a?1:2;return s.z};
+const hd=i=>`<div class="t"><span class="n">${i+1}.</span>${qs[i].t}</div>`;
+const tcard=i=>{const q=qs[i],s=st[i];return`<div class="q" id="c${i}">${hd(i)}${q.o.map((o,j)=>`<button class="op${s?(j==q.a?" ok":j==s.c?" no":""):""}" data-q="${i}" data-o="${j}"${s?" disabled":""}>${o}</button>`).join("")}${s?`<div class="fb">${s.c<0?"Cevap: <b>"+q.o[q.a]+"</b>":s.c==q.a?"✓ Doğru!":"✗ Doğru cevap: <b>"+q.o[q.a]+"</b>"}</div>`:`<button class="sh" data-q="${i}" data-o="-1">Cevabı gör</button>`}</div>`};
+const fcard=i=>{const q=qs[i],s=st[i],a=q.o[q.a];return`<div class="q" id="c${i}">${hd(i)}<div class="wr"><input class="in${s&&s.z!=3?(s.r?s.r==2?" ok":" am":" no"):""}" id="i${i}_0" data-i="${i}" data-j="0" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Cevabını yaz" value="${s?esc(s.v):""}"${s?" disabled":""}></div>${s?`<div class="fb">${s.z==3?"Cevap: <b>"+a+"</b>":s.z==1?(s.r==2?"✓ Doğru!":"✓ Doğru, ama yazımı: <b>"+a+"</b> (aksanlara dikkat)"):"✗ Doğru cevap: <b>"+a+"</b>"}</div>`:`<button class="ck" data-k="${i}">Kontrol et</button> <button class="sh" data-q="${i}" data-o="-1">Cevabı gör</button>`}</div>`};
+const wcard=i=>{const q=qs[i],s=st[i];return`<div class="q" id="c${i}">${hd(i)}${q.fm.map((f,j)=>`<div class="wr"><label for="i${i}_${j}">${PR0[j]}</label><input class="in${s?(s.r[j]==2?" ok":s.r[j]==1?" am":s.r[j]==0?" no":""):""}" id="i${i}_${j}" data-i="${i}" data-j="${j}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${s?esc(s.v[j]):""}"${s?" disabled":""}>${s&&s.r[j]!=2?`<span class="ans">${f}</span>`:""}</div>`).join("")}${s?`<div class="fb">${s.z==1?"✓ Hepsi doğru!":s.z==3?"Cevaplar yukarıda.":"✗ Yeşil doğru, kırmızı yanlış, sarı ise aksan hatası."}</div>`:`<button class="ck" data-k="${i}">Kontrol et</button> <button class="sh" data-q="${i}" data-o="-1">Cevapları gör</button>`}</div>`};
+const card=i=>md=="w"?wcard(i):md=="f"?fcard(i):tcard(i);
+const sc=()=>{let a=0,b=0,c=0;qs.forEach((_,i)=>{const r=res(i);r==1?a++:r==2?b++:r==3&&c++});const n=qs.length,d=a+b;$("#sc").innerHTML=`<div class="sr"><span class="ok"><b>${a}</b> doğru</span><span class="no"><b>${b}</b> yanlış</span><span>${c} bakıldı</span><span>${n-a-b-c} kaldı</span><span class="pc">%${d?Math.round(a/d*100):0}</span></div><div class="bar"><i style="width:${a/n*100}%"></i><i class="r" style="width:${b/n*100}%"></i></div>`+(md=="f"||md=="w"?`<div class="ac">${"áéíóúüñ¿¡".split("").map(x=>`<button class="ab" data-ch="${x}">${x}</button>`).join("")}</div>`:"")};
+const draw=()=>{const t=T[ti];$("#main").innerHTML=`<div class="stk"><span class="tag">${t.g}</span>${t.s?`<span class="sec">${t.s}</span>`:""}<h1>${t.n}</h1><p class="d">${t.d}</p><div class="tabs">${mds(ti).map(m=>`<button class="tb${m==md?" on":""}" data-m="${m}">${ML(m)}</button>`).join("")}</div><div id="sc" class="sc"></div></div>${qs.map((_,i)=>card(i)).join("")}`;sc();document.querySelectorAll("nav button").forEach((b,i)=>b.classList.toggle("on",i==ti))};
+const load=(i,m)=>{ti=i;m=m||md;md=mds(i).includes(m)?m:"t";mkq();st={};draw();scrollTo(0,0)};
+const rd=i=>{$("#c"+i).outerHTML=card(i);sc()};
+const check=i=>{if(st[i])return;const q=qs[i];if(md=="w"){const v=q.fm.map((_,j)=>$("#i"+i+"_"+j).value);if(!v.some(x=>x.trim()))return;const r=q.fm.map((f,j)=>chk(v[j],f));st[i]={v,r,z:r.every(x=>x)?1:2}}else{const v=$("#i"+i+"_0").value;if(!v.trim())return;const r=chk(v,q.o[q.a]);st[i]={v,r,z:r?1:2}}rd(i);const nx=$("#i"+(i+1)+"_0");if(nx)nx.focus()};
+let h="";["A1","A2"].forEach(x=>{let s0="";h+=`<h3>${x=="A1"?"A1 – Temel":"A2 – Geçmiş &amp; ileri"}</h3>`;T.forEach((t,i)=>{if(t.g!=x)return;if(t.s&&t.s!=s0)h+=`<h4>${t.s}</h4>`;s0=t.s||"";h+=`<button data-t="${i}"${t.s?' class="sub"':""}>${t.n}</button>`})});$("#nav").innerHTML=h;
+document.addEventListener("focusin",e=>{if(e.target.classList&&e.target.classList.contains("in"))lastInp=e.target});
+document.addEventListener("pointerdown",e=>{if(e.target.closest&&e.target.closest(".ab"))e.preventDefault()});
+document.addEventListener("keydown",e=>{const t=e.target;if(e.key=="Enter"&&t.classList&&t.classList.contains("in")){e.preventDefault();const i=+t.dataset.i,j=+t.dataset.j,n=$("#i"+i+"_"+(j+1));n?n.focus():check(i)}});
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b){if(!e.target.closest("nav"))document.body.classList.remove("open");return}
+if(b.dataset.t!=null){load(+b.dataset.t);document.body.classList.remove("open")}
+else if(b.dataset.m){load(ti,b.dataset.m)}
+else if(b.dataset.ch!=null){const el=lastInp;if(el&&!el.disabled){const a=el.selectionStart==null?el.value.length:el.selectionStart,z=el.selectionEnd==null?a:el.selectionEnd;el.setRangeText(b.dataset.ch,a,z,"end");el.focus()}}
+else if(b.dataset.k!=null){check(+b.dataset.k)}
+else if(b.dataset.q!=null){const i=+b.dataset.q,o=+b.dataset.o;if(!st[i]){if(md=="w")st[i]={v:qs[i].fm.map((_,j)=>$("#i"+i+"_"+j).value),r:qs[i].fm.map(()=>3),z:3};else if(md=="f")st[i]={v:"",r:3,z:3};else st[i]={c:o};rd(i)}}
+else if(b.id=="rf"){load(ti);const s=b.firstElementChild;s.classList.remove("sp");void s.offsetWidth;s.classList.add("sp")}
+else if(b.id=="mb"){e.stopPropagation();document.body.classList.toggle("open")}});
+load(0);
+</script></body></html>
