@@ -59,7 +59,7 @@ body.open nav{transform:none}body.open{overflow:hidden}}
 </main></div>
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const LV={A1:["Başlangıç","40–60","2–3","şimdiki zaman, çok kısa ve basit cümleler, en temel kelimeler"],A2:["Temel","70–100","3","basit geçmiş ve gelecek, günlük kelimeler, kısa bağlaçlar"],B1:["Orta","120–160","3","çeşitli zamanlar, bağlaçlar, görüş ve deneyim anlatımı"],B2:["Orta-ileri","170–220","4","karmaşık cümleler, subjuntivo, soyut konular"],C1:["İleri","230–290","4","zengin söz varlığı, deyimler, edebi üslup"],C2:["Uzman","300–360","4","ince anlam tonları, uzun periyodik cümleler, ileri edebi ve akademik söz varlığı"]};
+const LV={A1:["Başlangıç","120–160","4–5","şimdiki zaman, çok kısa ve basit cümleler, en temel kelimeler"],A2:["Temel","200–260","5","basit geçmiş ve gelecek, günlük kelimeler, kısa bağlaçlar"],B1:["Orta","300–380","5–6","çeşitli zamanlar, bağlaçlar, görüş ve deneyim anlatımı"],B2:["Orta-ileri","400–500","6","karmaşık cümleler, subjuntivo, soyut konular"],C1:["İleri","500–600","6–7","zengin söz varlığı, deyimler, edebi üslup"],C2:["Uzman","600–700","7","ince anlam tonları, uzun periyodik cümleler, ileri edebi ve akademik söz varlığı"]};
 const GN=["Günlük hayat","Roman","Aşk","Macera","Gizem ve polisiye","Fantastik","Bilim kurgu","Korku","Komedi","Masal","Mitoloji","Tarih","Sanat","Müzik","Sinema","Edebiyat","Felsefe","Psikoloji","Bilim","Teknoloji","Doğa","Hayvanlar","Çevre","Seyahat","Yemek","Spor","Sağlık","Moda","Eğitim","İş dünyası","Kültür ve gelenekler","Haber"];
 const SD=["bir kasaba","bir mektup","bir yolculuk","bir sır","bir tren istasyonu","bir ada","eski bir fotoğraf","yağmurlu bir gün","beklenmedik bir buluşma","bir keşif","bir hediye","bir yanlış anlaşılma","gece yarısı","bir pazar yeri","kayıp bir nesne","bir yarışma","bir davet","bir köy festivali","bir kitap","bir telefon görüşmesi"];
 const BI={
@@ -74,7 +74,7 @@ const cache={},hist={},key=()=>lv+"|"+gn,cur=()=>{const a=cache[key()];return a&
 const parse=t=>{const m=String(t).match(/\{[\s\S]*\}/);if(!m)throw 0;const o=JSON.parse(m[0]);if(!Array.isArray(o.es)||!o.es.length)throw 0;const tr=Array.isArray(o.tr)?o.tr:[];return{title:String(o.title||"Sin título"),es:o.es.map(String),tr:o.es.map((_,i)=>String(tr[i]||""))}};
 const prompt_=()=>{const L=LV[lv],h=(hist[key()]||[]).join("; ")||"yok";return `Sen deneyimli bir İspanyolca öğretmenisin. CEFR ${lv} seviyesinde özgün bir okuma metni yaz.
 Tür/konu: ${gn}. Çeşitlilik için rastgele ilham: "${SD[Math.floor(Math.random()*SD.length)]}".
-Uzunluk: yaklaşık ${L[1]} kelime, ${L[2]} paragraf. Dil gerçekten ${lv} düzeyinde olsun (${L[3]}).
+Uzunluk: ${L[1]} kelime arası (bu aralığın altına düşme, metni kısa kesme), ${L[2]} paragraf. Olay örgüsü, ayrıntı ve gerekirse diyalog içeren gerçek, doyurucu bir metin olsun. Dil gerçekten ${lv} düzeyinde olsun (${L[3]}).
 Daha önce yazılmış başlıklar (tekrar etme): ${h}.
 SADECE şu biçimde JSON döndür, başka hiçbir şey yazma, kod bloğu kullanma: {"title":"İspanyolca başlık","es":["1. paragraf","2. paragraf"],"tr":["1. paragrafın akıcı ve doğal Türkçesi","2. paragrafın Türkçesi"]}
 "es" ve "tr" dizileri aynı uzunlukta olsun; "tr" her paragrafın karşılığı olsun.`};
@@ -82,7 +82,7 @@ const stop=()=>{if(window.speechSynthesis)speechSynthesis.cancel();spk=false};
 const go=async()=>{stop();if(!SM){msg="Yeni metin üretmek için Claude bağlantısı gerekiyor. Şimdilik örnek metin gösteriliyor.";return render()}
 const my=++tok;busy=true;msg="";render();
 try{const r=await SM(prompt_(),{cache:false});if(my!=tok)return;const o=parse(r.text),k=key();(cache[k]=cache[k]||[]).push(o);(hist[k]=hist[k]||[]).push(o.title)}
-catch(e){if(my!=tok)return;msg=e&&e.code=="not_granted"?"İzin verilmedi, örnek metin gösteriliyor.":e&&e.code=="rate_limited"?"Çok sık istek gönderildi, biraz bekleyip tekrar dene.":"Metin üretilemedi, tekrar dene."}
+catch(e){if(my!=tok)return;msg=e&&e.code=="not_granted"?"İzin verilmedi, örnek metin gösteriliyor.":e&&e.code=="rate_limited"?"Çok sık istek gönderildi, biraz bekleyip tekrar dene.":"Metin üretilemedi veya yarım kaldı, tekrar dene."}
 busy=false;render()};
 const pick=(l,g)=>{lv=l;gn=g;msg="";tok++;busy=false;stop();if(!cur()&&SM)go();else render()};
 const speak=()=>{const s=window.speechSynthesis;if(!s)return;if(spk){stop();return render()}const t=(cur()||BI[lv]).es.join(" "),u=new SpeechSynthesisUtterance(t);u.lang="es-ES";u.rate=.9;u.onend=()=>{spk=false;render()};s.cancel();s.speak(u);spk=true;render()};
@@ -95,7 +95,7 @@ const t=cur()||BI[lv],fb=!cur();
 $("#st").textContent=SM?"✨ Claude ile her seferinde yeni metin üretiliyor":"📖 Çevrimdışı örnek metinler (yeni metin için Claude bağlantısı gerekir)";
 let m=msg;if(!m&&fb&&!busy&&gn!=BI[lv].g)m=`Bu tür için hazır metin yok, ${lv} seviyesinden “${BI[lv].g}” örneği gösteriliyor.`;
 $("#ms").innerHTML=m?`<div class="msg">${esc(m)}</div>`:"";
-if(busy){$("#art").innerHTML=`<div class="ld"><div class="sp"></div><div>Claude ${esc(lv)} seviyesinde “${esc(gn)}” metni yazıyor… ${lv=="C2"||lv=="C1"?"(uzun metinler 20–30 sn sürebilir)":""}</div></div>`;return}
+if(busy){$("#art").innerHTML=`<div class="ld"><div class="sp"></div><div>Claude ${esc(lv)} seviyesinde “${esc(gn)}” metni yazıyor… ${lv!="A1"&&lv!="A2"?"(uzun metinler 30–60 sn sürebilir)":"(10–20 sn sürebilir)"}</div></div>`;return}
 const wc=t.es.join(" ").split(/\s+/).length;
 let h=`<h2>${esc(t.title)}</h2><div class="meta">${lv} · ${esc(fb?BI[lv].g:gn)} · yaklaşık ${wc} kelime${window.speechSynthesis?`<button class="lk" id="sp">${spk?"■ Durdur":"🔊 Dinle"}</button>`:""}</div>`;
 h+=cmp?`<div class="cg"><div class="ch">🇪🇸 İspanyolca</div><div class="ch">🇹🇷 Türkçe</div>${t.es.map((p,i)=>`<p>${esc(p)}</p><p class="tr">${esc(t.tr[i]||"")}</p>`).join("")}</div>`:t.es.map(p=>`<p>${esc(p)}</p>`).join("");
